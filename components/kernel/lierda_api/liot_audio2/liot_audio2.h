@@ -384,8 +384,19 @@ Liot_AudErr_e Liot_AudioMp3StreamStop(void);
  * @brief Audio record stream callback function type
  * @param pcmData Pointer to VEM processed PCM data
  * @param len Length of PCM data in bytes
+ * @return None.
+ * @note Copy PCM before returning; do not block or stop recording here.
  */
 typedef void (*Liot_AudRecordCb_t)(uint8_t* pcmData, uint16_t len);
+
+/**
+ * @brief Receive microphone PCM before 3A processing.
+ * @param rawData Pointer to raw PCM in the same format as processed PCM.
+ * @param rawLen Length of raw PCM data in bytes
+ * @return None.
+ * @note Copy PCM before returning; do not block or stop recording here.
+ */
+typedef void (*Liot_AudRecordRawCb_t)(uint8_t *rawData, uint16_t rawLen);
 
 /**
  * @brief Set 3A ANS parameters
@@ -410,14 +421,25 @@ Liot_AudErr_e Liot_AudioSetAec(Liot_AudAecConfig_t *cfg);
 
 /**
  * @brief Start PCM stream recording
- * @param callback Callback for recorded PCM data
+ * @param callback Non-NULL callback for 3A processed PCM data
+ * @note Shares one recording session with Liot_AudioRecordStreamRaw.
  * @return L_AUD_ERR_SUCCESS if successful, otherwise error code
  */
 Liot_AudErr_e Liot_AudioRecordStream(Liot_AudRecordCb_t callback);
 
 /**
+ * @brief Start recording unprocessed microphone PCM
+ * @param callback Non-NULL callback for raw PCM data before AEC/ANS/AGC
+ * @return L_AUD_ERR_SUCCESS if successful, otherwise error code
+ * @note Raw and processed callbacks register independently on one recording session.
+ *       Liot_AudioRecordStreamStop stops both.
+ */
+Liot_AudErr_e Liot_AudioRecordStreamRaw(Liot_AudRecordRawCb_t callback);
+
+/**
  * @brief Stop PCM stream recording
  * @return L_AUD_ERR_SUCCESS if successful, otherwise error code
+ * @note Stops both raw and processed callbacks. Do not call from either callback.
  */
 Liot_AudErr_e Liot_AudioRecordStreamStop(void);
 
@@ -425,12 +447,15 @@ Liot_AudErr_e Liot_AudioRecordStreamStop(void);
  * @brief Play PCM stream data
  * @param data Pointer to PCM data buffer
  * @param len Length of PCM data in bytes
+ * @note A concurrent stream stop cancels pending writes with L_AUD_ERR_EXECUTE.
  * @return L_AUD_ERR_SUCCESS if successful, otherwise error code
  */
 Liot_AudErr_e Liot_AudioPlayStream(uint8_t* data, uint16_t len);
 
 /**
  * @brief Stop PCM stream playback
+ * @note Discards queued PCM instead of waiting for it to finish. An active
+ *       3A recording session continues with a silent playback reference.
  * @return L_AUD_ERR_SUCCESS if successful, otherwise error code
  */
 Liot_AudErr_e Liot_AudioPlayStreamStop(void);
