@@ -155,6 +155,8 @@ make
 make all
 # Build with parameters: clean build + specify demo project + use F6D_A base package
 make all PROJECT=demo MODEM=NT26F6D0 MODEMPKG=F6D_A
+# Parallel build (recommended); defaults to JOBS=4 when -j is omitted, override with JOBS=N
+make -j8 all
 ```
 
 **6.2.2 Windows Build**

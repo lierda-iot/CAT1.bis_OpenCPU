@@ -39,6 +39,35 @@ Each version entry should include the following categories (as applicable):
 ---
 
 <!-- CHANGELOG_PLACEHOLDER -->
+## [v1.8] - 2026-12-08
+
+### Added
+
+- Add multi-APP loading support: compile and flash APP0/APP1 into one image, with independent FLASH/RAM regions and the `Liot_MultiAppLoad` API; disabled by default, enable with `BUILD_COMP_MULTIAPP_EN`
+- Add `NT26FxDx_OpenKit_TiRTC` example with the latest TangGe SDK for audio/video calls, including AI voice chat, AI call, WeChat/device audio-video calls, live view and remote talk, multi-party intercom, and touchscreen UI; supports lite and pro variants
+- Add TCP demo (`demo_tcp`) for OpenKit
+- Add I2C sensor sleep/wake demo (`demo_sleep_i2c`) and float/64-bit integer printf demo (`demo_float`)
+- Add `Liot_AudioRecordStreamRaw` API to receive raw microphone PCM before 3A processing
+- Add `alpn_protocols` to the MQTT SSL configuration and enable mbedTLS ALPN support
+
+### Changed
+
+- Optimize the OpenKit key demo by processing key events through a message queue
+- Optimize the default demo configuration of OpenKit
+- Update the FlashToolCLI flashing tool
+- Optimize the RTC
+- Optimize audio 3A
+- Optimize MQTT reconnect event handling
+- Optimize GNSS
+- Optimize HTTP cache
+
+### Fixed
+
+- Fix roaming SIM always failing during network registration
+- Fix no return during FOTA exceptions
+- Fix the log check command
+- Fix the ZI data region clearing length in `setZiDataToZero`
+
 ## [v1.7] - 2026-09-22
 
 Special note: 718_M series chip modules must be upgraded to this version, otherwise subsequent new batches of modules will fail to boot properly. Related tools have been upgraded accordingly; please use the latest version of the tools.

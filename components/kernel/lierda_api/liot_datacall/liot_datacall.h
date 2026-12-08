@@ -373,6 +373,8 @@ typedef enum
   LIOT_PS_EVENT_NETIF_OOS,          ///< Out of Service
   LIOT_PS_EVENT_NETIF_ACTIVATED,    ///< Network interface attachment successful
   LIOT_PS_EVENT_NETIF_DEACTIVATED,  ///< Network interface attachment failed
+  LIOT_PS_EVENT_SIM_REMOVED,            ///< SIM card removed
+  LIOT_PS_EVENT_SIM_READY,              ///< SIM card ready
   LIOT_PS_EVENT_MAX                 ///< Maximum value of the enumeration
 } Liot_PsEvent_e;
 

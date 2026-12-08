@@ -6,24 +6,7 @@
 #include "liot_iocfg.h"
 #include "lierda_defcfg.h"
 #include "mem_map.h"
-
-/***************** lwip ****************/
-/* sync basepack lib lwip errno to app*/
-extern int errno;
-void synclwiperrno(int err) { errno = err;}
-void Liot_SetAppSockErrnoCB(void* cb);
-/***************** end *****************/
-
-#define __L_APP_HEAD_ __attribute__((section(".app_header")))
-typedef struct _app_header_
-{
-    uint32_t name;
-    uint32_t main_addr;
-    uint32_t table1;
-    uint32_t table2;
-    uint32_t filesys_addr;
-    uint32_t filesys_size;
-} app_header_t;
+#include "main.h"
 
 extern DriveioMap hwioResource;
 extern appcfg_t lsdk_cfg;
@@ -44,17 +27,25 @@ void main(uint32_t syscallTable, uint32_t appImageLocation, uint32_t reserved2, 
 {
     copyRwDataFromBin();
     setZiDataToZero();
-    __Liot_SetAppSdkversion(SDK_VERSION "_" APP_VERSION);
-    Liot_SetAppSockErrnoCB(synclwiperrno);
     userTaskEnter();
 }
 
+__L_APP_INFO_ app_info_t appInfo = {
+    .appBuildDate = __DATE__,
+    .appBuildTime = __TIME__,
+    .appsdkVersionStr = SDK_VERSION,
+    .appVersionStr = APP_VERSION,
+    .cgrmVersionStr = CGRM_VERSION,
+    .modemType = MODEL_TYPE,
+};
+
 __L_APP_HEAD_ app_header_t head =
 {
-    .name = 0x30707061, //app0
+    .name = APP_HEAD_NAME(CONFIG_APP_SLOT), //app0/app1/...
     .main_addr = (uint32_t)main,
     .table1 = (uint32_t)&hwioResource,
     .table2 = (uint32_t)&lsdk_cfg,
     .filesys_addr = PKGFLXFS_IMG_ADDR,
     .filesys_size = PKGFLXFS_IMG_SIZE,
+    .appInfo = (uint32_t)&appInfo,
 };

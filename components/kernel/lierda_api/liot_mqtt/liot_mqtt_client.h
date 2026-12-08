@@ -75,6 +75,7 @@ struct liot_mqtt_ssl_config_t
     uint32_t ignore_certitem;                    /*!< Ignore certificate item*/
     char *cacert_buffer;                         /*!< CA certificate buffer*/
     bool client_cert_type;                       /*!< Client certificate type*/
+    char **alpn_protocols;                       /*!< ALPN protocol list, NULL-terminated array, e.g. {"http/1.1", "mqtt", NULL}, NULL=use default*/
 };
 
 typedef struct liot_mqtt_client_option_t

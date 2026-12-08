@@ -156,6 +156,8 @@ make
 make all   
 # 带参数的编译：全清编译 + 指定工程使用 example 下的 demo 工程 + 底包使用 F6D_A 
 make all PROJECT=demo MODEM=NT26F6D0 MODEMPKG=F6D_A
+# 并行编译（推荐），未指定 -j 时默认使用 JOBS=4，可通过 JOBS=N 调整
+make -j8 all
 ```
 
 **6.2.2 Windows 编译**

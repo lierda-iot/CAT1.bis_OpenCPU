@@ -29,6 +29,14 @@
 #define MBEDTLS_BASE64_C
 #endif
 
+#if !defined(FEATURE_APP_TLS_ENABLE) && defined(FEATURE_UC_SDK_ENABLE)
+
+// #define MBEDTLS_X509_CRT_PARSE_C
+#define FEATURE_APP_TLS_ENABLE
+
+#include <limits.h>
+#endif
+
 #if defined(FEATURE_APP_TLS_ENABLE) || defined(FEATURE_MQTT_TLS_ENABLE) 
 
 #if defined(FEATURE_APP_TLS_ENABLE)
@@ -1278,7 +1286,7 @@
  *
  * Comment this macro to disable support for ALPN.
  */
-//#define MBEDTLS_SSL_ALPN
+#define MBEDTLS_SSL_ALPN
 
 /**
  * \def MBEDTLS_SSL_DTLS_ANTI_REPLAY
