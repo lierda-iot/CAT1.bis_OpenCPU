@@ -10,6 +10,8 @@ export MODEMPKG 				?=
 export BUILD_COMP_SECBOOT_EN	?= 
 export BUILD_COMP_OTA_EN     	?= n
 export APP_SLOT			     	?= 0
+export JOBS						?= 4
+JOBS_FLAG						:= $(if $(filter -j% --jobs% --jobserver%,$(MAKEFLAGS)),,-j$(JOBS))
 
 ###########################################################
 # build Environment
@@ -45,9 +47,16 @@ include $(TOP)/rules/Makefile.tools
 # build rules
 ###########################################################
 .PHONY: all showParams checkGcc build _build_core cleanall clean showtime burn
-all: clean build
+# all 先 clean 再通过子 make 串行执行 build，避免 -j 下 clean 与 build 并行竞争
+all: clean
+	@+$(MAKE) build
 check: _checkGcc_
 build:: check showParams _build_core showtime
+
+# 以下依赖用于在 -j 并行构建时保证执行顺序：
+# check/showParams -> _build_core -> showtime
+_build_core: check showParams
+showtime: _build_core
 
 # Pass user-supplied values via environment instead of splicing them into the
 # recipe text, so quotes/spaces/shell metacharacters cannot alter the command.
@@ -94,7 +103,7 @@ burn:
 
 _build_core:
 	@mkdir -p $(BUILDDIR)
-	@(cd $(TOP)/rules && $(MAKE) -j4 -f Makefile all)
+	@+$(MAKE) -C $(TOP)/rules -f Makefile all $(JOBS_FLAG)
 
 showParams:
 	@echo ============== Build start at: $(shell $(GET_DATE)) ==================
@@ -144,6 +153,7 @@ help:
 	@echo "======================================================"
 	@echo '-> make : default as "make all"'
 	@echo '-> make all : clean and build'
+	@echo '-> make -j8 all : clean and build with 8 jobs (default JOBS=$(JOBS) when -j omitted, override with JOBS=N)'
 	@echo '-> make clean : clean target Project'
 	@echo '-> make cleanall : rm gccout/'
 	@echo '-> make args=secboot : make and add params add "secboot"'

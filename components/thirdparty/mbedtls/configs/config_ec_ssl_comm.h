@@ -29,6 +29,14 @@
 #define MBEDTLS_BASE64_C
 #endif
 
+#if !defined(FEATURE_APP_TLS_ENABLE) && defined(FEATURE_UC_SDK_ENABLE)
+
+// #define MBEDTLS_X509_CRT_PARSE_C
+#define FEATURE_APP_TLS_ENABLE
+
+#include <limits.h>
+#endif
+
 #if defined(FEATURE_APP_TLS_ENABLE) || defined(FEATURE_MQTT_TLS_ENABLE) 
 
 #if defined(FEATURE_APP_TLS_ENABLE)

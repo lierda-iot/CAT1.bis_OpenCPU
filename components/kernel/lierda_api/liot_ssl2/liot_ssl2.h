@@ -175,6 +175,7 @@ typedef struct
     uint8_t keepidle;       /*!<Keepalive Idle Time */
     uint8_t keepinterval;   /*!<Keepalive Interval */
     uint8_t keepcount;      /*!<Keepalive Count */
+    uint16_t select_timeout_sec;  /*!<Select timeout in seconds (0=use default 5s) */
     Liot_sslContext_t *ssl_context;     /*!<SSL context */
     liot_sslClient_recvCb_t sslClient_cb;   /*!<SSL client receive callback function */
 }Liot_sslClientInfo_t;

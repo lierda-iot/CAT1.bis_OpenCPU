@@ -220,13 +220,20 @@ typedef liot_errcode_dev_e (*_api_liot_dev_memory_size_query_t)(liot_memory_heap
  *
  * This function configures the watchdog timer of the device.
  *
- * @param opt  Watchdog enable/disable:
- *             - 0: Disable watchdog
- *             - 1: Enable watchdog
+ * @param opt  Watchdog operation, see below macros:
+ *             - LIOT_DEV_WDT_OPT_STOP_ALL (0): Stop both AON and normal watchdogs
+ *             - LIOT_DEV_WDT_OPT_ENABLE (1): Enable watchdog
+ *             - LIOT_DEV_WDT_OPT_STOP_AON (2): Stop only the AON (always-on) watchdog
+ *             - LIOT_DEV_WDT_OPT_STOP_NORMAL (3): Stop only the normal (application) watchdog
  * @return Error code indicating success or failure
  *         - LIOT_DEV_SUCCESS: Operation successful
  *         - Other: Error code
  */
+#define LIOT_DEV_WDT_OPT_STOP_ALL      (0)
+#define LIOT_DEV_WDT_OPT_ENABLE        (1)
+#define LIOT_DEV_WDT_OPT_STOP_AON      (2)
+#define LIOT_DEV_WDT_OPT_STOP_NORMAL   (3)
+
 liot_errcode_dev_e liot_dev_cfg_wdt(uint8_t opt);
 typedef liot_errcode_dev_e (*_api_liot_dev_cfg_wdt_t)(uint8_t opt);
 

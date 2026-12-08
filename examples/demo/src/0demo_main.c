@@ -424,4 +424,10 @@ void user_main(void)
     liot_rtos_task_create(&sfdtWanSwitchTaskHandle, 4096, LIOT_APP_TASK_PRIORITY, "sfdt_sta_wan_switch", &liot_sfdt_wifista_wan_switch_thread, NULL);
     liot_rtos_task_create(&sfdtWanTcpTaskHandle, 10240, LIOT_APP_TASK_PRIORITY, "sfdt_sta_wan_tcp", &liot_sfdt_wifista_wan_tcp_thread, NULL);
     #endif
+
+    #ifdef APPDEMO_HOTPLUG_EN
+    void liot_hotplug_demo_thread(void *argv);
+    liot_task_t hotplugtskhandle = NULL;
+    liot_rtos_task_create(&hotplugtskhandle, 10240, LIOT_APP_TASK_PRIORITY, "liot_hotplug_demo_thread", &liot_hotplug_demo_thread, NULL);
+    #endif
 }

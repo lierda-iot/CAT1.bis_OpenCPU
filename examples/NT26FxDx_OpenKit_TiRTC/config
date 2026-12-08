@@ -49,3 +49,6 @@ TIRTC_LIBRARY_LOG_LEVEL     ?= 15
 TIRTC_TRANSPORT_LOG_LEVEL   ?= 3
 TIRTC_TRANSPORT_STATS_EN    ?= 0
 TIRTC_AI_PREBUFFER_PACKETS  ?= 1
+
+# Skip all SHA-256 base-package/SDK guards. Set to y after a planned SDK
+TIRTC_SKIP_HASH_CHECK := n

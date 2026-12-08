@@ -290,90 +290,407 @@ class FlashTool:
 
 
 class PortDetector:
-    """Serial port detector"""
+    """Serial port detector.
 
-    AT_PORT_NAME = "Lierda At Port"
+    Ports are identified by USB identity (VID/PID + interface), never by the driver's
+    description text alone: those strings come from the driver package, so a driver
+    update can rename them and a localized Windows install can translate them. The
+    description is only a ranking hint here; a real AT round trip decides which
+    interface actually is the AT port.
+    """
+
+    # --- Module in normal (application) mode ---
+    # One composite USB device whose CDC interfaces share a single VID:PID; only the
+    # interface suffix in pyserial's location tells them apart, e.g.
+    #   1-3.3:x.2 -> Log Port, 1-3.3:x.3 -> At Port, 1-3.3:x.4 -> Uart Port
+    LIERDA_VID = 0x3505
+    LIERDA_PID = 0x0003
+    AT_INTERFACE = 'x.3'
+    AT_PORT_NAME = "Lierda At Port"  # used in messages only
+    # Description keywords, compared after normalization (see _norm), so
+    # "Lierda AT-Port" / "Lierda AtPort" still match. These are hints, not criteria:
+    # if a driver renames the interfaces the AT handshake still finds the port.
+    AT_NAME_HINTS = ('atport', 'atmodem')
+    OTHER_IFACE_HINTS = ('logport', 'uartport', 'diagport', 'downloadport')
+
+    # --- Module in download (QDLoader) mode ---
     QDLOADER_PORT_NAME = "Lierda QDLoade Port"  # Note: "QDLoade" not "QDLoader"
+    # USB identity of the download (QDLoader) port. Match on VID/PID instead of the
+    # driver's description string: Windows keeps COM assignments in the registry, so
+    # a stale entry can still be listed (and its COM number can be reused by another
+    # device), which would make us open the wrong port.
+    QDLOADER_VID = 0x17D1
+    QDLOADER_PID = 0x0001
+
     AT_COMMAND = "AT+ECRST=delay,599"
+    AT_TIMEOUT = 2.0  # seconds to wait for the reply of one AT command
     DETECTION_TIMEOUT = 10  # seconds
 
     @staticmethod
-    def find_port_by_name(name):
-        """Find serial port by device name, return its device (e.g. COM7)"""
+    def find_port_info(device):
+        """Look up a ListPortInfo by device name (e.g. 'COM7'); None if absent"""
         for port in serial.tools.list_ports.comports():
-            if name in (port.description or ''):
-                return port.device
+            if port.device.upper() == device.upper():
+                return port
         return None
 
     @staticmethod
-    def verify_qdloader_port(port_name):
-        """Verify if port is Lierda QDLoader Port"""
+    def _norm(text):
+        """Lowercase and keep alphanumerics only, so description variants compare equal
+
+        'Lierda AT-Port (COM146)' and 'Lierda AtPort' both become 'lierdaatportcom146'
+        / 'lierdaatport', which lets the keyword hints survive punctuation and case
+        changes a driver package may introduce.
+        """
+        return ''.join(ch for ch in (text or '').lower() if ch.isalnum())
+
+    @staticmethod
+    def _interface(port):
+        """Interface part of pyserial's location: '1-3.3:x.3' -> 'x.3'"""
+        location = getattr(port, 'location', None) or ''
+        return location.rsplit(':', 1)[-1] if ':' in location else ''
+
+    @staticmethod
+    def _com_number(port):
+        """Numeric part of the device name, used only to order equally-ranked ports"""
+        digits = ''.join(ch for ch in port.device if ch.isdigit())
+        return int(digits) if digits else 0
+
+    @staticmethod
+    def describe_port(port):
+        """Readable name for log messages"""
+        return f"{port.device} ({port.description})" if port.description else port.device
+
+    @classmethod
+    def at_port_score(cls, port):
+        """How likely this port is the module's AT port; higher is better.
+
+        Only identifiers that a driver rename cannot silently break are worth points:
+        USB VID/PID, the USB interface index and the 'Lierda' manufacturer string.
+        Description keywords are a bonus on top, and an explicit Log/Uart name is a
+        strong negative. A score <= 0 means "no USB evidence", such a port is only
+        tried as the last resort.
+        """
+        desc = cls._norm(port.description)
+        score = 0
+        if any(hint in desc for hint in cls.AT_NAME_HINTS):
+            score += 100
+        if any(hint in desc for hint in cls.OTHER_IFACE_HINTS):
+            score -= 100
+        if (port.vid == cls.LIERDA_VID and port.pid == cls.LIERDA_PID) \
+                or 'lierda' in (port.manufacturer or '').lower():
+            score += 50
+        if cls._interface(port) == cls.AT_INTERFACE:
+            score += 20
+        return score
+
+    @classmethod
+    def looks_like_module_interface(cls, port):
+        """True for the module's non-download interfaces (AT/Log/Uart)"""
+        desc = cls._norm(port.description)
+        return (any(hint in desc for hint in cls.AT_NAME_HINTS)
+                or any(hint in desc for hint in cls.OTHER_IFACE_HINTS))
+
+    @classmethod
+    def find_at_port_candidates(cls, include_unknown=False):
+        """Return AT-port candidates, most likely first.
+
+        With include_unknown, ports we cannot identify from USB metadata (e.g. a new
+        driver package changed VID/PID *and* description) are used as a last resort -
+        but only when no identified port exists at all. Ports that are obviously
+        something else are always kept out: download-mode QDLoader ports and Bluetooth
+        virtual COM ports must never receive an AT command.
+        """
+        ranked, fallback = [], []
         for port in serial.tools.list_ports.comports():
-            if (PortDetector.QDLOADER_PORT_NAME in (port.description or '')
-                    and port.device.upper() == port_name.upper()):
-                return True
+            if port.vid == cls.QDLOADER_VID and port.pid == cls.QDLOADER_PID:
+                continue
+            hwid = (port.hwid or '').upper()
+            if 'BTHENUM' in hwid or 'BLUETOOTH' in hwid:
+                continue
+            score = cls.at_port_score(port)
+            if score > 0:
+                ranked.append((-score, cls._com_number(port), port))
+            elif include_unknown:
+                fallback.append((0, cls._com_number(port), port))
+        if ranked:
+            return [port for _, _, port in sorted(ranked)]
+        # No identified module port: probe everything left, cheapest signal first.
+        return [port for _, _, port in sorted(fallback)]
+
+    @staticmethod
+    def _location_hint(port):
+        """Hub/port chain shared by every interface of one physical device.
+
+        pyserial reports e.g. '1-3.3:x.3' (port chain + interface); the part before
+        ':' stays the same after the module re-enumerates in download mode.
+        """
+        return (getattr(port, 'location', None) or '').split(':')[0]
+
+    @classmethod
+    def find_qdloader_ports(cls, location_hint=None):
+        """Return every present QDLoader candidate, most likely first.
+
+        A VID/PID match alone is not enough to pick the port: Windows can keep
+        several entries that look like the download port (stale/reused COM
+        assignments, several interfaces of one composite device, or more than one
+        module plugged in). So we return all present matches, ranked, and let the
+        caller confirm the choice with a real probe handshake.
+        """
+        matches = [
+            port for port in serial.tools.list_ports.comports()
+            if port.vid == cls.QDLOADER_VID and port.pid == cls.QDLOADER_PID
+        ]
+
+        def rank(port):
+            # lower is better: same physical USB port as the AT port we just reset,
+            # then the driver's QDLoader name, then any other VID/PID match.
+            same_physical_port = 0 if (location_hint
+                                       and cls._location_hint(port) == location_hint) else 1
+            named = 0 if cls._norm(cls.QDLOADER_PORT_NAME) in cls._norm(port.description) else 1
+            return (same_physical_port, named, cls._com_number(port))
+
+        return sorted(matches, key=rank)
+
+    @staticmethod
+    def verify_qdloader_port(port_name):
+        """Verify that port_name really is the Lierda QDLoader port (VID/PID match)"""
+        for port in serial.tools.list_ports.comports():
+            if port.device.upper() != port_name.upper():
+                continue
+            return (port.vid == PortDetector.QDLOADER_VID
+                    and port.pid == PortDetector.QDLOADER_PID)
         return False
 
-    @staticmethod
-    def send_at_command(port_name, command):
-        """Send AT command to serial port"""
-        try:
-            with serial.Serial(port_name, 115200, timeout=1) as ser:
-                ser.write(f"{command}\r\n".encode())
-                time.sleep(0.5)
-                print_success(f"AT command sent successfully to {port_name}")
-                return True
-        except Exception as e:
-            print_warning(f"Failed to send AT command: {e}")
-            return False
+    @classmethod
+    def at_roundtrip(cls, port_name, command='AT', timeout=None):
+        """Send one AT command and wait for 'OK'; return (ok, reply_text).
 
-    @staticmethod
-    def wait_for_qdloader_port(timeout_seconds):
-        """Wait for QDLoader port to appear"""
-        print_info(f"Waiting for {PortDetector.QDLOADER_PORT_NAME}... ({timeout_seconds}s timeout)")
+        Reading the reply - instead of writing and assuming it worked - is what
+        proves the interface really is the AT port: writing to the Log or Uart
+        interface of the same composite device succeeds silently too.
+        """
+        timeout = cls.AT_TIMEOUT if timeout is None else timeout
+        try:
+            with serial.Serial(port_name, 115200, timeout=0.2, write_timeout=2) as ser:
+                ser.reset_input_buffer()
+                ser.write(f"{command}\r\n".encode())
+                ser.flush()
+                deadline = time.time() + timeout
+                reply = ''
+                while time.time() < deadline:
+                    chunk = ser.read(256)
+                    if chunk:
+                        reply += chunk.decode('utf-8', 'replace')
+                        if 'OK' in reply.upper():
+                            return True, reply
+                    else:
+                        time.sleep(0.05)
+                return False, reply
+        except (serial.SerialException, OSError, ValueError) as e:
+            return False, str(e)
+
+    @classmethod
+    def send_at_command(cls, port_name, command):
+        """Send AT command to serial port and report whether the module acknowledged"""
+        ok, reply = cls.at_roundtrip(port_name, command)
+        if ok:
+            print_success(f"AT command acknowledged on {port_name}")
+        else:
+            print_warning(
+                f"No 'OK' from {port_name} after '{command}' "
+                f"(reply: {reply.strip()[:80] or 'nothing'})"
+            )
+        return ok
+
+    @classmethod
+    def find_at_port(cls, include_unknown=True):
+        """Return (port_info, detail): the AT port confirmed by a real handshake.
+
+        Ranking alone is not proof (the Log/Uart interfaces share the same VID:PID),
+        so every candidate is asked to answer 'AT'; the first one that replies 'OK'
+        wins. Candidates that cannot be opened (busy, unplugged, renamed) are skipped
+        and reported in the returned detail string.
+        """
+        candidates = cls.find_at_port_candidates(include_unknown)
+        if not candidates:
+            return None, "no candidate serial port found"
+
+        failures = []
+        for port in candidates:
+            ok, reply = cls.at_roundtrip(port.device)
+            if ok:
+                print_success(f"AT port confirmed by handshake: {cls.describe_port(port)}")
+                return port, reply.strip()
+            failures.append(f"{port.device}: {reply.strip()[:60] or 'no reply'}")
+        return None, '; '.join(failures)
+
+    @classmethod
+    def wait_for_qdloader_ports(cls, timeout_seconds, location_hint=None):
+        """Wait until a QDLoader candidate appears; return all candidate devices"""
+        print_info(
+            f"Waiting for {cls.QDLOADER_PORT_NAME} "
+            f"(VID:PID {cls.QDLOADER_VID:04X}:{cls.QDLOADER_PID:04X})... "
+            f"({timeout_seconds}s timeout)"
+        )
 
         start_time = time.time()
         while time.time() - start_time < timeout_seconds:
             remaining = int(timeout_seconds - (time.time() - start_time))
             print(f"\rChecking... ({remaining}s remaining)   ", end='', flush=True)
 
-            port = PortDetector.find_port_by_name(PortDetector.QDLOADER_PORT_NAME)
-            if port:
+            ports = cls.find_qdloader_ports(location_hint)
+            if ports:
                 print()  # New line
-                print_success(f"Found {PortDetector.QDLOADER_PORT_NAME}: {port}")
-                return port
+                devices = [p.device for p in ports]
+                print_success(f"Found {len(devices)} candidate(s): {', '.join(devices)}")
+                return devices
 
             time.sleep(1)
 
         print()  # New line
+        return []
+
+    @classmethod
+    def auto_detect_port(cls, at_port_name=None):
+        """Locate the module and return (qdloader_candidates, at_port).
+
+        The returned lists say how to reach download mode:
+          * qdloader_candidates non-empty -> the device is already there, probe now
+          * at_port non-empty            -> the device is still running the app; it
+            must be rebooted right before probing (see trigger_download_mode), because
+            the QDLoader port only stays enumerated for ~16 seconds
+        """
+        print_info("Attempting auto-detection...")
+
+        # Already in download mode (entered by hand or by the boot ROM): skip the AT
+        # dance entirely, it would only waste time hunting for a port that does not
+        # exist in this mode.
+        present = cls.find_qdloader_ports()
+        if present:
+            print_success("Device is already in download mode: "
+                          + ', '.join(p.device for p in present))
+            return [p.device for p in present], None
+
+        print_info("Step 1: Locating the AT port "
+                   "(USB identity first, confirmed by an AT handshake)...")
+
+        at_port = None
+        detail = ''
+        if at_port_name:
+            at_port = cls.find_port_info(at_port_name)
+            if at_port:
+                print_info(f"Using AT port from --at-port: {cls.describe_port(at_port)}")
+            else:
+                print_warning(f"--at-port {at_port_name} is not present")
+        else:
+            at_port, detail = cls.find_at_port()
+
+        if at_port:
+            # Do NOT reboot the module here: pkg2img and the package preparation still
+            # run before the probe, and the QDLoader port lives only ~16s. The caller
+            # triggers download mode immediately before probing instead.
+            print_info(f"Module found on {cls.describe_port(at_port)}; download mode "
+                       f"will be entered right before probing")
+            return [], at_port
+
+        # No AT port means we cannot reboot the module into download mode ourselves
+        # (firmware crashed, driver not loaded, port busy, ...); fall back to the
+        # manual procedure and just wait for the download port.
+        print_warning(f"{cls.AT_PORT_NAME} not found.")
+        if detail:
+            print_warning(f"  Details: {detail}")
+        print()
+        print_info("Please manually enter download mode:")
+        print("  1. Power off the device")
+        print("  2. Press and hold the download button")
+        print("  3. Power on the device")
+        print("  4. Release the button after 2 seconds")
+        print()
+        return cls.wait_for_qdloader_ports(cls.DETECTION_TIMEOUT), None
+
+    @classmethod
+    def trigger_download_mode(cls, at_port):
+        """Reboot the module into download mode and return the QDLoader candidates.
+
+        Must be called immediately before the probe: measured on this hardware the
+        QDLoader port appears ~1s after AT+ECRST and disappears again after ~16s if
+        nobody connects, at which point the module boots back into the app.
+        """
+        print_info(f"Entering download mode via {at_port.device} "
+                   f"({cls.AT_COMMAND})...")
+        if not cls.send_at_command(at_port.device, cls.AT_COMMAND):
+            print_warning("Module did not acknowledge the reset command; "
+                          "still waiting for the download port...")
+        # The QDLoader device re-enumerates on the same physical USB port as the
+        # AT port; use that to rank candidates when several ports look plausible.
+        return cls.wait_for_qdloader_ports(
+            cls.DETECTION_TIMEOUT, cls._location_hint(at_port)
+        )
+
+    @classmethod
+    def wait_for_at_port(cls, timeout_seconds=30):
+        """Wait until the module is back in app mode and its AT port answers.
+
+        Used between probe attempts: a missed download-mode window ends with the
+        module booting the app again (~17s), after which we can trigger once more.
+        """
+        print_info(f"Waiting for the module to boot back to its app "
+                   f"(AT port, {timeout_seconds}s timeout)...")
+        start_time = time.time()
+        while time.time() - start_time < timeout_seconds:
+            port, _ = cls.find_at_port(include_unknown=False)
+            if port:
+                return port
+            time.sleep(1)
         return None
 
-    @staticmethod
-    def auto_detect_port():
-        """Auto-detect download port"""
-        print_info("Attempting auto-detection...")
-        print_info(f"Step 1: Searching for {PortDetector.AT_PORT_NAME}...")
 
-        at_port = PortDetector.find_port_by_name(PortDetector.AT_PORT_NAME)
+def probe_device(flash_tool, config_file, candidates, at_port=None):
+    """Probe candidate ports until the device answers; return the working port.
 
-        if not at_port:
-            print_warning(f"{PortDetector.AT_PORT_NAME} not found.")
-            print()
-            print_info("Please manually enter download mode:")
-            print("  1. Power off the device")
-            print("  2. Press and hold the download button")
-            print("  3. Power on the device")
-            print("  4. Release the button after 2 seconds")
-            print()
-            return PortDetector.wait_for_qdloader_port(PortDetector.DETECTION_TIMEOUT)
+    This is the reliable part of port selection: a port that merely matches the USB
+    VID/PID (or a COM number left over in the registry) still has to complete the
+    boot-mode handshake before we trust it. If it does not answer, try the next
+    candidate instead of failing the whole download.
 
-        print_success(f"Found {PortDetector.AT_PORT_NAME}: {at_port}")
-        print_info(f"Step 2: Sending {PortDetector.AT_COMMAND} to trigger download mode...")
+    With at_port, the module is rebooted into download mode immediately before each
+    attempt: the QDLoader port only stays enumerated for about 16 seconds, so
+    triggering it earlier (before pkg2img and the package preparation) leaves the
+    probe staring at a port that no longer exists. A missed window is not fatal
+    either - the module boots back into its app, and one retry triggers it again.
+    """
+    errors = []
+    attempts = 2 if at_port is not None else 1
+    for attempt in range(1, attempts + 1):
+        if at_port is not None:
+            candidates = PortDetector.trigger_download_mode(at_port)
+            if not candidates:
+                errors.append(f"no QDLoader port appeared after resetting {at_port.device}")
 
-        PortDetector.send_at_command(at_port, PortDetector.AT_COMMAND)
+        for port in candidates:
+            print_info(f"Probing device on port {port}...")
+            try:
+                flash_tool.run_command(['--cfgfile', config_file, '--port', port, 'probe'])
+            except RuntimeError as e:
+                errors.append(f"{port}: {e}")
+                print_warning(f"Probe failed on {port}, trying next candidate...")
+                continue
+            print_success(f"Device probed successfully on {port}")
+            return port
 
-        print_info("Step 3: Waiting for device to enter download mode...")
-        return PortDetector.wait_for_qdloader_port(PortDetector.DETECTION_TIMEOUT)
+        if attempt < attempts:
+            print_warning("Download-mode window missed (the port disappeared before "
+                          "the probe could connect); retrying once")
+            at_port = PortDetector.wait_for_at_port()
+            if at_port is None:
+                errors.append("module did not come back to its app, cannot retry")
+                break
+
+    raise RuntimeError(
+        "could not connect to the device on any candidate port ("
+        + ("; ".join(errors) or "no candidate port available") + ")"
+    )
 
 
 def main():
@@ -389,11 +706,18 @@ Examples:
   %(prog)s firmware.binpkg --type app --mode usb --port COM7         # App only: burn single app
 
 Auto-detect process (usb mode only):
-  1. Search for "Lierda At Port"
+  1. Locate the module's AT port
+     - Candidates come from USB identity (VID:PID 3505:0003 + interface index), with
+       the driver description used only as a ranking hint, so a renamed/localized
+       driver cannot hide the port
+     - The first candidate that answers an "AT" round trip is the AT port
      - If found: Send AT+ECRST=delay,599 to enter download mode
-     - If not found: Prompt for manual operation
-  2. Wait for "Lierda QDLoader Port" (10 seconds timeout)
-  3. Start flashing when download port detected
+     - If not found: Prompt for manual operation (use --at-port to name it yourself)
+  2. Wait for "Lierda QDLoader Port" (USB VID:PID 17D1:0001, 10 seconds timeout)
+     - Collect every present matching port as a candidate, best first
+  3. Probe the candidates one by one; the port that answers the boot-mode
+     handshake is the download port, the rest are stale/reused entries and skipped
+  4. Start flashing on the confirmed port
         """
     )
 
@@ -404,6 +728,10 @@ Auto-detect process (usb mode only):
                         help='Download mode (required, case-insensitive): usb (boot/QDLoader auto-detect) or uart (no boot mode, --port required)')
     parser.add_argument('--port', type=str.upper,
                         help='Serial port name, e.g. COM7 (case-insensitive). Optional in usb mode (auto-detect); REQUIRED in uart mode')
+    parser.add_argument('--at-port', type=str.upper, dest='at_port',
+                        help='AT port used to reboot the module into download mode, e.g. COM146 '
+                             '(usb mode only; default: auto-detect). Only needed when the '
+                             'module driver was renamed so badly that auto-detection fails')
     parser.add_argument('--erase', action='store_true',
                         help='Erase configured flash regions (format_path) before flashing. If omitted, the erase step is skipped')
 
@@ -453,6 +781,10 @@ Auto-detect process (usb mode only):
             print_info(f"Port number detected, using: {port_name}")
         else:
             print_info(f"Port specified (uart, used directly without QDLoader check): {port_name}")
+        if args.at_port:
+            print_warning("--at-port only applies to usb mode, ignored in uart mode")
+        port_candidates = [port_name]
+        at_port = None
     elif args.port:
         port_name = args.port
         # Auto-add COM prefix if port is pure number
@@ -464,24 +796,54 @@ Auto-detect process (usb mode only):
         print_info("Verifying port is Lierda QDLoader Port...")
 
         if not PortDetector.verify_qdloader_port(port_name):
-            print_error(f"Port {port_name} is not a valid Lierda QDLoader Port")
-            print_error("Please ensure the device is in download mode")
-            sys.exit(1)
-
-        print_success("Port verification successful")
+            info = PortDetector.find_port_info(port_name)
+            if info is not None and PortDetector.looks_like_module_interface(info):
+                # The module's AT/Log/Uart interface shares the same USB cable: a
+                # wrong --port here would be written to, not flashed. Fail loudly.
+                print_error(f"Port {port_name} is a module interface, not the download port")
+                print_error(f"  Detected: {PortDetector.describe_port(info)}")
+                print_error("Please run the download without --port (auto-detect) "
+                            "or specify the QDLoader port")
+                sys.exit(1)
+            # Unknown USB identity: maybe the vendor changed the QDLoader IDs in a
+            # newer driver package. Do not hard-fail; the probe handshake decides.
+            print_warning(
+                f"Port {port_name} does not match the known QDLoader USB ID "
+                f"{PortDetector.QDLOADER_VID:04X}:{PortDetector.QDLOADER_PID:04X}; "
+                f"continuing, the probe handshake will confirm it"
+            )
+        else:
+            print_success("Port verification successful")
+        port_candidates = [port_name]
+        at_port = None
     else:
         print_info("Port not specified, auto-detecting...")
-        port_name = PortDetector.auto_detect_port()
+        port_candidates, at_port = PortDetector.auto_detect_port(at_port_name=args.at_port)
 
-        if not port_name:
-            print_error("Failed to detect Lierda QDLoader Port")
+        if not port_candidates and at_port is None:
+            print_error(
+                f"Failed to detect Lierda QDLoader Port "
+                f"(VID:PID {PortDetector.QDLOADER_VID:04X}:{PortDetector.QDLOADER_PID:04X})"
+            )
             print_error("\nPlease check:")
             print_error("  1. Device is connected via USB")
             print_error("  2. Device drivers are installed")
             print_error("  3. Device is in download mode")
             sys.exit(1)
 
-    print_success(f"Using port: {port_name}")
+        port_name = port_candidates[0] if port_candidates else at_port.device
+
+    if at_port is not None:
+        print_success(f"Module AT port: {at_port.device}")
+        print_info("Download mode is entered right before probing "
+                   "(the QDLoader port only stays up for ~16s)")
+    else:
+        print_success(f"Using port: {port_name}")
+        if len(port_candidates) > 1:
+            print_info(
+                f"Alternate candidates (tried if probing {port_name} fails): "
+                f"{', '.join(port_candidates[1:])}"
+            )
     print()
 
     # Step 3: Extract package with pkg2img (required for both full and app flash)
@@ -578,15 +940,13 @@ Auto-detect process (usb mode only):
         print_info(f"PKGFLXAPP flash size: {flash_size} ({size_hex})")
         print()
 
-        # Step 5: Probe device
+        # Step 5: Probe device; the port that answers is the one we keep using
         print_step(5, total_steps, "Probing device...")
-        print_info(f"Probing device on port {port_name}...")
-        probe_cmd = ['--cfgfile', flash_tool.config_file, '--port', port_name, 'probe']
         try:
-            flash_tool.run_command(probe_cmd)
-            print_success("Device probed successfully")
+            port_name = probe_device(flash_tool, flash_tool.config_file, port_candidates,
+                                     at_port=at_port)
         except RuntimeError as e:
-            print_error(f"Failed to probe device on port {port_name}")
+            print_error(f"Failed to probe device: {e}")
             print_error("Please check device connection and download mode")
             sys.exit(1)
         print()
@@ -651,15 +1011,18 @@ Auto-detect process (usb mode only):
     # Step 4: Detect device and configure
     print_step(4, total_steps, "Detecting device and configuring...")
 
-    print_info(f"Probing device on port {port_name}...")
     print_info(f"CONFIG_FILE: {flash_tool.config_file}")
-    print_info(f"port_name: {port_name}")
-    probe_cmd = ['--cfgfile', flash_tool.config_file, '--port', port_name, 'probe']
-    print_info(f"Probe command: {probe_cmd}")
+    if at_port is not None:
+        print_info(f"module AT port: {at_port.device} (download mode entered at probe)")
+    else:
+        print_info(f"port candidates: {', '.join(port_candidates)}")
+    # The port that completes the boot-mode handshake is the download port; any
+    # other VID/PID match (stale/reused COM number, extra interface) is skipped.
     try:
-        flash_tool.run_command(probe_cmd)
+        port_name = probe_device(flash_tool, flash_tool.config_file, port_candidates,
+                                 at_port=at_port)
     except RuntimeError as e:
-        print_error(f"Failed to probe device on port {port_name}")
+        print_error(f"Failed to probe device: {e}")
         print_error("Please check:")
         print_error("  1. Device is connected")
         print_error("  2. Port name is correct")

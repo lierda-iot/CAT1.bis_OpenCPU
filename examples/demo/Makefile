@@ -339,6 +339,12 @@ CFLAGS_DEFS += -DAPPDEMO_FLOAT_EN
 DEMO_COBJSTEMP += $(DEMO_SRC)/demo_float.o
 endif
 
+ifeq ($(EXDEMO_HOTPLUG_EN), y)
+CFLAGS_DEFS += -DAPPDEMO_HOTPLUG_EN
+CFLAGS_INC += -I $(TOP)/components/driver/hotplug/inc
+DEMO_COBJSTEMP += $(DEMO_SRC)/demo_hotplug.o
+endif
+
 DEMO_COBJS := $(addprefix $(BUILDDIR)/, $(DEMO_COBJSTEMP))
 PP_FILES += $(DEMO_COBJS:.o=.pp)
 
