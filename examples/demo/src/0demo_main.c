@@ -300,6 +300,12 @@ void user_main(void)
     liot_rtos_task_create(&ttstaskhandle, 10240, LIOT_APP_TASK_PRIORITY, "liot_tts_demo_thread", &liot_tts_demo_thread, NULL);
     #endif
 
+    #ifdef APPDEMO_TTS_EXFLASH_EN
+    void liot_tts_exflash_demo_thread(void *argv);
+    liot_task_t ttsexflashtaskhandle = NULL;
+    liot_rtos_task_create(&ttsexflashtaskhandle, 32*1024, LIOT_APP_TASK_PRIORITY, "liot_tts_exflash_demo_thread", &liot_tts_exflash_demo_thread, NULL);
+    #endif
+
     #ifdef APPDEMO_VOLTE_EN
     void liot_volte_demo_task(void *argv);
     liot_task_t voltetaskhandle = NULL;

@@ -27,8 +27,10 @@ typedef struct _app_header_
     uint32_t filesys_addr;
     uint32_t filesys_size;
     uint32_t appInfo;
+    uint32_t getAppFuncs;   /* 应用函数查询入口，按名称返回回调函数地址 */
 } app_header_t;
 
 void main(uint32_t syscallTable, uint32_t appImageLocation, uint32_t reserved2, uint32_t reserved3);
+uint32_t getAppFuncs(const char *name);
 
 #endif /* __MAIN_H__ */

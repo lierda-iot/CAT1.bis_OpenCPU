@@ -220,7 +220,7 @@ int32_t Liot_SSLSocketOpen(int32_t sslClientID);
  * @param len Length of data to be sent
  * @return 0 if successful, otherwise error code
  */
-int32_t Liot_SSLSocketSend(int32_t sslClientID, uint8_t *data, uint16_t len);
+int32_t Liot_SSLSocketSend(int32_t sslClientID, uint8_t *data, uint32_t len);
 
 /**
  * @brief SSL client get status

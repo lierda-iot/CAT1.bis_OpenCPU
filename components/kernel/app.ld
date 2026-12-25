@@ -21,6 +21,13 @@ SECTIONS
     KEEP(*(.nvramcfg))
   } > FLASH
 
+  .app_funcs : ALIGN(4)
+  {
+    __app_funcs_start = .;
+    KEEP(*(.app_funcs))
+    __app_funcs_stop = .;
+  } > FLASH
+
 	.text :
 	{
 		*(.text.startup.main)

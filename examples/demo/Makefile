@@ -242,6 +242,24 @@ CFLAGS_DEFS += -DAPPDEMO_TTS_EN
 DEMO_COBJSTEMP += $(DEMO_SRC)/demo_tts.o
 endif
 
+ifeq ($(EXDEMO_TTS_EXFLASH_EN), y)
+CFLAGS_DEFS += -DAPPDEMO_TTS_EXFLASH_EN
+DEMO_COBJSTEMP += $(DEMO_SRC)/demo_tts_exflash.o
+# TTS resource is packed in the first 1MB of external flash (SPI1):
+#   0x80000000 ~ 0x80100000 : TTS resource (1MB)
+#   0x80100000 ~ 0x80300000 : external LFS (2MB)
+BUILD_COMP_TTS_EN := y
+BUILD_COMP_TTS_EXFLASH_EN := y
+EF_LFS_LNA ?= 0x80100000
+EF_LFS_SIZE ?= 0x200000
+# The watch board connects ES8311 codec to I2C0 pins 38/39.
+#IOINI := $(TOP)/examples/demo/iodriver.ini
+# Pack the external LFS image into this demo's binpkg as well.
+BUILD_PRESET_FILE_EXTFLASHLFS_EN := y
+EXT_LFS_BIN ?= $(TOP)/components/presetfile/extflashlfs/ext_lfs.bin
+EXFLASH_FILES_ROOT_DIR :=
+endif
+
 ifeq ($(EXDEMO_VOLTE_EN), y)
 CFLAGS_DEFS += -DAPPDEMO_VOLTE_EN
 DEMO_COBJSTEMP += $(DEMO_SRC)/demo_volte.o

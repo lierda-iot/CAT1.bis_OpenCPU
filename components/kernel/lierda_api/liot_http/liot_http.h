@@ -100,6 +100,7 @@ typedef enum
     LIOT_HTTPC_ERR_TIMEOUT        = 9 | LIOT_HTTP_ERRCODE_BASE,     /*!< HTTP timeout*/ 
     LIOT_HTTPC_EMPTY_URL          = 10 | LIOT_HTTP_ERRCODE_BASE,    /*!< HTTP empty url*/
     LIOT_HTTPC_SSL_ERROR          = 11 | LIOT_HTTP_ERRCODE_BASE,    /*!< HTTP ssl error*/
+    LIOT_HTTPC_ERR_BUSY           = 12 | LIOT_HTTP_ERRCODE_BASE,    /*!< HTTP busy: HTTPClient is used by another app*/
 } liot_httpc_result_code_e;
 
 typedef enum

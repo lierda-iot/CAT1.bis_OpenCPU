@@ -37,6 +37,7 @@ typedef enum
 {
     GNSS_IC_CC1161W = 0,    /*!< CC1161W GNSS chip model */
     GNSS_IC_CC1177W,        /*!< CC1177W GNSS chip model */
+    GNSS_IC_BK166X,         /*!< BK166X/PL801C GNSS chip model */
 } liot_gnss_ic_model_e;
 
 /*!

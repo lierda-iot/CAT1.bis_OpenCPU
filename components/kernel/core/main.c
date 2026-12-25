@@ -48,4 +48,5 @@ __L_APP_HEAD_ app_header_t head =
     .filesys_addr = PKGFLXFS_IMG_ADDR,
     .filesys_size = PKGFLXFS_IMG_SIZE,
     .appInfo = (uint32_t)&appInfo,
+    .getAppFuncs = (uint32_t)getAppFuncs,
 };

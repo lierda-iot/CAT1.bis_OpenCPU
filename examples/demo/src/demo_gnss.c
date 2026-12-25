@@ -26,8 +26,9 @@
 
 #define AGNSS_DEMO_ENABLE 1
 
-#define GNSS_TEST_E1_0G
+//#define GNSS_TEST_E1_0G
 //#define GNSS_TEST_E0_0G
+#define GNSS_TEST_K2G3_0G
 
 // Timer related definitions
 #define GNSS_WORK_TIMEOUT     (60*1000)  // 1 minute
@@ -247,6 +248,9 @@ void start_gnss_module(void)
 #elif defined (GNSS_TEST_E1_0G)
     gnss_config.gnss_ic_model = GNSS_IC_CC1177W;
     gnss_config.gnsscfg_type = LIOT_GNSS_CFG_TYPE_BEIDOU;
+#elif defined (GNSS_TEST_K2G3_0G)
+    gnss_config.gnss_ic_model = GNSS_IC_BK166X;
+    gnss_config.gnsscfg_type = LIOT_GNSS_CFG_TYPE_GPS | LIOT_GNSS_CFG_TYPE_BEIDOU;
 #endif
     gnss_config.gnssnmea_type = LIOT_GNSS_NMEA_TYPE_GGA | LIOT_GNSS_NMEA_TYPE_GSA;
     gnss_config.apflash = 0;

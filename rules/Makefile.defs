@@ -3,7 +3,7 @@
 ###########################################################
 SDK_VERSION_MAJOR := 1
 SDK_VERSION_MINOR := 8
-SDK_VERSION_PATCH_MAJOR := 0
+SDK_VERSION_PATCH_MAJOR := 1
 SDK_VERSION_PATCH_MINOR := 0
 SDK_VERSION := $(SDK_VERSION_MAJOR).$(SDK_VERSION_MINOR).$(SDK_VERSION_PATCH_MAJOR).$(SDK_VERSION_PATCH_MINOR)
 
@@ -20,6 +20,14 @@ APP_VERSION ?= 01
 # secboot ctrl
 ###########################################################
 BUILD_COMP_SECBOOT_EN		?= n
+
+###########################################################
+# resuser flash size
+###########################################################
+RESUSER_FLASH_SIZE ?=
+ifneq ($(RESUSER_FLASH_SIZE),)
+CFLAGS_DEFS += -DCONFIG_RESUSER_FLASH_SIZE=$(RESUSER_FLASH_SIZE)
+endif
 
 ###########################################################
 # mem adjust

@@ -1,6 +1,8 @@
 
+#include <string.h>
 #include "liot_type.h"
 #include "lierda_defcfg.h"
+#include "main.h"
 #include "defaultini.h"
 
 #define __L_CFG_MAP_ __attribute__((section(".cfgmap")))
@@ -182,3 +184,31 @@ __L_CFG_MAP_ appcfg_t lsdk_cfg =
     .pdpcfg_addr = __INICFG_PDPADDR__,
     .pscfg_addr = __INICFG_PSCFG_ADDR__,
 };
+
+/* .app_funcs 段起止符号，由链接脚本 app.ld 提供 */
+extern const app_func_entry_t __app_funcs_start[];
+extern const app_func_entry_t __app_funcs_stop[];
+
+/**
+ * @brief  按名称查询应用注册的回调函数地址
+ * @param[in] name 回调名称字符串
+ * @return 函数地址；未找到返回 0
+ */
+uint32_t getAppFuncs(const char *name)
+{
+    const app_func_entry_t *entry = NULL;
+
+    if (name == NULL)
+    {
+        return 0U;
+    }
+
+    for (entry = __app_funcs_start; entry < __app_funcs_stop; entry++)
+    {
+        if ((entry->name != NULL) && (strcmp(entry->name, name) == 0))
+        {
+            return (uint32_t)entry->func;
+        }
+    }
+    return 0U;
+}
