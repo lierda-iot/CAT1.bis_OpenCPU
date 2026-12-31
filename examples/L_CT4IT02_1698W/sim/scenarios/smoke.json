@@ -1,0 +1,350 @@
+{
+  "name": "pc-sim smoke",
+  "description": "Every compiled scene renders twice with identical bytes; a different clock moves the hands. The product opens on the one-cell drawer: swipes page cells, a sideways swipe on an app page is inert, swiping up from an app opens the drawer on that app's cell, and swiping down while the drawer is up does nothing. Tapping a cell opens the app on the device only (the host stubs the app openers). Runs from examples/L_CT4IT02_1698W/sim with --keep out/scenario.",
+  "runs": [
+    {
+      "id": "verify",
+      "scene": "sim",
+      "frames": 3
+    },
+    {
+      "id": "ui",
+      "scene": "ui",
+      "frames": 6
+    },
+    {
+      "id": "ui-tap",
+      "scene": "ui",
+      "frames": 6,
+      "tap": "180,180"
+    },
+    {
+      "id": "app-card",
+      "scene": "app",
+      "frames": 6,
+      "tap": "180,180"
+    },
+    {
+      "id": "entry",
+      "scene": "app",
+      "frames": 40
+    },
+    {
+      "id": "watch-10",
+      "scene": "watch",
+      "frames": 3,
+      "time": "10:08:30"
+    },
+    {
+      "id": "watch-3",
+      "scene": "watch",
+      "frames": 3,
+      "time": "03:00:00"
+    },
+    {
+      "id": "baji",
+      "scene": "app",
+      "screen": "baji",
+      "frames": 20
+    },
+    {
+      "id": "attitude",
+      "scene": "app",
+      "screen": "attuition",
+      "frames": 3
+    },
+    {
+      "id": "salary",
+      "scene": "app",
+      "screen": "salary",
+      "frames": 20
+    },
+    {
+      "id": "positioning",
+      "scene": "app",
+      "screen": "positioning",
+      "frames": 20
+    },
+    {
+      "id": "mp3",
+      "scene": "app",
+      "screen": "mp3",
+      "frames": 20
+    },
+    {
+      "id": "goto-baji",
+      "scene": "app",
+      "screen": "time",
+      "goto": "baji",
+      "frames": 40
+    },
+    {
+      "id": "goto-attitude",
+      "scene": "app",
+      "screen": "time",
+      "goto": "attuition",
+      "frames": 40
+    },
+    {
+      "id": "goto-salary",
+      "scene": "app",
+      "screen": "time",
+      "goto": "salary",
+      "frames": 40
+    },
+    {
+      "id": "goto-positioning",
+      "scene": "app",
+      "screen": "time",
+      "goto": "positioning",
+      "frames": 40
+    },
+    {
+      "id": "goto-mp3",
+      "scene": "app",
+      "screen": "time",
+      "goto": "mp3",
+      "frames": 40
+    },
+    {
+      "id": "app-swipe-right-inert",
+      "scene": "app",
+      "screen": "baji",
+      "frames": 40,
+      "slide": "60,180,300,180"
+    },
+    {
+      "id": "app-swipe-left-inert",
+      "scene": "app",
+      "screen": "attuition",
+      "frames": 40,
+      "slide": "300,180,60,180"
+    },
+    {
+      "id": "app-up-menu",
+      "scene": "app",
+      "screen": "salary",
+      "frames": 110,
+      "slide": "180,300,180,60"
+    },
+    {
+      "id": "menu-cell-3",
+      "scene": "app",
+      "frames": 110,
+      "slide": [
+        "300,180,60,180",
+        "300,180,60,180",
+        "300,180,60,180"
+      ]
+    },
+    {
+      "id": "salary-late",
+      "scene": "app",
+      "screen": "salary",
+      "frames": 70
+    },
+    {
+      "id": "entry-late",
+      "scene": "app",
+      "frames": 110
+    },
+    {
+      "id": "menu-first-right",
+      "scene": "app",
+      "frames": 40,
+      "slide": "60,180,300,180"
+    },
+    {
+      "id": "menu-next-cell",
+      "scene": "app",
+      "frames": 40,
+      "slide": "300,180,60,180"
+    },
+    {
+      "id": "menu-open",
+      "scene": "app",
+      "frames": 40,
+      "slide": "180,300,180,60"
+    },
+    {
+      "id": "menu-next",
+      "scene": "app",
+      "frames": 70,
+      "slide": [
+        "180,300,180,60",
+        "300,180,60,180"
+      ]
+    },
+    {
+      "id": "menu-prev",
+      "scene": "app",
+      "frames": 70,
+      "slide": [
+        "180,300,180,60",
+        "300,180,60,180",
+        "60,180,300,180"
+      ]
+    },
+    {
+      "id": "menu-close",
+      "scene": "app",
+      "frames": 70,
+      "slide": [
+        "180,300,180,60",
+        "180,60,180,300"
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "different": [
+        "watch-10",
+        "watch-3"
+      ]
+    },
+    {
+      "different": [
+        "ui",
+        "attitude"
+      ]
+    },
+    {
+      "different": [
+        "baji",
+        "entry"
+      ]
+    },
+    {
+      "different": [
+        "attitude",
+        "salary"
+      ]
+    },
+    {
+      "different": [
+        "salary",
+        "positioning"
+      ]
+    },
+    {
+      "different": [
+        "positioning",
+        "mp3"
+      ]
+    },
+    {
+      "same": [
+        "goto-baji",
+        "baji"
+      ]
+    },
+    {
+      "same": [
+        "goto-attitude",
+        "attitude"
+      ]
+    },
+    {
+      "same": [
+        "goto-salary",
+        "salary"
+      ]
+    },
+    {
+      "same": [
+        "goto-positioning",
+        "positioning"
+      ]
+    },
+    {
+      "same": [
+        "goto-mp3",
+        "mp3"
+      ]
+    },
+    {
+      "different": [
+        "entry",
+        "watch-10"
+      ]
+    },
+    {
+      "same": [
+        "app-swipe-right-inert",
+        "baji"
+      ]
+    },
+    {
+      "same": [
+        "app-swipe-left-inert",
+        "attitude"
+      ]
+    },
+    {
+      "different": [
+        "app-up-menu",
+        "salary-late"
+      ]
+    },
+    {
+      "different": [
+        "app-up-menu",
+        "entry-late"
+      ]
+    },
+    {
+      "same": [
+        "app-up-menu",
+        "menu-cell-3"
+      ]
+    },
+    {
+      "different": [
+        "menu-next-cell",
+        "entry"
+      ]
+    },
+    {
+      "same": [
+        "menu-open",
+        "entry"
+      ]
+    },
+    {
+      "different": [
+        "menu-next",
+        "menu-open"
+      ]
+    },
+    {
+      "same": [
+        "menu-prev",
+        "menu-open"
+      ]
+    },
+    {
+      "different": [
+        "menu-first-right",
+        "entry"
+      ]
+    },
+    {
+      "same": [
+        "menu-close",
+        "menu-open"
+      ]
+    },
+    {
+      "different": [
+        "app-card",
+        "entry"
+      ]
+    },
+    {
+      "different": [
+        "menu-first-right",
+        "menu-open"
+      ]
+    }
+  ]
+}

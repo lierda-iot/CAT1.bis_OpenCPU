@@ -16,10 +16,12 @@ DEFINI ?= $(TOP)/config/default.ini
 IOINI  ?= $(TOP)/config/iodriver.ini
 
 $(BUILDDIR)/components/precfg/src/defaultini.h:
+	@mkdir -p $(dir $@)
 	$(Q)$(GEN_DEFCFG) -i $(DEFINI) -o $@
 	$(Q)$(ECHO) "GE $@"
 
 $(BUILDDIR)/components/precfg/src/pin.c: $(IOINI)
+	@mkdir -p $(dir $@)
 	$(Q)$(GEN_IORESOURCE) -i $(IOINI) -o $@
 	$(Q)$(ECHO) "GE $@"
 

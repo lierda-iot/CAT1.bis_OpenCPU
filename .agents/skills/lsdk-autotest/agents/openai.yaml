@@ -1,0 +1,3 @@
+display_name: "Automated Testing"
+short_description: "Project-level automated testing for the Lierda OpenCPU SDK: run_autotest.py layered execution (L0 contract / L1 host unit / L2 artifact / L3 hardware-in-loop), parameters..."
+default_prompt: "$lsdk-autotest"

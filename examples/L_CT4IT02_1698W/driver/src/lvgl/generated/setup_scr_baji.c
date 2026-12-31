@@ -24,8 +24,22 @@ void setup_scr_baji(lv_ui *ui)
     lv_obj_set_scrollbar_mode(ui->baji, LV_SCROLLBAR_MODE_OFF);
 
     //Write style for baji, Part: LV_PART_MAIN, State: LV_STATE_DEFAULT.
+    /* Product default: no full-screen poster. This screen used to be
+       painted by the bitmap below, so with the poster off it has to paint
+       itself or it stays fully transparent and the previous page shows
+       through. The gradient keeps the app's tile colour at 22% so the
+       page and its menu cell read as one family. Regenerating this file
+       with GUI Guider drops the branch: see
+       docs/internal/plans/menu_no_poster_plan_2026-12-12.md. */
+#if defined(APP_POSTER_EN) && APP_POSTER_EN
     lv_obj_set_style_bg_opa(ui->baji, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_img_src(ui->baji, &_baji_360x360, LV_PART_MAIN|LV_STATE_DEFAULT);
+#else
+    lv_obj_set_style_bg_opa(ui->baji, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_color(ui->baji, lv_color_hex(0x332C24), LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_grad_color(ui->baji, lv_color_hex(0x0E1626), LV_PART_MAIN|LV_STATE_DEFAULT);
+    lv_obj_set_style_bg_grad_dir(ui->baji, LV_GRAD_DIR_VER, LV_PART_MAIN|LV_STATE_DEFAULT);
+#endif
     lv_obj_set_style_bg_img_opa(ui->baji, 255, LV_PART_MAIN|LV_STATE_DEFAULT);
     lv_obj_set_style_bg_img_recolor_opa(ui->baji, 0, LV_PART_MAIN|LV_STATE_DEFAULT);
 

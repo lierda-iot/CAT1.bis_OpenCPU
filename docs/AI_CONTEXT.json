@@ -1,0 +1,1200 @@
+{
+  "schema_version": "lsdk-ai-context/3",
+  "purpose": "Machine-readable hardware context for AI coding agents. Read this first; follow 'source' pointers for depth. Layer policy: 'always_inject.platform' is shared by the whole chip family; 'always_inject.board' is specific to this board; 'on_demand_index' is a lookup table to be read selectively.",
+  "board": "L_CT4IT02_1698W",
+  "platform": "EC718",
+  "generated_at": "2026-12-31T14:05:36",
+  "generator": {
+    "tool": ".agents/tools/contextpack/gen_context.py",
+    "mode": "scan+curated (two-level: platform/board)",
+    "registry": ".agents/tools/contextpack/platforms.json",
+    "note": "regenerate after touching any source file listed in a 'sources' block"
+  },
+  "repo": {
+    "branch": "L_CT4IT02_1698W",
+    "commit": "bc95a0fc",
+    "source": [
+      "git rev-parse"
+    ]
+  },
+  "always_inject": {
+    "platform": {
+      "chip_family": "EC718",
+      "modem_registry": {
+        "pkg_list": [
+          "F6B_A",
+          "F6D_A",
+          "F7B_A",
+          "F9D_A",
+          "K2B_A",
+          "K2E_A",
+          "K2F_A",
+          "F6D_GL",
+          "F6C_A",
+          "F6D_LGU",
+          "K2B_LGU",
+          "F8D_A",
+          "F8A_A",
+          "F6D_D",
+          "F9D_D",
+          "F7D_A",
+          "F6D_B",
+          "F6D_C",
+          "F6D_GL_B",
+          "F9D_B"
+        ],
+        "pkg_modems": {
+          "F6B_A": [
+            "NT26FCNB60WNA"
+          ],
+          "F6D_A": [
+            "NT26FCND60NNA",
+            "NT26FEUD60NNA",
+            "NT26F6D0",
+            "NT26F6D0_EU",
+            "NT26F6D0_LA",
+            "NT26F6D0_NA"
+          ],
+          "F6D_B": [
+            "NT26FCND60NNA",
+            "NT26FEUD60NNA",
+            "NT26F6D0",
+            "NT26F6D0_EU",
+            "NT26F6D0_LA",
+            "NT26F6D0_NA"
+          ],
+          "F6D_C": [
+            "NT26FCND60NNA",
+            "NT26FEUD60NNA",
+            "NT26F6D0",
+            "NT26F6D0_EU",
+            "NT26F6D0_LA",
+            "NT26F6D0_NA"
+          ],
+          "F6D_D": [
+            "NT26FCND60NNA",
+            "NT26FEUD60NNA",
+            "NT26F6D0",
+            "NT26F6D0_EU",
+            "NT26F6D0_LA",
+            "NT26F6D0_NA"
+          ],
+          "F7B_A": [
+            "NT26FCNB70WNA"
+          ],
+          "F7D_A": [
+            "NT26F7D0"
+          ],
+          "F9D_A": [
+            "NT26F9D0"
+          ],
+          "F9D_B": [
+            "NT26F9D0"
+          ],
+          "F9D_D": [
+            "NT26F9D0"
+          ],
+          "F8D_A": [
+            "NT26F8D0",
+            "NT26F8D0-0K",
+            "NT26F8D0-0TK"
+          ],
+          "F8A_A": [
+            "NT21F8A0-0TSK"
+          ],
+          "K2B_A": [
+            "NT26K2B1",
+            "NT26K2B3"
+          ],
+          "K2E_A": [
+            "NT26K2E0",
+            "NT26K2E1_0G",
+            "NT26K2E0_0G"
+          ],
+          "K2F_A": [
+            "NT26KCNF20NNA"
+          ],
+          "F6D_GL": [
+            "NT26F6D0_GL"
+          ],
+          "F6D_GL_B": [
+            "NT26F6D0_GL"
+          ],
+          "F6C_A": [
+            "NT26F6C0"
+          ],
+          "F6D_LGU": [
+            "NT26F6D1"
+          ],
+          "K2B_LGU": [
+            "NT26KCNF20NNK"
+          ]
+        },
+        "modem_count": 45
+      },
+      "port_model": {
+        "at": {
+          "description": "Lierda At Port",
+          "roles": [
+            "AT commands",
+            "application log (liot_trace)"
+          ],
+          "baud": 115200,
+          "evidence": {
+            "appLogPort": "0",
+            "logPortSel": "0"
+          }
+        },
+        "download": {
+          "description": "Lierda QDLoade Port",
+          "note": "vendor spelling 'QDLoade' is intentional"
+        },
+        "log": {
+          "description": "Lierda Log Port",
+          "note": "0 bytes on this family's projects"
+        },
+        "uart_fallback": {
+          "description": "Silicon Labs CP210x"
+        },
+        "identification_rule": "match the Windows description string; never hardcode a COM number (use COMx in docs)"
+      },
+      "platform_constraints": [
+        {
+          "rule": "Do not rely on 64-bit format output (%lld/%llu/PRI64...); use 32-bit for timestamps/sizes/counters",
+          "source": ".agents/tools/contextpack/platforms/EC718.md"
+        },
+        {
+          "rule": "liot_trace takes at most 4 dynamic arguments per line",
+          "source": ".agents/tools/contextpack/platforms/EC718.md"
+        },
+        {
+          "rule": "LIOT_PRINTF already appends CRLF; do not repeat newlines in the format string",
+          "source": ".agents/tools/contextpack/platforms/EC718.md"
+        },
+        {
+          "rule": "Serial ports are identified by description string, never by a fixed COM number",
+          "source": ".agents/tools/contextpack/platforms/EC718.md"
+        },
+        {
+          "rule": "First boot log lines are lost during USB re-enumeration after flashing; capture windows must tolerate this",
+          "source": ".agents/tools/contextpack/platforms/EC718.md"
+        },
+        {
+          "rule": "Tracked repo files are not modified in place; new work ships as new files (git status self-check before delivery)",
+          "source": ".agents/tools/contextpack/platforms/EC718.md"
+        },
+        {
+          "rule": "Screen UI work (new page / widget / font / colour / layout): draw it in the PC simulator first (sim/tools/run.py; SDL2 is prepared on first use, no hardware); --only sim green before flashing; a simulator pass is Host evidence only, not a device pass",
+          "source": ".agents/tools/contextpack/platforms/EC718.md"
+        }
+      ],
+      "sources": [
+        "rules/Makefile.modem",
+        "config/default.ini",
+        ".agents/tools/contextpack/platforms/EC718.md"
+      ],
+      "verified": "2026-10-19"
+    },
+    "board": {
+      "identity": {
+        "project": "L_CT4IT02_1698W",
+        "modem": "NT26F8D0",
+        "modem_pkg": "F8D_A",
+        "compatibility": {
+          "rule": "board (modem, modem_pkg) must match the platform modem registry",
+          "registry": "rules/Makefile.modem",
+          "supported": true,
+          "reason": "modem 'NT26F8D0' is listed in F8D_A_SUPPORT_MODEMS",
+          "expected_pkg_for_modem": "F8D_A"
+        },
+        "sources": [
+          "examples/L_CT4IT02_1698W/AGENTS.md"
+        ],
+        "verified": "2026-10-19"
+      },
+      "build": {
+        "base_command": "<entry> all PROJECT=<board> MODEM=<modem> MODEMPKG=<modem_pkg> BUILD_MODE=<demo|app>",
+        "entry": {
+          "windows": ".\\build.bat",
+          "linux": "make",
+          "note": "Windows: make/gcc are NOT on PATH in a plain shell - that is normal, build.bat supplies them; never conclude 'cannot build here' from a missing make. Linux: system make; flashing is Windows-only."
+        },
+        "modes": {
+          "demo": {
+            "default": true,
+            "entry": "examples/L_CT4IT02_1698W/demo/src/0demo_main.c",
+            "switch_namespace": "HWDEMO_*_EN"
+          },
+          "app": {
+            "default": false,
+            "entry": "examples/L_CT4IT02_1698W/app/src/user_main.c",
+            "switch_namespace": "APP_*_EN",
+            "requires": "at least one APP_*_EN=y (Makefile $(error) otherwise)"
+          }
+        },
+        "app_version": "01",
+        "sources": [
+          "examples/L_CT4IT02_1698W/config",
+          "examples/L_CT4IT02_1698W/Makefile"
+        ]
+      },
+      "switches": {
+        "origin_default": "config",
+        "hw_demo": {
+          "HWDEMO_ATCMD_BAT_EN": {
+            "value": "y"
+          },
+          "HWDEMO_ATCMD_EN": {
+            "value": "y"
+          },
+          "HWDEMO_ATCMD_MP3_EN": {
+            "value": "y"
+          },
+          "HWDEMO_ATCMD_SLEEP_EN": {
+            "value": "y"
+          },
+          "HWDEMO_ATCMD_TONE_EN": {
+            "value": "y"
+          },
+          "HWDEMO_ATCMD_UI_EN": {
+            "value": "n"
+          },
+          "HWDEMO_AUDIO_ES8375_EN": {
+            "value": "n"
+          },
+          "HWDEMO_AUDIO_METER_EN": {
+            "value": "n"
+          },
+          "HWDEMO_AUDIO_MODE": {
+            "value": "tone"
+          },
+          "HWDEMO_BATTERY_ADC_DIV_DEN": {
+            "value": "1"
+          },
+          "HWDEMO_BATTERY_ADC_DIV_NUM": {
+            "value": "3"
+          },
+          "HWDEMO_BATTERY_ADC_EN": {
+            "value": "n"
+          },
+          "HWDEMO_BATTERY_ADC_SRC": {
+            "value": "vbat"
+          },
+          "HWDEMO_BATTERY_ADC_WINDOW_MAX_MV": {
+            "value": "4300"
+          },
+          "HWDEMO_BATTERY_ADC_WINDOW_MIN_MV": {
+            "value": "2800"
+          },
+          "HWDEMO_BATTERY_UI_LVGL_EN": {
+            "value": "n"
+          },
+          "HWDEMO_BUTTON_PWRKEY_EN": {
+            "value": "n"
+          },
+          "HWDEMO_BUTTON_TOUCHKEY_EN": {
+            "value": "n"
+          },
+          "HWDEMO_BUTTON_TOUCHTEST_EN": {
+            "value": "n"
+          },
+          "HWDEMO_EXTFLASH_EN": {
+            "value": "n"
+          },
+          "HWDEMO_EXTFLASH_MODE": {
+            "value": "raw"
+          },
+          "HWDEMO_EXTFLASH_P25Q64_EN": {
+            "value": "n"
+          },
+          "HWDEMO_EXTFLASH_P25Q64_LFS_EN": {
+            "value": "n"
+          },
+          "HWDEMO_FOTA_EN": {
+            "value": "n"
+          },
+          "HWDEMO_GNSS_EN": {
+            "value": "n"
+          },
+          "HWDEMO_KV_EN": {
+            "value": "n"
+          },
+          "HWDEMO_LCD_EN": {
+            "value": "n"
+          },
+          "HWDEMO_LVGL_PHOTO_LFS_EN": {
+            "value": "n"
+          },
+          "HWDEMO_SC7A20H_EN": {
+            "value": "n"
+          },
+          "HWDEMO_SLEEP_EN": {
+            "value": "n"
+          }
+        },
+        "app": {
+          "APP_ATTITUDE_EN": {
+            "value": "n"
+          },
+          "APP_BAJI_EN": {
+            "value": "y"
+          },
+          "APP_BOARD_MAP_SETTINGS_ICON_EN": {
+            "value": "n"
+          },
+          "APP_BOOT_SPLASH_EN": {
+            "value": "n"
+          },
+          "APP_BOOT_SPLASH_MODE": {
+            "value": "gif"
+          },
+          "APP_EXPLORE_EN": {
+            "value": "y"
+          },
+          "APP_GNSS_RAW_AT_EN": {
+            "value": "n"
+          },
+          "APP_GNSS_RAW_BRIDGE_EN": {
+            "value": "n"
+          },
+          "APP_GNSS_RAW_FWD_EN": {
+            "value": "n"
+          },
+          "APP_LOCATION_EN": {
+            "value": "n"
+          },
+          "APP_MENU_AI_ROBOT_LABEL_EN": {
+            "value": "y"
+          },
+          "APP_MENU_DRAWER_CLOCK_EN": {
+            "value": "y"
+          },
+          "APP_MENU_HOME_DUAL_EN": {
+            "value": "y"
+          },
+          "APP_MENU_HOME_MAP": {
+            "value": "n"
+          },
+          "APP_MENU_HOME_PERSIST_EN": {
+            "value": "n"
+          },
+          "APP_MENU_ICON_BITMAP_EN": {
+            "value": "y"
+          },
+          "APP_MISS_EN": {
+            "value": "n"
+          },
+          "APP_MP3_EN": {
+            "value": "n"
+          },
+          "APP_MP3_HEADLESS_EN": {
+            "value": "n"
+          },
+          "APP_POMODORO_BENCH": {
+            "value": "n"
+          },
+          "APP_POMODORO_EN": {
+            "value": "n"
+          },
+          "APP_POMODORO_PERSIST": {
+            "value": "n"
+          },
+          "APP_POSTER_EN": {
+            "value": "n"
+          },
+          "APP_QUIZ_EN": {
+            "value": "n"
+          },
+          "APP_RECORD_CARD_EN": {
+            "value": "y"
+          },
+          "APP_RECORD_CARD_MAX_SECONDS": {
+            "value": "300"
+          },
+          "APP_RECORD_CARD_OPUS_EN": {
+            "value": "n"
+          },
+          "APP_SALARY_EN": {
+            "value": "n"
+          },
+          "APP_SETTINGS_EN": {
+            "value": "y"
+          },
+          "APP_TETRIS_EN": {
+            "value": "n"
+          },
+          "APP_WATCHFACE_EARTH_2015_EN": {
+            "value": "y"
+          },
+          "APP_WATCHFACE_EN": {
+            "value": "n"
+          },
+          "APP_XIAOZHI_EN": {
+            "value": "n"
+          },
+          "APP_BOOT_SPLASH_DIR": {
+            "value": "$(APP_DIR)/src/app_boot_splash",
+            "origin": "makefile-fallback"
+          },
+          "APP_BUILD_GIT_SHORT": {
+            "value": "unknown",
+            "origin": "makefile-fallback"
+          },
+          "APP_BUILD_MODE": {
+            "value": "unknown",
+            "origin": "makefile-fallback"
+          },
+          "APP_BUILD_PROJECT": {
+            "value": "unknown",
+            "origin": "makefile-fallback"
+          },
+          "APP_DIR": {
+            "value": "$(TOP)/$(CUSTOM_DIR)/app",
+            "origin": "makefile-fallback"
+          },
+          "APP_DIR_REL": {
+            "value": "$(CUSTOM_DIR)/app",
+            "origin": "makefile-fallback"
+          },
+          "APP_MENU_ICONS_EN": {
+            "value": "$(_APP_MENU_ICONS_DERIVED)",
+            "origin": "makefile-fallback"
+          },
+          "APP_MENU_NEEDED": {
+            "value": "y",
+            "origin": "makefile-fallback"
+          },
+          "APP_WATCHFACE_EARTH_2015_EFFECTIVE": {
+            "value": "1",
+            "origin": "makefile-fallback"
+          }
+        },
+        "sources": [
+          "examples/L_CT4IT02_1698W/config",
+          "examples/L_CT4IT02_1698W/Makefile"
+        ]
+      },
+      "pinmap": {
+        "sections": {
+          "uart": {
+            "uart0_default": "1",
+            "uart1_default": "1",
+            "uart2_default": "0",
+            "uart2_pin_tx": {
+              "pin": 56,
+              "pinmux": 2
+            },
+            "uart2_pin_rx": {
+              "pin": 55,
+              "pinmux": 2
+            }
+          },
+          "i2c": {
+            "i2c0_default": "0",
+            "i2c1_default": "1",
+            "i2c0_pin_scl": {
+              "pin": 39,
+              "pinmux": 2
+            },
+            "i2c0_pin_sda": {
+              "pin": 38,
+              "pinmux": 2
+            }
+          }
+        },
+        "sources": [
+          "examples/L_CT4IT02_1698W/iodriver.ini"
+        ],
+        "verified": "2026-10-19"
+      },
+      "golden_samples": {
+        "spec": "tools/flashtools/flash_cli/specs/identity.json",
+        "port_name": "Lierda At Port",
+        "baud": 115200,
+        "samples": [
+          {
+            "name": "ATI -> manufacturer/product",
+            "command": "ATI",
+            "expect_substring": [
+              "Lierda",
+              "NT26F9D0"
+            ],
+            "source": "tools/flashtools/flash_cli/specs/identity.json"
+          },
+          {
+            "name": "AT+CGMR -> firmware version",
+            "command": "AT+CGMR",
+            "expect_substring": [
+              "F9D_A_V0101"
+            ],
+            "source": "tools/flashtools/flash_cli/specs/identity.json"
+          },
+          {
+            "name": "AT+CSQ -> signal quality reported",
+            "command": "AT+CSQ",
+            "expect_substring": [
+              "+CSQ:"
+            ],
+            "source": "tools/flashtools/flash_cli/specs/identity.json"
+          },
+          {
+            "name": "AT+CGMR full version string (measured)",
+            "command": "AT+CGMR",
+            "expect_substring": [
+              "F9D_A_V0101-1.7.5.0_appV01"
+            ],
+            "source": "tools/flashtools/FLASH_USAGE.md"
+          }
+        ],
+        "sources": [
+          "tools/flashtools/flash_cli/specs/identity.json",
+          "tools/flashtools/FLASH_USAGE.md"
+        ],
+        "verified": "2026-10-19"
+      },
+      "board_constraints": [
+        {
+          "rule": "BUILD_MODE has exactly two values (demo default / app); app mode errors out unless at least one APP_*_EN=y",
+          "source": "examples/L_CT4IT02_1698W/Makefile"
+        },
+        {
+          "rule": "LCD is a ROUND 360x360 touch panel: the four corners are outside the visible area, so keep interactive widgets inside the centred 254x254 square and lay out with TOP_MID instead of corner alignment",
+          "source": "examples/L_CT4IT02_1698W/docs/hardware/board-guide.md",
+          "verified": "2026-10-19",
+          "evidence": "board owner, 2026-11-24"
+        },
+        {
+          "rule": "Backlight PWM is inverted (larger duty = darker): raw PWM brightness is 100 - level, and liot_lcd_set_brightness() 0..100 has not been calibrated against real luminance yet",
+          "source": "examples/L_CT4IT02_1698W/docs/hardware/board-guide.md",
+          "verified": "2026-10-19",
+          "evidence": "board owner, 2026-11-24 (polarity); luminance mapping still unmeasured"
+        },
+        {
+          "rule": "8 MiB PSRAM is not 8 MiB of app RAM: the linker RAM region is the fixed 2 MiB appsdkRam at 0x0C600000 (a base-package constant, not adjustable from the app); dynamic memory goes to the ~5.08 MiB PSRAM heap through liot_rtos_malloc(), and the two regions never share",
+          "source": "examples/L_CT4IT02_1698W/docs/hardware/board-guide.md",
+          "verified": "2026-12-02",
+          "evidence": "base package F9D_A: partition_info.txt appsdkRam row + ELF symbols heap_endAddr_psram/cust_heap_size; docs/internal/reference/f9d-a-psram-layout-and-2mb-app-ram.md"
+        },
+        {
+          "rule": "NVRAM single-partition write size must stay <= 512 B; writing the full 2048 B partition hard-resets the module",
+          "source": "examples/L_CT4IT02_1698W/demo/src/demo_kv/docs/demo_kv.md",
+          "verified": "2026-10-19",
+          "evidence": "2026-10-18 hardware test: Liot_nvmWrite(data, 2048, 0) crashed inside nvramSave2FacAp"
+        }
+      ]
+    }
+  },
+  "on_demand_index": {
+    "commands": {
+      "build": "make all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=demo [HWDEMO_*_EN=y]",
+      "build_app": "make all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=app APP_BAJI_EN=y [APP_*_EN=y]",
+      "windows_build": ".\\build.bat all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=demo [HWDEMO_*_EN=y]",
+      "linux_build": "make all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=demo [HWDEMO_*_EN=y]",
+      "hil_loop": "python tools/flashtools/flash_cli/vibe.py [pkg.binpkg] --spec tools/flashtools/flash_cli/specs/identity.json",
+      "flash": "python tools/flashtools/flash_cli/flash.py <pkg.binpkg> --verify --post-check",
+      "at_check": "python tools/flashtools/flash_cli/at_check.py --spec tools/flashtools/flash_cli/specs/<spec>.json",
+      "capture_log": "python tools/flashtools/flash_cli/capture_log.py --reset --seconds 25",
+      "list_ports": "python tools/flashtools/flash_cli/list_ports.py --lierda-only",
+      "logo_asset": "python tools/flashtools/flash_cli/logo_asset.py <image.png> --out examples/<board>/demo/src/demo_boot_splash/assets/lierda_logo_360x360.rgb565",
+      "autotest": "python examples/L_CT4IT02_1698W/tests/autotest/run_autotest.py --level static",
+      "host_test": "target in examples/L_CT4IT02_1698W/tests/Makefile: host-test CC=<gcc>",
+      "windows_host_test": ".\\build.bat -C examples/L_CT4IT02_1698W/tests host-test CC=<gcc forward-slash path>",
+      "linux_host_test": "make -C examples/L_CT4IT02_1698W/tests host-test CC=<gcc>",
+      "make_targets_that_do_not_exist": "atcheck, log, logcfg, verify, smoke, loop, burnseq, flashlog, gui - use tools/flashtools/flash_cli/*.py instead",
+      "context_regen": "python .agents/tools/contextpack/gen_context.py --board L_CT4IT02_1698W",
+      "context_check": "python .agents/tools/contextpack/gen_context.py --check --board L_CT4IT02_1698W",
+      "sources": [
+        "tools/flashtools/flash_cli/specs/README.md",
+        "tools/flashtools/FLASH_USAGE.md",
+        "examples/L_CT4IT02_1698W/tests/autotest/README.md"
+      ]
+    },
+    "demos": {
+      "demos": [
+        {
+          "name": "demo_atcmd",
+          "wired_in_makefile": true,
+          "c_files": 2
+        },
+        {
+          "name": "demo_audio_es8375",
+          "wired_in_makefile": true,
+          "c_files": 12
+        },
+        {
+          "name": "demo_battery",
+          "wired_in_makefile": true,
+          "c_files": 5
+        },
+        {
+          "name": "demo_button",
+          "wired_in_makefile": true,
+          "c_files": 8
+        },
+        {
+          "name": "demo_extflash",
+          "wired_in_makefile": true,
+          "c_files": 9
+        },
+        {
+          "name": "demo_fota",
+          "wired_in_makefile": true,
+          "c_files": 2
+        },
+        {
+          "name": "demo_gnss",
+          "wired_in_makefile": true,
+          "c_files": 2
+        },
+        {
+          "name": "demo_kv",
+          "wired_in_makefile": true,
+          "c_files": 2
+        },
+        {
+          "name": "demo_lcd",
+          "wired_in_makefile": true,
+          "c_files": 1
+        },
+        {
+          "name": "demo_sc7a20h",
+          "wired_in_makefile": true,
+          "c_files": 2
+        },
+        {
+          "name": "demo_sleep",
+          "wired_in_makefile": true,
+          "c_files": 5
+        }
+      ],
+      "count": 11,
+      "dir": "examples/L_CT4IT02_1698W/demo/src",
+      "sources": [
+        "examples/L_CT4IT02_1698W/Makefile"
+      ]
+    },
+    "specs": {
+      "specs": [
+        {
+          "file": "tools/flashtools/flash_cli/specs/at_check_schema.json",
+          "role": "schema"
+        },
+        {
+          "file": "tools/flashtools/flash_cli/specs/identity.json",
+          "role": "spec"
+        },
+        {
+          "file": "tools/flashtools/flash_cli/specs/identity_v02.json",
+          "role": "spec"
+        },
+        {
+          "file": "tools/flashtools/flash_cli/specs/tone_full.json",
+          "role": "spec"
+        },
+        {
+          "file": "tools/flashtools/flash_cli/specs/tone_smoke.json",
+          "role": "spec"
+        }
+      ],
+      "sources": [
+        "tools/flashtools/flash_cli/specs/README.md"
+      ]
+    },
+    "skills": {
+      "skills": [
+        "lsdk-at-check",
+        "lsdk-autotest",
+        "lsdk-build",
+        "lsdk-codegraph",
+        "lsdk-dev-loop",
+        "lsdk-dist-sync",
+        "lsdk-dsh-vibe",
+        "lsdk-env-setup",
+        "lsdk-flash",
+        "lsdk-idea",
+        "lsdk-logo-show",
+        "lsdk-new-feature",
+        "lsdk-repo-map",
+        "lsdk-serial-log",
+        "lsdk-showcase-gif",
+        "lsdk-ui-bench"
+      ],
+      "count": 16,
+      "sources": [
+        ".agents/skills/README.md"
+      ]
+    },
+    "docs": {
+      "docs": [
+        "LSDK_VibeCoding用户使用说明.md",
+        "OpenCPU接口文档.md",
+        "README.md",
+        "TROUBLESHOOTING.md",
+        "doc-conventions.md"
+      ],
+      "count": 5,
+      "sources": [
+        "docs/"
+      ]
+    },
+    "capabilities": {
+      "count": 28,
+      "grades": {
+        "积木": 17,
+        "单页": 11
+      },
+      "note": "derived from docs/product/capabilities.md; its truth is gated by .agents/tools/build/check_capabilities.py - do not edit this block, edit the table",
+      "sources": [
+        "docs/product/capabilities.md",
+        ".agents/tools/build/check_capabilities.py"
+      ],
+      "entries": [
+        {
+          "id": "demo_lcd",
+          "what": "屏亮起来、背光可调",
+          "switches": [
+            "HWDEMO_LCD_EN"
+          ],
+          "default": "n",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_lcd/docs/demo_lcd.md",
+          "conflicts": "睡眠"
+        },
+        {
+          "id": "pomodoro",
+          "what": "番茄钟：主屏极简（时间/阶段/状态/组内进度点/一行提示/三点菜单；运行 4 s…",
+          "switches": [
+            "APP_POMODORO_EN",
+            "APP_POMODORO_PERSIST",
+            "APP_POMODORO_BENCH"
+          ],
+          "default": "n",
+          "grade": "单页",
+          "doc": "../../examples/L_CT4IT02_1698W/app/src/app_pomodoro/docs/pomodoro.md",
+          "evidence": [
+            "l0_pomodoro_switch_and_mount"
+          ],
+          "conflicts": "睡眠；独占面板；app 内接管 PWRKEY（离开归还 shell）",
+          "demo": null
+        },
+        {
+          "id": "quiz",
+          "what": "每日一问",
+          "switches": [
+            "APP_QUIZ_EN"
+          ],
+          "default": "n",
+          "grade": "单页",
+          "doc": "../../examples/L_CT4IT02_1698W/app/src/app_quiz/docs/quiz.md",
+          "evidence": [
+            "l0_quiz_switch_and_mount"
+          ],
+          "conflicts": "睡眠；独占面板与 PWRKEY（长按 = 确认）",
+          "demo": null
+        },
+        {
+          "id": "tetris",
+          "what": "俄罗斯方块",
+          "switches": [
+            "APP_TETRIS_EN"
+          ],
+          "default": "n",
+          "grade": "单页",
+          "doc": "../../examples/L_CT4IT02_1698W/app/src/app_tetris/docs/tetris.md",
+          "evidence": [
+            "l0_tetris_switch_and_mount"
+          ],
+          "conflicts": "睡眠；独占面板与 PWRKEY（长按 = 硬降）",
+          "demo": null
+        },
+        {
+          "id": "demo_button",
+          "what": "按键输入",
+          "switches": [
+            "HWDEMO_BUTTON_PWRKEY_EN"
+          ],
+          "default": "n",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_button/docs/demo_button_pwrkey.md",
+          "evidence": [
+            "l0_button_pwrkey_switch_default",
+            "l0_button_pwrkey_callback_and_guard",
+            "l0_button_pwrkey_blackbox"
+          ]
+        },
+        {
+          "id": "boot-splash",
+          "what": "开机第一屏",
+          "switches": [
+            "APP_BOOT_SPLASH_EN",
+            "APP_BOOT_SPLASH_MODE"
+          ],
+          "default": "n / gif",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/app/src/app_boot_splash/docs/boot_splash.md",
+          "evidence": [
+            "l0_boot_splash_switch_default",
+            "l0_boot_splash_makefile_wiring",
+            "l0_boot_splash_standalone_contract"
+          ],
+          "conflicts": "睡眠",
+          "demo": null
+        },
+        {
+          "id": "demo_extflash",
+          "what": "照片放外部 flash 的文件系统里显示",
+          "switches": [
+            "HWDEMO_LVGL_PHOTO_LFS_EN"
+          ],
+          "default": "n",
+          "grade": "单页",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_extflash/docs/demo_lvgl_photo_lfs.md",
+          "conflicts": "睡眠、`EXTFLASH_MODE=fs` 互斥"
+        },
+        {
+          "id": "lvgl-scrshot",
+          "what": "屏幕快照 + 基线比对",
+          "switches": [
+            "LVGL_SCRSHOT_EN"
+          ],
+          "default": "n",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/ui/docs/screen_capture.md",
+          "evidence": [
+            "l0_atcmd_app_scrshot",
+            "l0_ui_scrshot_golden"
+          ],
+          "conflicts": "台架开关，产品构建不启用",
+          "demo": null
+        },
+        {
+          "id": "demo_audio_es8375",
+          "what": "音频播放/录音",
+          "switches": [
+            "HWDEMO_AUDIO_ES8375_EN",
+            "HWDEMO_AUDIO_MODE"
+          ],
+          "default": "n / tone",
+          "grade": "单页",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_audio_es8375/docs/demo_audio_es8375.md",
+          "evidence": [
+            "l0_es8375_switch_default",
+            "l0_atcmd_tonevol_registered"
+          ],
+          "conflicts": "睡眠、`MP3_HEADLESS`"
+        },
+        {
+          "id": "demo_audio_es8375-audio-meter",
+          "what": "音量计 + 二进制取帧通道",
+          "switches": [
+            "HWDEMO_AUDIO_METER_EN"
+          ],
+          "default": "n",
+          "grade": "单页",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_audio_es8375/docs/demo_audio_meter.md",
+          "evidence": [
+            "l0_audio_meter_switch_and_mount",
+            "l0_audio_meter_fixed_width"
+          ],
+          "conflicts": "睡眠；ES8375 与 tone/xiaozhi/MP3/工资计算器争用（暂无 `$(error)`，靠默认全 n）；数据口独占",
+          "demo": "demo_audio_es8375"
+        },
+        {
+          "id": "mp3",
+          "what": "放 MP3 文件",
+          "switches": [
+            "APP_MP3_EN",
+            "APP_MP3_HEADLESS_EN"
+          ],
+          "default": "n",
+          "grade": "单页",
+          "doc": "../../examples/L_CT4IT02_1698W/app/src/app_mp3/docs/demo_mp3.md",
+          "evidence": [
+            "l0_mp3_unified"
+          ],
+          "conflicts": "睡眠；`APP_MP3_HEADLESS_EN` × ES8375/工资计算器/睡眠",
+          "demo": null
+        },
+        {
+          "id": "xiaozhi",
+          "what": "小智 AI 语音对话",
+          "switches": [
+            "APP_XIAOZHI_EN"
+          ],
+          "default": "n",
+          "grade": "单页",
+          "doc": "../../examples/L_CT4IT02_1698W/app/src/app_xiaozhi/docs/xiaozhi.md",
+          "conflicts": "运行期独占 ES8375（`app_owner` CODEC）",
+          "demo": null
+        },
+        {
+          "id": "demo_sc7a20h",
+          "what": "加速度：倾斜/敲击/翻页手势",
+          "switches": [
+            "HWDEMO_SC7A20H_EN"
+          ],
+          "default": "n",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_sc7a20h/docs/demo_sc7a20h.md",
+          "conflicts": "睡眠"
+        },
+        {
+          "id": "demo_gnss",
+          "what": "GNSS 定位",
+          "switches": [
+            "HWDEMO_GNSS_EN"
+          ],
+          "default": "n",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_gnss/docs/demo_gnss.md",
+          "conflicts": "睡眠"
+        },
+        {
+          "id": "location",
+          "what": "定位页（把坐标显示在屏上）",
+          "switches": [
+            "APP_LOCATION_EN"
+          ],
+          "default": "n",
+          "grade": "单页",
+          "doc": "../../examples/L_CT4IT02_1698W/app/src/app_location/README.md",
+          "conflicts": "睡眠",
+          "demo": null
+        },
+        {
+          "id": "battery-adc",
+          "what": "电池电量与充电状态",
+          "switches": [
+            "HWDEMO_BATTERY_ADC_EN"
+          ],
+          "default": "n",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_battery/docs/demo_battery.md",
+          "evidence": [
+            "l0_battery_adc_switch_default",
+            "l0_battery_charge_core_contract"
+          ],
+          "conflicts": "睡眠",
+          "demo": null
+        },
+        {
+          "id": "demo_battery",
+          "what": "电池页面",
+          "switches": [
+            "HWDEMO_BATTERY_UI_LVGL_EN"
+          ],
+          "default": "n",
+          "grade": "单页",
+          "doc": null,
+          "conflicts": "必须同时开 `HWDEMO_BATTERY_ADC_EN`"
+        },
+        {
+          "id": "demo_sleep",
+          "what": "低功耗：唤醒源、外设断电、深睡前状态",
+          "switches": [
+            "HWDEMO_SLEEP_EN"
+          ],
+          "default": "n",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_sleep/docs/demo_sleep_用户使用说明.md",
+          "evidence": [
+            "l0_sleep_switch_default",
+            "l0_sleep_quiesce_plan"
+          ],
+          "conflicts": "**独占**：12 个外设开关都不能同开"
+        },
+        {
+          "id": "app-shell",
+          "what": "产品壳：开机诊断、菜单、时间",
+          "switches": [],
+          "default": "demo 模式",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/app/README.md",
+          "conflicts": "app 模式下 `APP_*_EN` 至少要有一个，否则固件里没东西",
+          "demo": null
+        },
+        {
+          "id": "demo_extflash-extflash",
+          "what": "外部 flash",
+          "switches": [
+            "HWDEMO_EXTFLASH_EN",
+            "HWDEMO_EXTFLASH_MODE"
+          ],
+          "default": "n / raw",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_extflash/docs/demo_extflash.md",
+          "evidence": [
+            "l0_extflash_switch_default",
+            "l0_extflash_single_entry"
+          ],
+          "conflicts": "睡眠；`fs` × `LVGL_PHOTO_LFS`",
+          "demo": "demo_extflash"
+        },
+        {
+          "id": "demo_kv",
+          "what": "键值存储",
+          "switches": [
+            "HWDEMO_KV_EN"
+          ],
+          "default": "n",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_kv/docs/demo_kv.md"
+        },
+        {
+          "id": "demo_fota",
+          "what": "差分升级",
+          "switches": [
+            "HWDEMO_FOTA_EN"
+          ],
+          "default": "n",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_fota/docs/demo_fota.md"
+        },
+        {
+          "id": "demo_atcmd",
+          "what": "AT 命令总表",
+          "switches": [
+            "HWDEMO_ATCMD_EN"
+          ],
+          "default": "y",
+          "grade": "积木",
+          "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_atcmd/docs/demo_atcmd.md",
+          "evidence": [
+            "l0_atcmd_name_consistent",
+            "l0_atcmd_single_registration"
+          ]
+        },
+        {
+          "id": "atcmd-tone",
+          "what": "声音相关的 AT 子表",
+          "switches": [
+            "HWDEMO_ATCMD_TONE_EN"
+          ],
+          "default": "y",
+          "grade": "积木",
+          "doc": null,
+          "evidence": [
+            "l0_atcmd_tonevol_registered"
+          ],
+          "conflicts": "需要 `HWDEMO_AUDIO_ES8375_EN` 才有东西可调",
+          "demo": null
+        },
+        {
+          "id": "atcmd-mp3",
+          "what": "MP3 相关 AT 子表",
+          "switches": [
+            "HWDEMO_ATCMD_MP3_EN"
+          ],
+          "default": "y",
+          "grade": "积木",
+          "doc": null,
+          "evidence": [
+            "l0_mp3_unified"
+          ],
+          "conflicts": "需要 `APP_MP3_EN`",
+          "demo": null
+        },
+        {
+          "id": "atcmd-bat",
+          "what": "电池相关 AT 子表",
+          "switches": [
+            "HWDEMO_ATCMD_BAT_EN"
+          ],
+          "default": "y",
+          "grade": "积木",
+          "doc": null,
+          "evidence": [
+            "l0_battery_adc_atcmd_switch"
+          ],
+          "conflicts": "需要 `HWDEMO_BATTERY_ADC_EN`",
+          "demo": null
+        },
+        {
+          "id": "atcmd-sleep",
+          "what": "睡眠相关 AT 子表",
+          "switches": [
+            "HWDEMO_ATCMD_SLEEP_EN"
+          ],
+          "default": "y",
+          "grade": "积木",
+          "doc": null,
+          "evidence": [
+            "l0_sleep_atcmd_registered"
+          ],
+          "conflicts": "需要 `HWDEMO_SLEEP_EN`",
+          "demo": null
+        },
+        {
+          "id": "baji",
+          "what": "吧唧相册",
+          "switches": [
+            "APP_BAJI_EN"
+          ],
+          "default": "y（仅 app 模式）",
+          "grade": "单页",
+          "doc": "apps/baji-photo/README.md",
+          "conflicts": "app 模式下 `APP_*_EN` 至少要有一个；与 `demo` 模式互不影响",
+          "demo": null
+        }
+      ]
+    },
+    "limits": {
+      "count": 8,
+      "note": "derived from docs/product/capabilities.md section 9; gated by .agents/tools/build/check_capabilities.py - edit the table",
+      "sources": [
+        "docs/product/capabilities.md",
+        ".agents/tools/build/check_capabilities.py"
+      ],
+      "limits": [
+        {
+          "id": "limit-01",
+          "what": "读取已测量的音量（RMS/峰值）",
+          "current": "无测量 API，只有设定值与回读；自算 RMS 属降级",
+          "source": "capabilities/audio-playback.md"
+        },
+        {
+          "id": "limit-02",
+          "what": "裸 ASCII 行触发 / data-mode",
+          "current": "无 data-mode；上位机口是 AT 口，只能走 AT 命令",
+          "source": "capabilities/screenshot-protocol.md"
+        },
+        {
+          "id": "limit-03",
+          "what": "日志静音窗口",
+          "current": "trace 与 AT 同口，无锁、无静音 API",
+          "source": "capabilities/screenshot-protocol.md"
+        },
+        {
+          "id": "limit-04",
+          "what": "`L_USBCOM` 作为应用串口",
+          "current": "不向用户应用开放，不能据此另开一个口",
+          "source": "capabilities/screenshot-protocol.md"
+        },
+        {
+          "id": "limit-05",
+          "what": "UI kit 自带触摸原语",
+          "current": "`ui_panel_begin()` 不注册触摸，页面要自接",
+          "source": "../../examples/L_CT4IT02_1698W/ui/ui_touch.h"
+        },
+        {
+          "id": "limit-06",
+          "what": "LVGL 内存池统计 / 固定池",
+          "current": "本工程 `LV_MEM_CUSTOM=1`，没有 LVGL 池",
+          "source": "../../examples/L_CT4IT02_1698W/driver/src/lvgl/lv_conf.h"
+        },
+        {
+          "id": "limit-07",
+          "what": "硬件计步",
+          "current": "只有 SC7A20H 三轴加速度计，没有计步器",
+          "source": "board-contract.md"
+        },
+        {
+          "id": "limit-08",
+          "what": "准确的\"当前时间\"",
+          "current": "有 RTC API，对时与掉电走时未记载",
+          "source": "board-contract.md"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "lsdk-ui-loop-gaps/1",
+  "why": "Demos that put pixels on the panel but are not in the simulator's registry. Each entry says what shim the host would need, so the gap is a decision with a cost rather than an oversight. ui_loop_coverage.py --check fails when a screen demo is neither registered nor listed here.",
+  "uncovered": [
+    {
+      "demo": "demo_lcd",
+      "page": "lcd",
+      "screen": "panel bring-up: coloured bars, circles and rectangles through raw SPI/LSPI primitives",
+      "needs": "not a shim any more: demo_lcd defines tp_touch_callback and touchMsgid itself, and the simulator already compiles driver/src/lvgl/lvgl.c which defines both - the link fails with 'multiple definition'. Registering it needs a display-owner mode in the simulator, where the demos bring their own panel glue instead of sharing the product one",
+      "cost": "high",
+      "note": "decided 2026-12-08: not closing this for now. The blocker is structural - the demo owns its own display and touch glue, which collides with the product LVGL the host compiles - so it needs a display-owner mode in the simulator, not a shim",
+      "status": "deferred"
+    },
+    {
+      "demo": "app_xiaozhi",
+      "page": "xiaozhi",
+      "screen": "voice assistant page",
+      "needs": "no demo thread exists (the page is driven by the service), plus audio and network shims",
+      "cost": "high",
+      "note": "cannot be registered as a demo thread at all today; it needs its own host entry point first"
+    },
+    {
+      "demo": "demo_button",
+      "page": "button",
+      "screen": "key monitor page (keymon) folded into demo_button",
+      "needs": "keyboard/page shims; the page reads the button ring and draws labels",
+      "cost": "medium",
+      "note": "folded 2026-12-09; not registered in the simulator yet",
+      "status": "deferred"
+    },
+    {
+      "demo": "demo_extflash",
+      "page": "photo_lfs",
+      "screen": "photo from LittleFS, folded into demo_extflash",
+      "needs": "external-flash and fs shims plus a sample image",
+      "cost": "high",
+      "note": "folded 2026-12-09; same blocker as the old photo demo",
+      "status": "deferred"
+    },
+    {
+      "demo": "demo_audio_es8375",
+      "page": "audio_meter",
+      "screen": "sound meter page folded into demo_audio_es8375",
+      "needs": "microphone/audio shims",
+      "cost": "medium",
+      "note": "folded 2026-12-09; the tone demo is headless, so this dir now also draws",
+      "status": "deferred"
+    }
+  ]
+}

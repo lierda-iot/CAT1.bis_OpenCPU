@@ -1,0 +1,139 @@
+{
+  "schema": "lsdk-publish-policy/1",
+  "board": "L_CT4IT02_1698W",
+  "revision": 7,
+  "updatedAt": "2026-12-29T18:38:59+08:00",
+  "defaultState": "held",
+  "entries": {
+    "app.attitude": {
+      "state": "published"
+    },
+    "app.baji": {
+      "state": "published"
+    },
+    "app.boot_splash": {
+      "state": "published"
+    },
+    "app.map": {
+      "state": "published"
+    },
+    "app.miss": {
+      "state": "published"
+    },
+    "app.mp3": {
+      "state": "published"
+    },
+    "app.mp3_headless": {
+      "state": "held",
+      "reason": "bench build for audio measurements; the page build is app.mp3",
+      "since": "2026-12-29"
+    },
+    "app.pomodoro": {
+      "state": "published"
+    },
+    "app.quiz": {
+      "state": "published"
+    },
+    "app.salary": {
+      "state": "published"
+    },
+    "app.tetris": {
+      "state": "published"
+    },
+    "app.watchface": {
+      "state": "published"
+    },
+    "app.xiaozhi": {
+      "state": "published"
+    },
+    "demo.audio_meter": {
+      "state": "held",
+      "reason": "硬件测试用",
+      "since": "2026-12-29"
+    },
+    "demo.audio_tone": {
+      "state": "held",
+      "reason": "headless 1 kHz / loopback self test driven by AT: a bring-up instrument, not a page. Output is demonstrated by mp3 and input by audio_meter, so nothing is lost by not publishing it",
+      "since": "2026-12-29"
+    },
+    "demo.battery_adc": {
+      "state": "held",
+      "reason": "the headless ADC probe; battery_ui is the page that shows it",
+      "since": "2026-12-29"
+    },
+    "demo.battery_ui": {
+      "state": "held",
+      "reason": "硬件测试用",
+      "since": "2026-12-29"
+    },
+    "demo.button": {
+      "state": "held",
+      "reason": "the headless key-event source plus its AT table; keymon is the page that shows it, and this stays buildable for bring-up",
+      "since": "2026-12-29"
+    },
+    "demo.button-touchtest": {
+      "state": "held",
+      "reason": "manualIds 手工说明 ID；默认不因在 manualIds 中自动发布",
+      "since": "2026-12-29"
+    },
+    "demo.extflash": {
+      "state": "held",
+      "reason": "硬件测试用",
+      "since": "2026-12-29"
+    },
+    "demo.extflash_fs": {
+      "state": "held",
+      "reason": "a mode of extflash, not a separate demo",
+      "since": "2026-12-29"
+    },
+    "demo.fota": {
+      "state": "held",
+      "reason": "硬件测试用",
+      "since": "2026-12-29"
+    },
+    "demo.gnss": {
+      "state": "held",
+      "reason": "headless GNSS probe; location is the paginated version",
+      "since": "2026-12-29"
+    },
+    "demo.keymon": {
+      "state": "held",
+      "reason": "key page folded into demo_button; the published set does not need both the event source and its page",
+      "since": "2026-12-29"
+    },
+    "demo.kv": {
+      "state": "held",
+      "reason": "硬件测试用",
+      "since": "2026-12-29"
+    },
+    "demo.lcd": {
+      "state": "held",
+      "reason": "raw panel primitives for bring-up; every page uses LVGL now",
+      "since": "2026-12-29"
+    },
+    "demo.photo_lfs": {
+      "state": "held",
+      "reason": "photo capability is represented by app.baji; the demo remains buildable for the fs path",
+      "since": "2026-12-29"
+    },
+    "demo.sc7a20h": {
+      "state": "held",
+      "reason": "硬件测试用",
+      "since": "2026-12-29"
+    },
+    "demo.sleep": {
+      "state": "held",
+      "reason": "硬件测试用",
+      "since": "2026-12-29"
+    },
+    "demo.usbcom": {
+      "state": "held",
+      "reason": "manualIds 手工说明 ID；默认不因在 manualIds 中自动发布",
+      "since": "2026-12-29"
+    },
+    "app.factory": {
+      "state": "published"
+    }
+  },
+  "yanked": {}
+}

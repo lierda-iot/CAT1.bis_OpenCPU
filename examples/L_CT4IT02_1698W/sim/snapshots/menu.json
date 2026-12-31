@@ -1,0 +1,13 @@
+{
+  "baseline": "menu.ppm",
+  "source": "host",
+  "note": null,
+  "commit": "73ba647b",
+  "sim_args": [
+    "--scene",
+    "app",
+    "--frames",
+    "20"
+  ],
+  "sha256": "6aa98ff929f30775da711307ea526163d856d72acf2f2c536675458f133d1aef"
+}

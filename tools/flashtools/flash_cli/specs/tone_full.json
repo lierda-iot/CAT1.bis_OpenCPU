@@ -1,0 +1,25 @@
+{
+  "name": "L_CT4IT02_1698W tone demo - full AT regression",
+  "description": "Full on-target AT battery for the 1 kHz tone demo (EC718HM / NT26F9D0 / F9D_A). Mutates volume then restores the boot default 50 (DEMO_AUDIO_TONE_USER_VOLUME_DEFAULT, measured 2026-10-21); the accepted range stays (0-100).",
+  "port_name": "Lierda At Port",
+  "baud": 115200,
+  "ignore_prefixes": ["[tone-1khz]"],
+  "ready": {
+    "command": "AT",
+    "expect": ["OK"],
+    "timeout_s": 1.0,
+    "attempts": 40
+  },
+  "checks": [
+    { "name": "ATI -> manufacturer/product", "command": "ATI", "expect": ["Lierda", "F9D_A"] },
+    { "name": "AT+CGMR -> firmware version", "command": "AT+CGMR", "expect": ["F9D_A_V0101"] },
+    { "name": "AT+TONEVOL? -> default 50", "command": "AT+TONEVOL?", "expect": ["+TONEVOL: 50"] },
+    { "name": "AT+TONEVOL=? -> range (0-100)", "command": "AT+TONEVOL=?", "expect": ["+TONEVOL: (0-100)"] },
+    { "name": "AT+TONEVOL=30 -> set 30 + OK", "command": "AT+TONEVOL=30", "expect": ["+TONEVOL: 30", "OK"] },
+    { "name": "AT+TONEVOL? -> 30 took effect", "command": "AT+TONEVOL?", "expect": ["+TONEVOL: 30"] },
+    { "name": "AT+TONEVOL=101 -> ERROR (out of range)", "command": "AT+TONEVOL=101", "expect": ["ERROR"] },
+    { "name": "AT+TONEVOL? -> still 30 after reject", "command": "AT+TONEVOL?", "expect": ["+TONEVOL: 30"] },
+    { "name": "AT+TONEVOL=50 -> restore default", "command": "AT+TONEVOL=50", "expect": ["+TONEVOL: 50", "OK"] },
+    { "name": "AT+TONEVOL? -> restored 50", "command": "AT+TONEVOL?", "expect": ["+TONEVOL: 50"] }
+  ]
+}

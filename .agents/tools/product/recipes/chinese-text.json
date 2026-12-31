@@ -1,0 +1,36 @@
+{
+  "schema": "lsdk-task-recipe/1",
+  "id": "chinese-text",
+  "version": 2,
+  "defaults": {
+    "tier": "ui"
+  },
+  "sources": [
+    "docs/product/capabilities/chinese-font.md",
+    ".agents/tools/fonts/build_ui_font.py",
+    ".agents/tools/fonts/gen_font_subset.py",
+    ".agents/tools/fonts/tests/test_build_ui_font.py"
+  ],
+  "pages": {},
+  "tools": [
+    "font",
+    "combo",
+    "boot",
+    "at",
+    "assets"
+  ],
+  "resources": [
+    {
+      "id": "font",
+      "requirement": "全字库和 build_ui_font.py 公用，子集与访问器归页面私有；显式 --app，只收本页与 ui_core 源码，不传不存在的 --text 或 --limit"
+    },
+    {
+      "id": "font-binding",
+      "requirement": "当前配方不绑定已移除页面；如需私有字体接线，须先在保留页面上建立并验证本页字体访问器、生成器输出和绑定证据"
+    },
+    {
+      "id": "font-budget",
+      "requirement": "common 是完整 GB2312 一级；common/gb2312 必须先验证链接资源预算"
+    }
+  ]
+}

@@ -1,86 +1,126 @@
-# L_CT4IT02_1698W App 使用说明索引
+# L_CT4IT02_1698W App 使用说明
 
-更新时间：2026-10-10
+更新时间：2026-12-31
 
-## 1. 定位
+本文是 `BUILD_MODE=app` 的对外使用入口。能力与证据总览见
+[能力参考](../../../docs/product/capabilities.md)，各应用的使用细节见对应目录内的说明。
+应用开关和默认值以工程 `config` 为准。切换 `-D` 开关默认仍用 `all` 完整重编；构建守卫仅对已审阅的
+Board map 本地开关（`APP_BOARD_MAP_SETTINGS_ICON_EN`、`BOARD_MAP_MOTION`）和开机动画本地开关
+（`BOOT_ASSET_TAG`、`BOOT_SPLASH_ASSET`、`BOOT_SPLASH_MODE_STATIC`）支持定向失效后增量构建。
+其余开关、编译器/全局输入变化，或旧构建索引尚无逐宏索引时，守卫会 fail closed，请按提示使用 `all`。
+头文件改动由生成的 `.d` 依赖触发，仅重编受影响对象。
 
-本目录是 `BUILD_MODE=app` 的固件入口与菜单路由：`src/user_main.c` 负责启动与上电诊断，`src/app_menu.c` 按应用开关组装页面与跳转，`inc/app_features.h` 提供 `APP_SINGLE_MODE`。
+## 1. 标准构建命令
 
-## 2. 通用构建命令
+默认硬件版本是 **V02**，匹配模组 `NT26F8D0`、底包 `F8D_A`：
 
-```bash
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool
+```powershell
+# Windows
+.\build.bat all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=app
 ```
 
-- 构建不稳定时在 `make` 前加 `rtk`，其余参数完全相同。
-- 开关只写需要改动的部分，示例见第 4 节；`make all` 自带 clean，切换开关后重新完整编译。
+```bash
+# Linux
+make all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=app
+```
 
-## 3. 应用开关
+V02 使用默认值，**不需要再写** `LIOT_BOARD_EC718_L_CT4IT02_HW_V02=1`。
+**V01 必须显式配置** `LIOT_BOARD_EC718_L_CT4IT02_HW_V02=0`，同时换模组和底包：
+
+```powershell
+.\build.bat all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A LIOT_BOARD_EC718_L_CT4IT02_HW_V02=0 BUILD_MODE=app
+```
+
+Linux 把 `.\build.bat` 换成 `make`。标准命令只需四个短标识和硬件开关；更多应用开关建议用
+环境变量设置，避免把很长的 `KEY=VALUE` 串拼到命令行里。
+
+## 2. 应用开关
+
+应用以 `y` 启用、`n` 关闭；下表是公开应用及系统入口，内部验证用应用不列入对外清单。
 
 | 开关 | 应用 | 默认 |
 | --- | --- | --- |
-| `APP_BAJI_EN` | 吧唧 / 相册同步 | `y` |
 | `APP_WATCHFACE_EN` | 表盘 | `n` |
+| `APP_BAJI_EN` | 吧唧 / 相册同步 | `y` |
 | `APP_ATTITUDE_EN` | 体感 | `n` |
 | `APP_SALARY_EN` | 计算器 | `n` |
-| `APP_MAP_EN` | 地图/定位 | `n` |
-| `APP_MP3_EN` | MP3 音乐 | `n` |
-| `APP_WATCHFACE_EARTH_2015_EN` | Earth 2015 表盘皮肤（与 `APP_WATCHFACE_EN` 分开配置） | `y` |
+| `APP_LOCATION_EN` | 定位页（一个开关同时挂载页面、服务和 GNSS 消费端） | `n` |
+| `APP_MP3_EN` | MP3 音乐页 | `n` |
+| `APP_POMODORO_EN` | 番茄钟 | `n` |
+| `APP_QUIZ_EN` | 每日一问 | `n` |
+| `APP_TETRIS_EN` | 俄罗斯方块 | `n` |
+| `APP_MISS_EN` | Miss 消息（需同时 `LIOT_COMPONENT_EX_EN=y`；默认使用可编辑 UI overlay） | `n` |
+| `APP_RECORD_CARD_EN` | 录音卡 | `y` |
+| `APP_BOOT_SPLASH_EN` | 开机第一屏；模式由 `APP_BOOT_SPLASH_MODE=gif\|static` 选择 | `n` / `gif` |
+| `APP_XIAOZHI_EN` | 小智 AI 语音对话 | `n` |
+| `APP_SETTINGS_EN` | Settings 系统页（亮度、音量、电量、About；不计入应用数） | `y` |
+| `APP_EXPLORE_EN` | Explore 抽屉入口（仅抽屉形态；地图形态自动关闭） | `y` |
 
-默认即「只启用吧唧」，直接进入吧唧页。`APP_WATCHFACE_EARTH_2015_EN` 单独配置，只在 `APP_WATCHFACE_EN=y` 时生效，不参与「至少启用一个应用」判定；`HWDEMO_*`（含 `HWDEMO_XIAOZHI_EN`）默认均为 `n`。
+默认 app 构建会编译吧唧、录音卡、Settings 和 Explore；上电先进入菜单，不因“只启用一个应用”
+而跳过菜单。单应用和多应用使用同一条启动与菜单路径。
 
-## 4. 编译命令组合示例
+`APP_BOARD_MAP_SETTINGS_ICON_EN`（默认 `n`）只控制 Board map 右下角额外的 Settings 齿轮按钮；
+默认不显示该图标，Board map 的 Settings 入口为 PWR KEY 区块。One-cell 抽屉中的 Settings 图标保持不变。
 
-每条命令都是可直接拷贝的完整单行命令，均包含第 2 节的全部参数，并只追加与默认值不同的开关；默认关闭的应用不用出现。
+`factory-v02` 预设在此基础上默认启用 Board map 首页、30 帧 / 3 秒 Lierda 开机动画和 Opus 16 kHz 录音；
+通用 app 默认仍是 One-cell 首页且 boot splash 默认关闭。发布配置见
+`docs/store/app.factory.md` 与 `docs/factory-firmware-acceptance.md`，版本变更见 `changelog.md`。
 
-```bash
-# 1) 默认组合：仅吧唧，不追加任何 APP_*_EN
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool
+`APP_WATCHFACE_EARTH_2015_EN` 默认 `y`，只选择表盘皮肤，必须与 `APP_WATCHFACE_EN=y` 同用，
+本身不启用表盘。`APP_SALARY_EN=y` 与 `APP_MP3_EN=y` 会挂载共享 MP3 引擎和必要的第三方库，
+不需要再手写旧 demo 侧的 MP3 开关。`APP_MP3_HEADLESS_EN` 是台架形态，不增加菜单入口。
 
-# 2) 仅表盘（Earth 2015 皮肤默认开启）
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool APP_WATCHFACE_EN=y APP_BAJI_EN=n
+## 3. 首页与菜单
 
-# 3) 仅表盘，关闭默认开启的 Earth 2015 皮肤（省约 178 KB FLASH）
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool APP_WATCHFACE_EN=y APP_BAJI_EN=n APP_WATCHFACE_EARTH_2015_EN=n
+`APP_MENU_HOME_DUAL_EN` 默认 `y`，在 app + Settings 构建中同时编入板卡地图与 1 宫格抽屉；
+`APP_MENU_HOME_MAP` 选择初始首页（默认 `n` → 1 宫格，`y` → 地图）。双首页下 Settings 根页的
+`Menu` 可选择首页，选择在离开 Settings 后生效。`APP_MENU_HOME_PERSIST_EN` 默认 `n`，为 `y`
+且双首页有效时，首页选择才写入 NVM 文件 `menu_mode.cfg`。双首页只对 app + Settings 有效，其他构建自动退化为
+单首页；地图首页只有 app 模式可用。
 
-# 4) 吧唧 + 体感：吧唧默认 y，只追加体感
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool APP_ATTITUDE_EN=y
+菜单成员按应用开关编译，当前公开应用的顺序为：
 
-# 5) 仅体感单应用：在示例 4 基础上关掉默认开启的吧唧
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool APP_ATTITUDE_EN=y APP_BAJI_EN=n
+`表盘 → 吧唧 → 录音卡 → 体感 → 计算器 → 定位 → MP3 → 番茄钟 → 每日一问 → 俄罗斯方块 →
+小智 → Explore → Miss`，Settings 作为系统入口单列。`APP_BOOT_SPLASH_EN` 是开机第一屏，不占菜单项；
+Miss 还需 `LIOT_COMPONENT_EX_EN=y`，默认不启用。内部验证用入口不列入公开顺序。
 
-# 6) 吧唧 + 体感 + MP3
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool APP_ATTITUDE_EN=y APP_MP3_EN=y
+`APP_EXPLORE_EN` 仅出现在抽屉形态，`APP_MENU_HOME_MAP=y` 的单地图构建不编译它。
+`APP_MENU_ICON_BITMAP_EN`、`APP_MENU_AI_ROBOT_LABEL_EN`、`APP_MENU_DRAWER_CLOCK_EN` 和
+`BOARD_MAP_MOTION` 只影响对应首页形态的显示，不增删应用入口。
 
-# 7) 仅地图（自动带起 HWDEMO_LOCATION_EN / HWDEMO_GNSS_EN）
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool APP_MAP_EN=y APP_BAJI_EN=n
+## 4. 常用组合
 
-# 8) 仅计算器（自动带起 HWDEMO_SALARY_CALCULATOR_EN / HWDEMO_MP3_EN）
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool APP_SALARY_EN=y APP_BAJI_EN=n
+```powershell
+# 默认应用组合（V02）
+.\build.bat all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=app
 
-# 9) 仅 MP3
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool APP_MP3_EN=y APP_BAJI_EN=n
+# 默认组合再加体感
+.\build.bat all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=app APP_ATTITUDE_EN=y
 
-# 10) 全部应用：吧唧默认已开，只需再开其余五项
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=app LIOT_LVGL_UI_WATCH_PROFILE=typical GCC_PATH=/home/forest/x-workspace/celluar/cat1.bis_opencpu_internal/tool APP_WATCHFACE_EN=y APP_ATTITUDE_EN=y APP_SALARY_EN=y APP_MAP_EN=y APP_MP3_EN=y
+# 仅 MP3：关闭默认开启的应用，避免同时编译吧唧和录音卡
+.\build.bat all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=app APP_MP3_EN=y APP_BAJI_EN=n APP_RECORD_CARD_EN=n
+
+# 地图初始首页
+.\build.bat all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=app APP_MENU_HOME_MAP=y APP_LOCATION_EN=y APP_ATTITUDE_EN=y APP_XIAOZHI_EN=y
 ```
 
-- 只传 `APP_WATCHFACE_EARTH_2015_EN=y` 不会启用表盘：它只选皮肤，须与 `APP_WATCHFACE_EN=y` 同用。
-- 全部应用关掉（示例 1 的完整命令再加 `APP_BAJI_EN=n`）会让 `make` 直接报错，见第 5 节。
-- 实测 FLASH：示例 6 为 1 930 656 B（39.54%）；示例 10 为 3 239 664 B（66.35%，余量偏紧）。单应用数据见第 6 节。
+Linux 把 `.\build.bat` 换成 `make`。如果至少没有一个有效 `APP_*_EN=y`，app 构建会直接失败；
+`APP_WATCHFACE_EARTH_2015_EN` 不算启用应用。切换上述已审阅的本地显示开关可使用增量 `build`；
+其他 `-D` 开关使用 `all` 完整重编。
 
-## 5. 运行行为与联动
+## 5. 分应用说明
 
-- 只启用一个应用时 `APP_SINGLE_MODE=1`（`inc/app_features.h`），上电直接进入该应用。
-- 多应用菜单顺序为 TIME → BAJI → ATTUITION → SALARY → POSITIONING → MP3；被关闭的应用不编译。
-- MP3 页需同时满足 `APP_MP3_EN=y` 与 `HWDEMO_MP3_EN=y`。
-- 自动联动（仅 `BUILD_MODE=app`）：`APP_MAP_EN=y` → `HWDEMO_LOCATION_EN`/`HWDEMO_GNSS_EN`/`BUILD_THPART_CJSON_ENABLE`；`APP_SALARY_EN=y` → `HWDEMO_SALARY_CALCULATOR_EN`/`HWDEMO_MP3_EN`/`BUILD_THPART_MP3_ENABLE`；`APP_MP3_EN=y` → `HWDEMO_MP3_EN`/`BUILD_THPART_MP3_ENABLE`。
-- 未启用任何应用时 `make` 直接报错 `BUILD_MODE=app requires at least one APP_*_EN=y`。
-- 真机（2026-10-10，全应用组合）按 BAJI → MP3 → POSITIONING → SALARY → ATTUITION → BAJI 逐页进出：各页 `enter`/`exit end` 成对收尾，除 `BOOT_REASON` 上报行外无 `error`/`fail`；MP3 页 `StreamStart ret=0` 后可暂停并退出；定位页室内维持 `fix=0 sats=00`（同 demo_location）。
-- 同次 `[baji_mark] BOOT_REASON` 报 `reason=7 name=panic`，与 demo 侧 `powerup reason=2` 不一致，属待确认的启动原因上报现象，排障时保留该行日志。
+- [表盘](../app/src/app_baji/docs/store/app.watchface.md) ·
+  [吧唧](../app/src/app_baji/docs/store/app.baji.md) ·
+  [录音卡](../app/src/app_record_card/test/README.md)
+- [体感](../app/src/app_attitude/docs/store/app.attitude.md) ·
+  [计算器](../app/src/app_salary/docs/store/app.salary.md) ·
+  [定位](../app/src/app_location/README.md)
+- [MP3](../app/src/app_mp3/docs/demo_mp3.md) ·
+  [番茄钟](../app/src/app_pomodoro/docs/pomodoro.md) ·
+  [每日一问](../app/src/app_quiz/docs/quiz.md) ·
+  [俄罗斯方块](../app/src/app_tetris/docs/tetris.md)
+- [开机第一屏](../app/src/app_boot_splash/docs/boot_splash.md) ·
+  [小智](../app/src/app_xiaozhi/docs/xiaozhi.md) ·
 
-## 6. 参考体积与相关文档
-
-单应用 FLASH：baji 572 420 B、watchface 544 852 B（`EARTH=n` 时 366 332 B）、attitude 303 276 B、salary 1 232 416 B、map 1 175 788 B、mp3 1 524 532 B。
-
-app 模式的全部开关与编译组合见本文档；demo 模式下各 demo 的编译命令与使用说明见 [demo/README.md](../demo/README.md)。
+拼装和台架验证命令按各说明中的当前开关执行；历史日志和旧体积数字只用于溯源，不作为当前构建参数。

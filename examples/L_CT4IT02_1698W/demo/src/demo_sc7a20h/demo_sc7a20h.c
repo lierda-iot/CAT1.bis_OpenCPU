@@ -13,29 +13,31 @@
 #include "demo_sc7a20h_core.h"
 #include "lcd.h"
 #include "sc7a20h.h"
+#include "sc7a20h_board.h"
+#include "sc7a20h_page_core.h"
 #include "pinmap.h"
 
-/* ================= 结构体定义 ================= */
+/* ================= Structure definitions ================= */
 /**
- * @brief 摇晃功能配置结构体
+ * @brief Shake feature configuration structure
  */
 typedef struct {
-    uint8_t enable;     // 功能开关 (0 关闭，1 开启)
-    uint8_t level;      // 灵敏度阈值级别 (0-128)，实际阈值为 level * 32 mg
-    uint8_t times;      // 摇晃次数阈值
-    uint32_t timeout;   // 摇晃超时时间 (ms)
+    uint8_t enable;     // Feature switch (0 = off, 1 = on)
+    uint8_t level;      // Sensitivity threshold level (0-128); the actual threshold is level * 32 mg
+    uint8_t times;      // Number of shakes required
+    uint32_t timeout;   // Shake timeout (ms)
 } sc7a20h_shake_config_t;
 
 /**
- * @brief 点击功能配置结构体
+ * @brief Click feature configuration structure
  */
 typedef struct {
-    uint8_t enable;     // 功能开关 (0 关闭，1 开启)
-    uint8_t level;      // 灵敏度阈值级别 (0-128)，实际阈值为 level * 32 mg
-    uint8_t times;      // 点击次数 (1-3)
+    uint8_t enable;     // Feature switch (0 = off, 1 = on)
+    uint8_t level;      // Sensitivity threshold level (0-128); the actual threshold is level * 32 mg
+    uint8_t times;      // Number of clicks (1-3)
 } sc7a20h_click_config_t;
 
-/* 此处定义一个枚举类型，用于表示摇晃唤醒 摇晃打断事件 */
+/* This enum defines the shake wake-up and shake interrupt events */
 typedef enum {
     SC7A20H_SHAKE_WAKEUP = 0,
     SC7A20H_SHAKE_INTERRUPT,
@@ -43,7 +45,7 @@ typedef enum {
     SC7A20H_SHAKE_EVENT_MAX
 } sc7a20h_shake_event_E;
 
-/* =============== 任务相关 =============== */
+/* =============== Task related =============== */
 #define G_SENSOR_TASK_STACK_SIZE 1024
 
 static uint8_t sc7a20h_sensorTaskStack[G_SENSOR_TASK_STACK_SIZE];
@@ -59,14 +61,14 @@ static sc7a20h_shake_config_t g_shake_configs[SC7A20H_SHAKE_EVENT_MAX] = {
 static sc7a20h_click_config_t g_click_config = {
     .level = 108, .enable = 0, .times = 2
 };
-/* =============== 外部引用 HAL =============== */
+/* =============== External HAL references =============== */
 extern const sc7a20h_hal_t g_sc7a20h_hal_liot;
 extern bool g_is_fac_aging_test_end;
 extern bool g_is_sensor_debug;
-/* ================= 设备实例 ================= */
+/* ================= Device instance ================= */
 static sc7a20h_dev_t g_acc_dev;
 
-/* ================= 中断标志 ================= */
+/* ================= Interrupt flags ================= */
 static volatile int g_flag_shake_count = 0;
 static volatile bool g_flag_shake = false;
 static volatile bool g_flag_click = false;
@@ -75,27 +77,11 @@ static volatile int16_t g_accel_x = 0;
 static volatile int16_t g_accel_y = 0;
 static volatile int16_t g_accel_z = 0;
 
-#define SC7A20H_SCREEN_W 360
-#define SC7A20H_SCREEN_H 360
-#define SC7A20H_CENTER_X (SC7A20H_SCREEN_W / 2)
-#define SC7A20H_CENTER_Y (SC7A20H_SCREEN_H / 2)
-#define SC7A20H_DOT_SIZE 18
-#define SC7A20H_MOVE_RADIUS 130
-#define SC7A20H_MAP_RANGE_MG 500
-
+/* Panel geometry and the mapping/filter arithmetic come from the shared seam:
+ * the product's attitude page draws the same dot from the same numbers, and
+ * two copies of them would drift. Only the sensor itself is local here. */
 static lv_obj_t *g_dot_obj = NULL;
 static lv_obj_t *g_accel_label = NULL;
-
-static int sc7a20h_clamp_int(int value, int min_value, int max_value)
-{
-    if (value < min_value) {
-        return min_value;
-    }
-    if (value > max_value) {
-        return max_value;
-    }
-    return value;
-}
 
 static void sc7a20h_lvgl_update_cb(lv_timer_t *timer)
 {
@@ -109,13 +95,15 @@ static void sc7a20h_lvgl_update_cb(lv_timer_t *timer)
 
     (void)timer;
 
-    target_x = SC7A20H_CENTER_X + accel_x * SC7A20H_MOVE_RADIUS / SC7A20H_MAP_RANGE_MG;
-    target_y = SC7A20H_CENTER_Y + accel_y * SC7A20H_MOVE_RADIUS / SC7A20H_MAP_RANGE_MG;
-    target_x = sc7a20h_clamp_int(target_x, SC7A20H_DOT_SIZE / 2, SC7A20H_SCREEN_W - SC7A20H_DOT_SIZE / 2);
-    target_y = sc7a20h_clamp_int(target_y, SC7A20H_DOT_SIZE / 2, SC7A20H_SCREEN_H - SC7A20H_DOT_SIZE / 2);
+    target_x = sc7a20h_map_dot_axis(SC7A20H_CENTER_X, accel_x, SC7A20H_MOVE_RADIUS,
+                                    SC7A20H_MAP_RANGE_MG, SC7A20H_DOT_SIZE / 2,
+                                    SC7A20H_SCREEN_W - SC7A20H_DOT_SIZE / 2);
+    target_y = sc7a20h_map_dot_axis(SC7A20H_CENTER_Y, accel_y, SC7A20H_MOVE_RADIUS,
+                                    SC7A20H_MAP_RANGE_MG, SC7A20H_DOT_SIZE / 2,
+                                    SC7A20H_SCREEN_H - SC7A20H_DOT_SIZE / 2);
 
-    filtered_x = (filtered_x * 3 + target_x) / 4;
-    filtered_y = (filtered_y * 3 + target_y) / 4;
+    filtered_x = sc7a20h_filter_axis(filtered_x, target_x);
+    filtered_y = sc7a20h_filter_axis(filtered_y, target_y);
 
     if (g_dot_obj) {
         lv_obj_set_pos(g_dot_obj, filtered_x - SC7A20H_DOT_SIZE / 2, filtered_y - SC7A20H_DOT_SIZE / 2);
@@ -179,7 +167,7 @@ static void sc7a20h_lvgl_start(void)
     lvgl_init();
     lv_async_call(sc7a20h_lvgl_setup_cb, NULL);
 }
-/* ================= ISR 回调 (轻量化) ================= */
+/* ================= ISR callbacks (lightweight) ================= */
 
 static void shake_timeout(void *arg)
 {
@@ -197,7 +185,7 @@ static void shake_timeout(void *arg)
 }
 
 static void sensor_int1_callback(void *arg) {
-    /* 只读取并清除状态，不做打印 */
+    /* Only read and clear the status, no printing */
     sc7a20h_int_status_t status;
     sc7a20h_get_int_status(&g_acc_dev, &status);
 
@@ -225,59 +213,44 @@ void liot_sc7a20h_demo_thread(void *argv)
 {
     sc7a20h_err_e err;
     sc7a20h_accel_data_t accel;
-    liot_gpioerr_e gpio_err;
-    liot_errcode_i2c_e i2c_err;
+    sc7a20h_board_status_t board;
 
     osDelay(5000);
 
     sc7a20h_lvgl_start();
 
-    Liot_AonPowerCtl(true);
-    Liot_SetVoltage(L_DOMAIN_ALL, L_VOLT_3_30V);
-    LiotSleepModeCfg_t mode_cfg = {LIOT_SLEEP_MODE_NORMAL};
-    Liot_SleepSetMode(&mode_cfg);
-    //LDO Ctrl
-    Liot_GpioInit(L_GPIO_25, L_IO_OUTPUT, L_IO_HIGH, NULL);
-    Liot_GpioInit(L_GPIO_27, L_IO_OUTPUT, L_IO_HIGH, NULL);
-
-    /* 0. 初始化 I2C 总线 */
-    /* 1. 配置 GPIO 复用功能 */
-    gpio_err = Liot_SetPinFunc(SC7A20H_I2C_SDA_PIN, SC7A20H_I2C1_SDA_FUNC);
-    gpio_err |= Liot_SetPinFunc(SC7A20H_I2C_SCL_PIN, SC7A20H_I2C1_SCL_FUNC);
-    if (gpio_err != L_GPIO_ERR_SUCCESS) {
-        liot_trace("[SC7A20H] gpio config fail: %d\n", gpio_err);
+    /* Rail, pin mux, I2C and the probe: one shared sequence with the product's
+     * attitude page (driver/src/sc7a20h/sc7a20h_board.c). The demo keeps its
+     * own reaction to a failure - it deletes itself instead of reporting. */
+    board = sc7a20h_board_open(&g_acc_dev);
+    if (board.step == SC7A20H_BOARD_ERR_GPIO) {
+        liot_trace("[SC7A20H] gpio config fail: %d\n", board.code);
+        osDelay(1000);
+        liot_rtos_task_delete(NULL);
+    }
+    if (board.step == SC7A20H_BOARD_ERR_I2C) {
+        liot_trace("[SC7A20H] i2c init fail: %d\n", board.code);
+        osDelay(1000);
+        liot_rtos_task_delete(NULL);
+    }
+    if (board.step != SC7A20H_BOARD_OK) {
+        liot_trace("[SC7A20H] init fail: %d\n", board.code);
         osDelay(1000);
         liot_rtos_task_delete(NULL);
     }
 
-    /* 2. 初始化 I2C 控制器 */
-    i2c_err = liot_I2cInit(0, LIOT_STANDARD_MODE);
-    if (i2c_err != LIOT_I2C_SUCCESS) {
-        liot_trace("[SC7A20H] i2c init fail: %d\n", i2c_err);
-        osDelay(1000);
-        liot_rtos_task_delete(NULL);
-    }
-
-    /* 1. 初始化驱动 */
-    err = sc7a20h_init(&g_acc_dev, &g_sc7a20h_hal_liot);
-    if (err != SC7A20H_OK) {
-        liot_trace("[SC7A20H] init fail: %d\n", err);
-        osDelay(1000);
-        liot_rtos_task_delete(NULL);
-    }
-
-    /* 2. 配置完整参数 */
+    /* 2. Configure the full parameter set */
     sc7a20h_config_t cfg = {0};
     cfg.range = SC7A20H_RANGE_4G;
     cfg.odr = SC7A20H_ODR_400HZ;
     cfg.mode = SC7A20H_MODE_HI_PERF;
     cfg.high_pass_filter = true;
 
-    /* FIFO 配置 */
+    /* FIFO configuration */
     cfg.fifo.enable = true;
     cfg.fifo.watermark = 16;
 
-    /* Shake 配置 - 阈值 500mg, 持续 200ms, INT2 输出 */
+    /* Shake configuration - threshold 500 mg, duration 200 ms, INT2 output */
     cfg.shake.enable = true;
     cfg.shake.int_pin = SC7A20H_INT_PIN_2;
     cfg.shake.threshold_mg = sc7a20h_demo_threshold_mg(
@@ -292,7 +265,7 @@ void liot_sc7a20h_demo_thread(void *argv)
     cfg.shake.axis_y_low = true;
     cfg.shake.axis_z_low = true;
 
-    /* Click 配置 - 多击次数 2次，阈值 300mg, INT1 输出 */
+    /* Click configuration - double click, threshold 300 mg, INT1 output */
     cfg.click.enable = true;
     cfg.click.int_pin = SC7A20H_INT_PIN_1;
     cfg.click.mode = SC7A20H_CLICK_DOUBLE;
@@ -302,7 +275,7 @@ void liot_sc7a20h_demo_thread(void *argv)
     cfg.click.axis_z = true;
     cfg.click.time_limit = 0xB2;
     cfg.click.time_latency = 0x04;
-    cfg.click.time_window = 0x3;  //单击时间窗口 实际时长=(设置值*64+20)/ODR；
+    cfg.click.time_window = 0x3;  //click time window: actual duration = (value * 64 + 20) / ODR;
 
     err = sc7a20h_apply_config(&g_acc_dev, &cfg);
     if (err != SC7A20H_OK) {
@@ -311,7 +284,7 @@ void liot_sc7a20h_demo_thread(void *argv)
         liot_rtos_task_delete(NULL);
     }
 
-    /* 3. 注册 GPIO 中断 */
+    /* 3. Register the GPIO interrupts */
     liot_wakeup_cfg_t wk_cfg = {
         .wakeup_edge = L_INT_EDGE_RISE,
         .wakeup_pull = LIOT_FORCE_PULL_NONE
@@ -321,11 +294,12 @@ void liot_sc7a20h_demo_thread(void *argv)
 
     liot_trace("[SC7A20H] init complete\n");
 
-    /* 4. 主循环 */
+    /* 4. Main loop */
     while (1) 
     {
-        // 检查配置参数，如果应用层修改了全局阈值变量，则更新驱动配置（仅做测试后期删除）
-        /* 5. 配置 Click 功能 */
+        // Check the config parameters; if the app layer changed the global threshold
+        // variables, update the driver config (test only, delete later)
+        /* 5. Configure the click feature */
     if (cfg.click.threshold_mg !=
         sc7a20h_demo_threshold_mg(g_click_config.level)) {
         cfg.click.threshold_mg =
@@ -333,7 +307,7 @@ void liot_sc7a20h_demo_thread(void *argv)
         sc7a20h_config_click(&g_acc_dev, &cfg.click);
     }
 
-        /* 6. 配置 Shake 功能 */
+        /* 6. Configure the shake feature */
         if (cfg.shake.threshold_mg !=
             sc7a20h_demo_threshold_mg(g_shake_configs[g_shake_event].level)) {
             cfg.shake.threshold_mg =
@@ -341,28 +315,28 @@ void liot_sc7a20h_demo_thread(void *argv)
             sc7a20h_config_shake(&g_acc_dev, &cfg.shake);
         }
 
-        /* 读取加速度数据 */
+        /* Read the acceleration data */
         if (sc7a20h_read_accel(&g_acc_dev, &accel) == SC7A20H_OK) 
         {
             g_accel_x = accel.x;
             g_accel_y = accel.y;
             g_accel_z = accel.z;
-            /* 可在此添加滤波或姿态解算 */
+            /* Filtering or attitude calculation can be added here */
             liot_trace("[SC7A20H] X=%d Y=%d Z=%d\n", accel.x, accel.y, accel.z);
         }
 
-        /* 处理 Click 事件 */
+        /* Handle the click event */
         if (g_flag_click) 
         {
             g_flag_click = false;
             if(g_click_config.enable) 
             {
-                /* 执行单击业务逻辑 */
+                /* Run the single-click business logic */
                 liot_trace("[SC7A20H] click detected\n");
             }
         }
 
-        /* 处理 Shake 事件 */
+        /* Handle the shake event */
         if (g_flag_shake) 
         {
             g_flag_shake = false;

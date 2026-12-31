@@ -34,17 +34,17 @@
 ## 5. 编译开关
 
 - 板级宏：`HWDEMO_GNSS_EN=y`
-- demo 模式与 app 模式均可用（app 模式下由 `APP_MAP_EN=y` 自动开启）
+- demo 模式与 app 模式均可用（app 模式下由 `APP_LOCATION_EN=y` 自动开启）
 
 ## 6. 建议编译方式
 
 demo 模式单独验证：
 
 ```bash
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=demo HWDEMO_GNSS_EN=y
+make all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=demo HWDEMO_GNSS_EN=y
 ```
 
-app 模式（随地图功能）直接使用 `APP_MAP_EN=y` 的常规 app 编译。
+app 模式（随地图功能）直接使用 `APP_LOCATION_EN=y` 的常规 app 编译。
 
 ## 7. 运行方式
 

@@ -1,0 +1,32 @@
+{
+  "schema": "lsdk-platform-registry/2",
+  "purpose": "Two-level registry (platform = chip family, board = project). It answers WHERE facts live, never WHAT they are: every hardware fact is still machine-read from the registered sources (board AGENTS.md / config / Makefile / iodriver.ini, platform rules/Makefile.modem / config/default.ini).",
+  "platforms": {
+    "EC718": {
+      "modem_registry": "rules/Makefile.modem",
+      "port_model": "config/default.ini",
+      "note": "EC718 chip family: SDK-level constraints, port model and the modem<->modem_pkg mapping are shared by every board of this family"
+    }
+  },
+  "boards": {
+    "L_CT4IT02_1698W": {
+      "platform": "EC718",
+      "example_dir": "examples/L_CT4IT02_1698W",
+      "context_pack": "docs/AI_CONTEXT.json",
+      "status": "active",
+      "identity_spec": "tools/flashtools/flash_cli/specs/identity.json",
+      "note": "Baseline board: EC718 family, NT26F9D0 module, F9D_A modem package"
+    }
+  },
+  "default_board": "L_CT4IT02_1698W",
+  "fields": {
+    "platforms.<name>.modem_registry": "makefile declaring <PKG>_SUPPORT_MODEMS and MODEMPKG_LIST (board compatibility is cross-checked against it)",
+    "platforms.<name>.port_model": "platform-level port model ini (shared by every board of the family)",
+    "boards.<name>.platform": "chip family this board belongs to (must be a key under 'platforms')",
+    "boards.<name>.example_dir": "board directory relative to repo root (must contain config, Makefile, iodriver.ini, AGENTS.md)",
+    "boards.<name>.context_pack": "output path of the generated pack (relative to repo root)",
+    "boards.<name>.status": "active | archived (archived boards are skipped by --all / --check --all)",
+    "boards.<name>.identity_spec": "AT golden-sample spec (optional; defaults to tools/flashtools/specs/identity.json)",
+    "boards.<name>.note": "free text"
+  }
+}

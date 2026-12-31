@@ -1,0 +1,3 @@
+display_name: "Firmware Flash"
+short_description: "Flash firmware with the single flash.py entry; use vibe.py --json for the hardware loop verdict. Legacy download.py/make burn USB and UART behavior remains separate."
+default_prompt: "$lsdk-flash"

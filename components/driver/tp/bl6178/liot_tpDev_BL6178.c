@@ -11,6 +11,7 @@
 #include "liot_os.h"
 #include "liot_log.h"
 #include "bl_fw.h"
+#include "bl6178_info.h"
 #include <string.h>
 
 /* ================= BL6178 寄存器定义 ================= */
@@ -1009,6 +1010,42 @@ static int bl6178_get_ic_info(liot_tp_handle_t handle, uint8_t *buf, uint16_t bu
                info[0], info[1], info[2], info[3]);
 
     return 0;
+}
+
+/* ================= Read-only version helpers ================= */
+
+bool bl6178_get_builtin_fw_info(bl6178_builtin_fw_info_t *out)
+{
+    if (out == NULL) {
+        return false;
+    }
+
+    memset(out, 0, sizeof(*out));
+    out->fw_main = bin_fwid_arr[0];
+    out->fw_argu = bin_arg_id_arr[0];
+    out->prj_id = bin_pjid_arr[0];
+    out->fw_size = (uint16_t)FW_SIZE;
+    out->checksum = checksum_arr[0];
+    out->valid = true;
+    return true;
+}
+
+bool bl6178_read_version(liot_tp_handle_t handle, uint8_t fw[3])
+{
+    uint8_t version[3] = {0, 0, 0};
+
+    if ((handle == NULL) || (fw == NULL)) {
+        return false;
+    }
+
+    if (liot_tp_reg_read(handle, BL6178_REG_FWVER_PJ_ID, version, 3) != 0) {
+        return false;
+    }
+
+    fw[0] = version[0];
+    fw[1] = version[1];
+    fw[2] = version[2];
+    return true;
 }
 
 /* ================= 设备实例导出 ================= */

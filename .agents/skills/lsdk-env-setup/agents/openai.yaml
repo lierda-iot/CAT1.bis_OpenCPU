@@ -1,0 +1,3 @@
+display_name: "Environment Setup"
+short_description: "Environment preparation and self-check for the Lierda OpenCPU SDK on a new machine: Python/pyserial/py7zr, USB driver, toolchain auto-extraction, the Linux/Windows platform matrix and build entry, acc"
+default_prompt: "$lsdk-env-setup"

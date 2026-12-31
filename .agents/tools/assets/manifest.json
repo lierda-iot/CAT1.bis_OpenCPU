@@ -1,0 +1,636 @@
+{
+  "schema": "lsdk-assets/1",
+  "note": "Every tracked payload file under examples/L_CT4IT02_1698W, where it came from, and how to prove it. .agents/tools/build/check_assets.py reads this file and fails when a tracked asset is missing here. Kinds: generated = reproducible from a tracked source by the listed command; pinned = no reproducible source in this repo, so it carries a hash and a written gap; source = a tracked input a converter used; payload = shipped as-is and decoded on the device.",
+  "assets": [
+    {
+      "id": "splash-static-frame",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_boot_splash/assets/lierda_logo_360x360.rgb565",
+      "bytes": 259200,
+      "sha256": "dc5295dc72e39510a3497f6c81dd407f7fd7c444754002727218d66211be18af",
+      "gap": "The historical 100x60 source PNG was removed because it carried a Nordic logo; this static frame is legacy and must not be treated as the current Lierda logo. Regenerate it from Lierda-logo-en.png before using static boot splash."
+    },
+    {
+      "id": "lierda-logo-current",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_boot_splash/assets/Lierda-logo-en.png",
+      "bytes": 16582,
+      "sha256": "d18348a2785d44c4fe8409e6e16724a4e4c242b9503de986fa2060b7fb6910a7",
+      "why": "current Lierda logo supplied by the product owner for store artwork"
+    },
+    {
+      "id": "store-cover-boot-splash",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_boot_splash/docs/store/app.boot_splash.png",
+      "bytes": 14487,
+      "sha256": "7dcb93c652b5926dcefdbb2e91c7d352f8c0232420e0ce8054b6c9544d936f69",
+      "why": "app.boot_splash store cover: current Lierda logo contained on a white 360x360 canvas"
+    },
+    {
+      "id": "store-cover-factory",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/docs/store/app.factory.png",
+      "bytes": 87503,
+      "sha256": "0fe0134f90d5b056e8d89f8ffae58b47bb9a5b5b7e47cf09596e3e737bf67d22",
+      "why": "app.factory store cover: the tracked 360x360 Board map RGB565 asset rendered to PNG"
+    },
+    {
+      "id": "splash-lierda-boot-default-30f",
+      "kind": "payload",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_boot_splash/assets/lierda_boot_360x360_30f.gif",
+      "bytes": 394837,
+      "sha256": "24e77d2683dcccd046d5e297258cacc688a7cdc892ca89c88ca8792808f2d7c7",
+      "why": "default boot animation; 360x360, 30 frames, 3000 ms, 48-color compressed from the historical 640x360 source (not retained) without dropping frames; the gif player decodes the file on device"
+    },
+    {
+      "id": "splash-nordic-gif",
+      "kind": "payload",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_boot_splash/assets/nordic_logo_360.gif",
+      "bytes": 173676,
+      "sha256": "3c7b30bba2eae119a75690c9d2a394b262a5984554ca7e37714ac0ce962d3ad4",
+      "why": "alternate boot animation shipped by the vendor"
+    },
+    {
+      "id": "photo-lfs-saa",
+      "kind": "payload",
+      "path": "examples/L_CT4IT02_1698W/assets/photo_seed/images/SAA_360_360.gif",
+      "bytes": 490592,
+      "sha256": "f9deaab401a4175262b30491bd9e278b0abe082871b529245ade78d3ab389cbd",
+      "why": "photo-file-system demo sample, decoded on device"
+    },
+    {
+      "id": "photo-lfs-saq",
+      "kind": "payload",
+      "path": "examples/L_CT4IT02_1698W/assets/photo_seed/images/SAQ_360_360.gif",
+      "bytes": 134881,
+      "sha256": "b9523c779c03f118d1f7f3ff0143af4e57a29ab08780f330ef51063a132bbc04",
+      "why": "photo-file-system demo sample, decoded on device"
+    },
+    {
+      "id": "photo-lfs-landscape-6",
+      "kind": "payload",
+      "path": "examples/L_CT4IT02_1698W/assets/photo_seed/images/landscape_6_360_360.jpg",
+      "bytes": 66177,
+      "sha256": "978782f90ddcbe0a0e937778cd6a97a495da229163c3fa9ad8cc88f8cff9434e",
+      "why": "photo-file-system demo sample"
+    },
+    {
+      "id": "photo-lfs-landscape-7",
+      "kind": "payload",
+      "path": "examples/L_CT4IT02_1698W/assets/photo_seed/images/landscape_7_360_360.jpg",
+      "bytes": 39331,
+      "sha256": "0d51a1436ef1b658048d415f10280ace67581101f8f198262aedd14fba08b5fc",
+      "why": "photo-file-system demo sample"
+    },
+    {
+      "id": "photo-lfs-landscape-8",
+      "kind": "payload",
+      "path": "examples/L_CT4IT02_1698W/assets/photo_seed/images/landscape_8_360_360.jpg",
+      "bytes": 92682,
+      "sha256": "f06901c591bf4347fbd3a830a7035584c8c4e07a7b271f1dfbe3cb5808aeda3f",
+      "why": "photo-file-system demo sample"
+    },
+    {
+      "id": "mp3-cover-source",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_mp3/assets/because of you.jpg",
+      "bytes": 49391,
+      "sha256": "56c2fb016a5c516fd28db32f78d35a8db767cebb21a607fda3f60555ee4a4ee3",
+      "why": "cover art used to derive the rgb565 frame below; note the space in the file name, which is why every script that touches it needs quoting"
+    },
+    {
+      "id": "mp3-cover-frame",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_mp3/assets/because_of_you_cover_360x360.rgb565",
+      "bytes": 259200,
+      "sha256": "e022f7809a87e2f8a3d41454a8143e1c826487870c5006a793b13ebea7826d82",
+      "gap": "converted from the jpg beside it by a tool that was never added to the repo; the jpg is tracked, the converter is not",
+      "why": "MP3 page cover, one 360x360 RGB565 frame"
+    },
+    {
+      "id": "salary-bg-source",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_salary/assets/money_background.png",
+      "bytes": 170320,
+      "sha256": "cfcbb8cd2d9aa6f906098d64707499aacbfd38c9d48cce6dcbcf91b2d6aacae2",
+      "note": "the file name says png, the bytes are JPEG (magic ff d8): this is why logo_asset.py refuses it with 'unsupported image format JPEG'",
+      "why": "salary calculator background source"
+    },
+    {
+      "id": "salary-bg-frame",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_salary/assets/money_background_360x360.rgb565",
+      "bytes": 259200,
+      "sha256": "7c7c5267cc719ef5fffff08238c5be1e4160dbe822a78dc349c5e7af9f56119f",
+      "gap": "converted from the misnamed JPEG above by a tool that is not in the repo",
+      "why": "salary calculator background, one 360x360 RGB565 frame"
+    },
+    {
+      "id": "xiaozhi-portrait",
+      "kind": "payload",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_xiaozhi/assets/xiaozhi_portrait_360.gif",
+      "bytes": 144201,
+      "sha256": "89603c9196507b0848380d42c437bd45d4749391054e886dd1aa29cfb4fc3f9f",
+      "why": "xiaozhi dialogue page portrait"
+    },
+    {
+      "id": "micro-python-attitude",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/driver/src/lvgl/generated/MicroPython/_attitude_360x360.bin",
+      "bytes": 518404,
+      "sha256": "2f43488de962cf79407e989b884302bfc3358005ef8945996586d06a740e10e7",
+      "gap": "generated by the MicroPython LVGL image pipeline, which lives outside this repo; images_md5.json beside it is that pipeline's own registry",
+      "why": "4-byte header + 360x360x4 B payload for the MicroPython attitude demo"
+    },
+    {
+      "id": "micro-python-baji",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/driver/src/lvgl/generated/MicroPython/_baji_360x360.bin",
+      "bytes": 518404,
+      "sha256": "09109875ba0a721cb16ad7e8f4d2811e1ce12f0e05999ab397554ac8596667bc",
+      "gap": "generated by the MicroPython LVGL image pipeline, which lives outside this repo",
+      "why": "4-byte header + 360x360x4 B payload for the MicroPython baji demo"
+    },
+    {
+      "id": "micro-python-positioning",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/driver/src/lvgl/generated/MicroPython/_positioning_360x360.bin",
+      "bytes": 518404,
+      "sha256": "ee78fa9dc4eeead3b815494d380be89560c9f46e3649733f0a1ffe697f0f55cd",
+      "gap": "generated by the MicroPython LVGL image pipeline, which lives outside this repo",
+      "why": "4-byte header + 360x360x4 B payload for the MicroPython positioning demo"
+    },
+    {
+      "id": "micro-python-salary",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/driver/src/lvgl/generated/MicroPython/_salary_360x360.bin",
+      "bytes": 518404,
+      "sha256": "16392370f4b197fc9a32f18b5de60b5f6ec2a04f07e61fee694f32ee1325b929",
+      "gap": "generated by the MicroPython LVGL image pipeline, which lives outside this repo",
+      "why": "4-byte header + 360x360x4 B payload for the MicroPython salary demo"
+    },
+    {
+      "id": "micro-python-watch",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/driver/src/lvgl/generated/MicroPython/_watch_360x360.bin",
+      "bytes": 518404,
+      "sha256": "30b6a4397292b4b139e4252b2a2c7e148319cdb22042efbd07bb4b022b5c58d4",
+      "gap": "generated by the MicroPython LVGL image pipeline, which lives outside this repo",
+      "why": "4-byte header + 360x360x4 B payload for the MicroPython watch demo"
+    },
+    {
+      "id": "keymon-page-screenshot",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/demo/src/demo_button/docs/shot-touchkey-page.png",
+      "bytes": 5472,
+      "sha256": "7f8d935a54dd8980164fca789cfa93058e93e1839c0269b1991b862ac414de28",
+      "gap": "a frame captured from the board with AT+SCRSHOT and rebuilt by tools/flashtools/flash_cli/screen_shot.py, so its bytes depend on the key events present at capture time and cannot be reproduced offline",
+      "why": "the key monitor page exactly as the reviewer sees it; kept beside its document so a layout change can be compared instead of remembered"
+    },
+    {
+      "id": "pomodoro-page-screenshot",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_pomodoro/docs/pomodoro-360x360.png",
+      "bytes": 9330,
+      "sha256": "9532a8b4eef9ba97dde2482435e59da1a7a6db0f07cc0a2049b62baeccb0022b",
+      "gap": "a v3 simulator --snapshot frame of the pomodoro ready screen (2026-12-15, copied from artifacts/sim/ready.png). The page animates (the ring moves in thousandths every second), so the exact frame is not reproducible byte for byte from a command; the committed file is the snapshot beside the manual",
+      "why": "the pomodoro page exactly as the reader of demo_pomodoro.md sees it, kept beside its document so a layout change can be compared instead of remembered"
+    },
+    {
+      "id": "sim-visual-baseline-sheet",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/preview-sheet.png",
+      "bytes": 408392,
+      "sha256": "9808b214849af6557389d643d368a42e7faeab920f21aa7602ad426268d8449d",
+      "producer": [
+        "examples/L_CT4IT02_1698W/sim/tools/preview_sheet.py",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "contact sheet of every UI baseline, so a reviewer can see the pinned state without opening PPMs; the baselines themselves are the source, and the gate above regenerates it from them"
+    },
+    {
+      "id": "app-device-frame-time",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/app/device/time-180x180.png",
+      "bytes": 23551,
+      "sha256": "701cc5e8cbd199f728021cf69be454e641353810b3bc1b55e8d70f4fab681ba3",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT (scale 2 = 180x180), decoded by sim/tools/shot.py from the capture log filed beside it. It is watchface page, the dial the host baseline also draws (they differ only where the clock hands are). Nothing regenerates it here: the board has to take it again, which is why it is pinned rather than generated."
+    },
+    {
+      "id": "app-device-frame-baji",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/app/device/baji-180x180.png",
+      "bytes": 19516,
+      "sha256": "1ed62120948b742aa82cf49cd5421bf173830ad6a7dff18bd9beef702df95d3f",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT (scale 2 = 180x180), decoded by sim/tools/shot.py from the capture log filed beside it. It is the photo page with its live state, which the host cannot reproduce. Nothing regenerates it here: the board has to take it again, which is why it is pinned rather than generated."
+    },
+    {
+      "id": "app-device-frame-attuition",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/app/device/attuition-180x180.png",
+      "bytes": 731,
+      "sha256": "cbc144e992bf7e2a24ea9f54ecd55347f0488f1e9dd56fc62f2403d26aff5aff",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT (scale 2 = 180x180), decoded by sim/tools/shot.py from the capture log filed beside it. It is the attitude page's own design: black background, white cross, red bubble. Nothing regenerates it here: the board has to take it again, which is why it is pinned rather than generated."
+    },
+    {
+      "id": "app-device-frame-salary",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/app/device/salary-180x180.png",
+      "bytes": 2509,
+      "sha256": "b65303d526615897b37ed64c44f25ddf4f7934e326ad4bbf2cf41cea59ab2ebb",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT (scale 2 = 180x180), decoded by sim/tools/shot.py from the capture log filed beside it. It is the salary calculator panel, which the host builds no widgets for. Nothing regenerates it here: the board has to take it again, which is why it is pinned rather than generated."
+    },
+    {
+      "id": "app-device-frame-positioning",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/app/device/positioning-180x180.png",
+      "bytes": 1774,
+      "sha256": "b4ccfaabb4923bc523e5e545e6deaeb50e78509b156234f4a40deb2146b973a9",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT (scale 2 = 180x180), decoded by sim/tools/shot.py from the capture log filed beside it. It is the map page with its dark background and light text. Nothing regenerates it here: the board has to take it again, which is why it is pinned rather than generated."
+    },
+    {
+      "id": "app-device-frame-mp3",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/app/device/mp3-180x180.png",
+      "bytes": 46838,
+      "sha256": "73f51e3130fb276f6d35f4f77a1a737982182db24fd00fa61f1f41ced22c3ffd",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT (scale 2 = 180x180), decoded by sim/tools/shot.py from the capture log filed beside it. It is the player page, the richest of the six (2,701 colours). Nothing regenerates it here: the board has to take it again, which is why it is pinned rather than generated."
+    },
+    {
+      "id": "demo-device-frame-location",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/demo/device/location-180x180.png",
+      "bytes": 1937,
+      "sha256": "3c94ddb0e9bb3f21e046d25da69a69e81b5de22014f4cee8225c98da5f838a26",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT in a demo build that mounts LVGL_DIR (BUILD_MODE=demo HWDEMO_LOCATION_EN=y LVGL_SCRSHOT_EN=y), decoded by sim/tools/shot.py from the capture log filed beside it. It shows the map page with a live GNSS session; nothing here regenerates it, so it is pinned."
+    },
+    {
+      "id": "demo-device-frame-tetris",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/demo/device/tetris-180x180.png",
+      "bytes": 2361,
+      "sha256": "b83cdf423aa01f46ca948d437c5f378fdf1961a8b815703c957b43280557d97a",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT (ui/ui_control_at.c, page thread) in the bench build HWDEMO_TETRIS_EN=y HWDEMO_ATCMD_EN=y HWDEMO_ATCMD_UI_EN=y. It is pixel-identical to the host baseline, so nothing here can improve on it; kept as the device-side proof of that equality."
+    },
+    {
+      "id": "demo-device-frame-quiz",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/demo/device/quiz-180x180.png",
+      "bytes": 1795,
+      "sha256": "61a24da9d101610fee7ad078bf33b5524a14487ca3e5001f03119a9b34c5ae8e",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT in the quiz bench build; it is pixel-identical to the host baseline, so it is the device-side proof of that equality."
+    },
+    {
+      "id": "demo-device-frame-pomodoro",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/demo/device/pomodoro-180x180.png",
+      "bytes": 2803,
+      "sha256": "43690f50ed7ee757cc790ac113df0a4be97c28a9083519241f2fc668b4b6cfa1",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT in the pomodoro bench build; it is pixel-identical to the host baseline."
+    },
+    {
+      "id": "demo-device-frame-audio-meter",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/demo/device/audio_meter-180x180.png",
+      "bytes": 2295,
+      "sha256": "a3ec3fc09c46adc87b941e403a729ebae30c5b8eaa16f0b2ddcdce64d24de1e6",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT in the audio_meter bench build. Its meter follows the real microphone while the host stubs audio, so it differs from the host baseline by 29.9 percent (9689 of 32400) and is the reference for that page, not a match."
+    },
+    {
+      "id": "demo-device-frame-keymon",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/demo/device/keymon-180x180.png",
+      "bytes": 1201,
+      "sha256": "84c544cd11f86fb892f684d9efc40387e0c7629c1f3e666a1c8305b91942bca2",
+      "gap": "a frame the board captured of itself through AT+SCRSHOT=2 in the keymon bench build; it is pixel-identical to the host baseline (the page refreshes every 200 ms, which is what makes the capture possible)."
+    },
+    {
+      "id": "demo-device-frame-boot-splash",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/sim/snapshots/demo/device/boot_splash-180x180.png",
+      "bytes": 1934,
+      "sha256": "44d952f5a9bb8259e2813ce2c137a4aabccf256fb3c0403ea724b37e6a20490a",
+      "gap": "the splash photographed itself at boot through ui_scrshot, since it has no LVGL tree and no AT table. Compared at the panel precision it matches the host exactly: 0 differing RGB565 pixels, while RGB888 shows 5985 one-count differences that come from the expansion, not the rendering"
+    },
+    {
+      "id": "tetris-shot-ready",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_tetris/docs/shot-ready.png",
+      "gap": "captured from the board while the page ran; nothing regenerates it, so the bytes are pinned by the pipeline's own record",
+      "bytes": 9824,
+      "sha256": "5a882c782518012aa3a986439ce986ed9fb112e3eb6496a9f09e08a1d504ce3d"
+    },
+    {
+      "id": "tetris-shot-playing",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_tetris/docs/shot-playing.png",
+      "gap": "captured from the board while the page ran; nothing regenerates it, so the bytes are pinned by the pipeline's own record",
+      "bytes": 7498,
+      "sha256": "4f4ae74bc20602f3157b445c09a5533f337b39fb93cc962fb8b54be01ef002bb"
+    },
+    {
+      "id": "board-map-source",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/assets/L_CT4IT02_1698W_V02_HW_3D_Pic.png",
+      "bytes": 744467,
+      "sha256": "8f2279d43c42cacfb829c12fe82ec70d9f24253b6bbcddbffd23736d4084d93f",
+      "why": "vendor board render used to derive the board map home frame"
+    },
+    {
+      "id": "board-map-360",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/common/board_map/assets/board_map_360.rgb565",
+      "bytes": 259200,
+      "sha256": "1f83d172a2e443da45ddd7d13f06e2a82ca73abdcf15b8c97d9ae8946fa5c196",
+      "source": "examples/L_CT4IT02_1698W/assets/L_CT4IT02_1698W_V02_HW_3D_Pic.png",
+      "producer": [
+        ".agents/tools/assets/asset.py",
+        "image",
+        "--src",
+        "{source}",
+        "--size",
+        "360x360",
+        "--filter",
+        "lanczos",
+        "--bg",
+        "000000",
+        "--format",
+        "raw",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "board map home surface, one full-bleed 360x360 RGB565 frame with no PNG decoder on device"
+    },
+    {
+      "id": "menu-icon-source-album",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/assets/menu-128x128/01-album.png",
+      "bytes": 21802,
+      "sha256": "9ac9dbf3cd56ae18df6d83129709bead97af0169c417f98d996968af42f61eb7",
+      "why": "128x128 RGBA source for the one-cell drawer menu icon"
+    },
+    {
+      "id": "menu-icon-album",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/common/menu_icons/menu_icon_album.c",
+      "bytes": 311871,
+      "sha256": "ea8dd6607448edeb879381d1c8cc891bccda58513884c4bc65634abf7dccd866",
+      "source": "examples/L_CT4IT02_1698W/assets/menu-128x128/01-album.png",
+      "producer": [
+        ".agents/tools/assets/asset.py",
+        "image",
+        "--src",
+        "{source}",
+        "--size",
+        "128x128",
+        "--alpha",
+        "--name",
+        "menu_icon_album",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "128x128 RGB565+alpha menu icon drawn 1:1 by app_menu_icons.c; keeps the transparent corners"
+    },
+    {
+      "id": "menu-icon-source-recorder",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/assets/menu-128x128/02-recorder.png",
+      "bytes": 19872,
+      "sha256": "57dc80bfbd38cd48d6b2e62e6a4f45fae732417dc56aeff5d8041f0d1194ef22",
+      "why": "128x128 RGBA source for the one-cell drawer menu icon"
+    },
+    {
+      "id": "menu-icon-recorder",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/common/menu_icons/menu_icon_recorder.c",
+      "bytes": 311883,
+      "sha256": "8fe82637f322547af6dc5434eb427920de5318b2fad354704c85e569187eb025",
+      "source": "examples/L_CT4IT02_1698W/assets/menu-128x128/02-recorder.png",
+      "producer": [
+        ".agents/tools/assets/asset.py",
+        "image",
+        "--src",
+        "{source}",
+        "--size",
+        "128x128",
+        "--alpha",
+        "--name",
+        "menu_icon_recorder",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "128x128 RGB565+alpha menu icon drawn 1:1 by app_menu_icons.c; keeps the transparent corners"
+    },
+    {
+      "id": "menu-icon-source-gsensor",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/assets/menu-128x128/03-gsensor.png",
+      "bytes": 21073,
+      "sha256": "2770bdf814a17e5394b2188f2e5c91e84636ceebc5d0c4d4653cf8d8263f1634",
+      "why": "128x128 RGBA source for the one-cell drawer menu icon"
+    },
+    {
+      "id": "menu-icon-gsensor",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/common/menu_icons/menu_icon_gsensor.c",
+      "bytes": 311879,
+      "sha256": "995734288dc23d55cb7c4496aefed2f5feae50f922c9012bed09a99e085fd16c",
+      "source": "examples/L_CT4IT02_1698W/assets/menu-128x128/03-gsensor.png",
+      "producer": [
+        ".agents/tools/assets/asset.py",
+        "image",
+        "--src",
+        "{source}",
+        "--size",
+        "128x128",
+        "--alpha",
+        "--name",
+        "menu_icon_gsensor",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "128x128 RGB565+alpha menu icon drawn 1:1 by app_menu_icons.c; keeps the transparent corners"
+    },
+    {
+      "id": "menu-icon-source-gnss",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/assets/menu-128x128/04-gnss.png",
+      "bytes": 21477,
+      "sha256": "c4dd0de417401dc9d5fd4da1eacaa24024c5bb7891196f924e3200a1264c956a",
+      "why": "128x128 RGBA source for the one-cell drawer menu icon"
+    },
+    {
+      "id": "menu-icon-gnss",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/common/menu_icons/menu_icon_gnss.c",
+      "bytes": 311867,
+      "sha256": "1879c9ad4d2ff2cc87aa546596c5c4fe7d20a098a34f22fad7988083857c9f36",
+      "source": "examples/L_CT4IT02_1698W/assets/menu-128x128/04-gnss.png",
+      "producer": [
+        ".agents/tools/assets/asset.py",
+        "image",
+        "--src",
+        "{source}",
+        "--size",
+        "128x128",
+        "--alpha",
+        "--name",
+        "menu_icon_gnss",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "128x128 RGB565+alpha menu icon drawn 1:1 by app_menu_icons.c; keeps the transparent corners"
+    },
+    {
+      "id": "menu-icon-source-settings",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/assets/menu-128x128/05-settings.png",
+      "bytes": 21533,
+      "sha256": "04bc2768cd2b1dc2190fcae51ddaa6df435eab4db5304606ca1ce8dbc3cf1ef0",
+      "why": "128x128 RGBA source for the one-cell drawer menu icon"
+    },
+    {
+      "id": "menu-icon-settings",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/common/menu_icons/menu_icon_settings.c",
+      "bytes": 311883,
+      "sha256": "afad29148cec51c2c22d77acd19a14bb47d90515ed540fd3ed83d7b13c829870",
+      "source": "examples/L_CT4IT02_1698W/assets/menu-128x128/05-settings.png",
+      "producer": [
+        ".agents/tools/assets/asset.py",
+        "image",
+        "--src",
+        "{source}",
+        "--size",
+        "128x128",
+        "--alpha",
+        "--name",
+        "menu_icon_settings",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "128x128 RGB565+alpha menu icon drawn 1:1 by app_menu_icons.c; keeps the transparent corners"
+    },
+    {
+      "id": "menu-icon-source-ai-robot",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/assets/menu-128x128/06-ai-robot.png",
+      "bytes": 20173,
+      "sha256": "57cdd4232ac3fba671ccba884e9414804db4694dbfc3ea03236561f069b250f6",
+      "why": "128x128 RGBA source for the one-cell drawer menu icon"
+    },
+    {
+      "id": "menu-icon-ai-robot",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/common/menu_icons/menu_icon_ai_robot.c",
+      "bytes": 311883,
+      "sha256": "bab583d34a769423ceceb1e25096151db5e5825611c9a62a1d58475e9a1e0a41",
+      "source": "examples/L_CT4IT02_1698W/assets/menu-128x128/06-ai-robot.png",
+      "producer": [
+        ".agents/tools/assets/asset.py",
+        "image",
+        "--src",
+        "{source}",
+        "--size",
+        "128x128",
+        "--alpha",
+        "--name",
+        "menu_icon_ai_robot",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "128x128 RGB565+alpha menu icon drawn 1:1 by app_menu_icons.c; keeps the transparent corners"
+    },
+    {
+      "id": "menu-icon-source-explore",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/assets/menu-128x128/07-explore.png",
+      "bytes": 19747,
+      "sha256": "2f7a56d633c0a02a409b1bd78a4929c758fff97f05cad64c2a1b4110b85028ae",
+      "why": "128x128 RGBA source for the one-cell drawer menu icon"
+    },
+    {
+      "id": "menu-icon-explore",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/common/menu_icons/menu_icon_explore.c",
+      "bytes": 311879,
+      "sha256": "e8a4ac1d1ae0b31ab5cdf1a7601d598b47e6ae12428a2f4b2901de6594b5f2c2",
+      "source": "examples/L_CT4IT02_1698W/assets/menu-128x128/07-explore.png",
+      "producer": [
+        ".agents/tools/assets/asset.py",
+        "image",
+        "--src",
+        "{source}",
+        "--size",
+        "128x128",
+        "--alpha",
+        "--name",
+        "menu_icon_explore",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "128x128 RGB565+alpha menu icon drawn 1:1 by app_menu_icons.c; keeps the transparent corners"
+    },
+    {
+      "id": "showcase-v17-Lierda CAT.1bit.opensdk-app-showcase",
+      "kind": "pinned",
+      "path": "examples/L_CT4IT02_1698W/docs/showcase/Lierda CAT.1bit.opensdk-app-showcase.gif",
+      "bytes": 3303066,
+      "sha256": "9325e87fdc95fc6d1a50b5bb0f3729d13f60fa4cb1c97e377b27666e7c857a41",
+      "gap": "Showcase review evidence image, not a firmware payload: its captures and composed frames come from the versioned showcase builder and are not reproducible from one tracked source file here.",
+      "why": "SDK app showcase evidence or composed frame, kept for review traceability"
+    },
+    {
+      "id": "ui-font-zh",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/app_quiz/ui_font_zh16.c",
+      "bytes": 94231,
+      "sha256": "52d51cac22b2d9f5694857dba8368d037b00866877c4f2aebaf9eb1eb8d4929b",
+      "producer": [
+        ".agents/tools/fonts/gen_font_subset.py",
+        "--font",
+        "examples/L_CT4IT02_1698W/ui/fonts/lv_font_cjk16_simhei.c",
+        "--chars",
+        "examples/L_CT4IT02_1698W/app/src/app_quiz/ui_font_zh16_chars.txt",
+        "--name",
+        "ui_font_zh16",
+        "--fallback",
+        "lv_font_montserrat_16",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "Chinese glyph subset for the quiz page, generated from its own sources plus the shared UI kit by .agents/tools/fonts/build_ui_font.py; the character list is the page private contract and the generated bytes are reproducible from the committed font and list."
+    },
+    {
+      "id": "menu-icon-source-watch",
+      "kind": "source",
+      "path": "examples/L_CT4IT02_1698W/assets/menu-128x128/08-watch.png",
+      "bytes": 23015,
+      "sha256": "394c07661ac614f394ff2bacac434386b2283eee8562196f79147c97f5461e64",
+      "why": "128x128 RGBA source for the one-cell drawer Watch (clock face) menu icon"
+    },
+    {
+      "id": "menu-icon-watch",
+      "kind": "generated",
+      "path": "examples/L_CT4IT02_1698W/app/src/common/menu_icons/menu_icon_watch.c",
+      "bytes": 311871,
+      "sha256": "9e58cb062bf51e9a145d922747f9190b839f4c8117d3ad4a60b6d918453d3661",
+      "source": "examples/L_CT4IT02_1698W/assets/menu-128x128/08-watch.png",
+      "producer": [
+        ".agents/tools/assets/asset.py",
+        "image",
+        "--src",
+        "{source}",
+        "--size",
+        "128x128",
+        "--alpha",
+        "--name",
+        "menu_icon_watch",
+        "--out",
+        "{tmp}"
+      ],
+      "why": "128x128 RGB565+alpha menu icon drawn 1:1 by app_menu_icons.c; keeps the transparent corners"
+    }
+  ]
+}

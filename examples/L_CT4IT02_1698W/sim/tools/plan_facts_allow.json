@@ -1,0 +1,26 @@
+{
+  "$comment": "Paths the plan names on purpose without them existing. Each entry needs a reason: the audit's job is not to reach zero, it is to make every exemption a sentence someone had to write.",
+  "$comment_live": "Plans that are still current. Everything else under docs/internal/plans is history: it described work as it was imagined at the time, and policing it produces findings nobody will fix - eighty findings is how a check gets switched off. Adding a plan here is a decision someone makes on purpose.",
+  "live": [
+    "docs/internal/plans/pc_sdl2_sim_plan.md",
+    "docs/internal/plans/vibecoding_agent_evidence_plan_v10.md"
+  ],
+  "allow": [
+    {
+      "token": "app/components/liot_lvgl/ui_watch/sim/README.md",
+      "why": "another repository (the watch project) is being cited as prior art, not describing this tree"
+    },
+    {
+      "token": "sim/conf/lv_conf_sim.h",
+      "why": "the fallback in the P1 exit criteria that was never needed: section 3.3 measured that the device lv_conf.h pulls no device-only header, so the simulator reuses it as-is"
+    },
+    {
+      "token": "sim/third_party/PROVENANCE.md",
+      "why": "the mapping table says this file does NOT exist: the provenance lives in the ARM2D-DELTA / SIM-ORIGIN comments and in the README"
+    },
+    {
+      "token": "tools/build.py",
+      "why": "line 462 discusses a rejected alternative ('what if there were one build.py'); the real build script is sim/tools/build.py, named earlier in the same line"
+    }
+  ]
+}

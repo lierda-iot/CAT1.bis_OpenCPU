@@ -7,12 +7,33 @@ APP_VERSION = 01
 BUILD_MODE ?= demo
 CODE_REGION_ADJUST = 0x1F4000
 
+# Panel rotation for the GC9B72 on L_CT4IT02_1698W. Compile-time only:
+# 0/90/180/270; 180 is the product orientation used by the ui-watch build.
+LIOT_BOARD_EC718_L_CT4IT02_DISPLAY_ROTATION ?= 180
+
+# Hardware version selector and its baseline live in one canonical table.
+# 0 = V01 (NT26F9D0/F9D_A, internal use), 1 = V02 (NT26F8D0/F8D_A, default
+# and the only variant allowed in external release). V01 must be requested
+# explicitly with LIOT_BOARD_EC718_L_CT4IT02_HW_V02=0.
+include $(TOP)/$(CUSTOM_DIR)/tools/pack/hardware-variants.mk
+ifeq ($(LSDK_HARDWARE_DEFAULT_VARIANT),V02)
+LIOT_BOARD_EC718_L_CT4IT02_HW_V02 ?= $(LSDK_HARDWARE_V02_SWITCH)
+else ifeq ($(LSDK_HARDWARE_DEFAULT_VARIANT),V01)
+LIOT_BOARD_EC718_L_CT4IT02_HW_V02 ?= $(LSDK_HARDWARE_V01_SWITCH)
+else
+$(error LSDK_HARDWARE_DEFAULT_VARIANT must be V01 or V02)
+endif
+
 BUILD_DRIVER_LCD_EN = y
 BUILD_DRIVER_TP_EN = y
 BUILD_COMP_THIRDPART_EN = y
 BUILD_THPART_LIB1_ENABLE = n
 EXDEMO_LVGL_USE_SOURCE_LIB = y
 BUILD_LVGL_IMAGE_OPT_ENABLE ?= y
+# Device-side frame capture (AT+SHOT/AT+TOUCH + the LVGL flush hook), for the
+# bench builds the visual-regression pass flashes. Off by default: a default build
+# carries no extra AT command and samples nothing, so host baselines stay byte-identical.
+LVGL_SCRSHOT_EN                     ?= n
 
 ifeq ($(BUILD_MODE), demo)
 BUILD_THPART_LVGL_ENABLE := y
@@ -30,21 +51,135 @@ endif
 HWDEMO_LCD_EN           ?= n
 HWDEMO_SC7A20H_EN       ?= n
 HWDEMO_GNSS_EN          ?= n
-HWDEMO_EXTFLASH_P25Q64_EN      ?= n
+HWDEMO_EXTFLASH_EN              ?= n
+# raw = 擦除/写/读/扇区 RMW；fs = LittleFS 挂载/文件目录遍历。一条固件只跑一种形态。
+HWDEMO_EXTFLASH_MODE            ?= raw
+# 旧开关（保留一版做平滑迁移）：y 等价于 HWDEMO_EXTFLASH_EN=y 且 MODE=raw / fs。
+HWDEMO_EXTFLASH_P25Q64_EN       ?= n
 HWDEMO_EXTFLASH_P25Q64_LFS_EN   ?= n
 HWDEMO_LVGL_PHOTO_LFS_EN        ?= n
-HWDEMO_SALARY_CALCULATOR_EN    ?= n
-HWDEMO_MP3_EN                  ?= n
-HWDEMO_LOCATION_EN              ?= n
-HWDEMO_LOCATION_HEADLESS_EN     ?= n
-HWDEMO_SOUND_ES8375_EN         ?= n
-HWDEMO_XIAOZHI_EN              ?= n
+# LVGL battery/charging screen (360x360): gauge, bolt, state, voltage.
+# Off by default; owns the panel, so keep it exclusive with other LCD demos.
+# Requires HWDEMO_BATTERY_ADC_EN=y (the service owns ADC/filter/state).
+HWDEMO_BATTERY_UI_LVGL_EN        ?= n
+# Headless MP3 playback (bench): mount the player's engine and start its service
+# at boot, but show no page and add no menu cell. The player page is APP_MP3_EN;
+# this is the "no screen, still plays" build used for audio measurements.
+APP_MP3_HEADLESS_EN            ?= n
+HWDEMO_BATTERY_ADC_EN          ?= n
+# 电池电压采样源（仅在 HWDEMO_BATTERY_ADC_EN=y 时生效；只决定上电默认值）：
+#   vbat = 片内 VBAT 通道（默认；固定 6/32 分压，量程 2.2-4.8V，无需外部器件）
+#   aio  = 外部 47K/47K + PIN25/PIN96 按需采样支路（需板上有该电路）
+# 三个源（vbat / aio / bypass）都会编入固件；本开关只接受 vbat 与 aio，
+# bypass 档只作运行期档位（AT+BATSRC=bypass）。
+HWDEMO_BATTERY_ADC_SRC         ?= vbat
+
+# 外部按需分压比 R1:R2 = NUM:DEN（aio 与 bypass 共用，板级属性）：
+#   2:1 = 47K/47K（旧板；bypass 档 2.16V 会超 1.6V 满量程）
+#   3:1 = 94K(2x47K)/47K（改板后；电池量程 0-4.8V，bypass 档可用）
+# 改板后只改这三行，不用动代码。
+HWDEMO_BATTERY_ADC_DIV_NUM     ?= 3
+HWDEMO_BATTERY_ADC_DIV_DEN     ?= 1
+
+# 电压判定窗口（mV，仅在 HWDEMO_BATTERY_ADC_EN=y 时生效）：超出上限打
+# "above" 告警，低于下限打 "battery likely empty or disconnected"。
+# 默认 4200/3000 是单节锂电的可用区间；本板当前不接电池时 VBAT 通道读到
+# 4.20-4.23V（2026-11-23 实测 4196-4233mV），贴着 4200 上限每轮告警，故这里
+# 放宽到 4300/2800：上限留出电池/充电轨裕量，下限仍高于锂电截止电压附近读数。
+HWDEMO_BATTERY_ADC_WINDOW_MAX_MV ?= 4300
+HWDEMO_BATTERY_ADC_WINDOW_MIN_MV ?= 2800
+# Boot splash (GIF or a static full frame) is off by default. When enabled it
+# plays as a boot asset, never as a menu app: with other apps it plays once and
+# hands off; when it is the only app it stays on the panel as a standalone display.
+APP_BOOT_SPLASH_EN             ?= n
+APP_BOOT_SPLASH_MODE           ?= gif
+BOOT_SPLASH_ASSET              ?=
+BOOT_ASSET_TAG                 ?= default
+HWDEMO_AUDIO_ES8375_EN         ?= n
+# Audio demo shape (only effective when HWDEMO_AUDIO_ES8375_EN=y; silently
+# ignored when APP_XIAOZHI_EN takes the audio path over):
+#   tone   = loop the 1 kHz sine asset (default, verified on hardware)
+#   record = mic record/playback loop (experimental, not yet verified on hardware)
+#   speaker = loop a 30 s 1 kHz left-channel 0 dBFS speaker test (16 kHz mono PCM)
+# Any other value makes make fail with $(error) instead of shipping a fallback.
+HWDEMO_AUDIO_MODE              ?= tone
+APP_XIAOZHI_EN                 ?= n
+HWDEMO_KV_EN                   ?= n
+HWDEMO_FOTA_EN                 ?= n
+HWDEMO_SLEEP_EN                ?= n
+
+# Experiment progress page has been removed (2026-12-09): its bar and percent
+# math already live in the removed template page. Passing HWDEMO_PROGRESS_BAR_EN=y now
+# fails with a migration error instead of building an empty firmware.
+
+# Audio meter page (demo/src/demo_audio_es8375/audio_meter). Default n: it owns
+# the panel and the ES8375 codec, so it is mutually exclusive with the other audio
+# and screen demos. The reading comes from the microphone; when the codec cannot
+# be opened the sampler falls back to a documented sweep and says so in the log.
+HWDEMO_AUDIO_METER_EN          ?= n
+
+
+# Pomodoro timer app (app/src/app_pomodoro). Default n. In an app build the menu
+# hosts it next to the other apps and the page takes the PWRKEY over (hold =
+# arms a reset) at first entry. Durations stay in the core defaults (25/5/15/4)
+# until a settings page exists; the switch is the only build-time decision.
+APP_POMODORO_EN                ?= n
+# optional Opus switch, a longer single-slot file in the internal filesystem.
+# Default y: it backs the board-map ES8375+Speaker hotspot and is a normal
+# product entry. APP_MENU_HOME_MAP=y still refuses an explicit n in the Makefile.
+APP_RECORD_CARD_EN             ?= y
+APP_RECORD_CARD_OPUS_EN        ?= n
+# Maximum Opus recording seconds, 1..300 (the card's hard limit is 300 s).
+APP_RECORD_CARD_MAX_SECONDS    ?= 300
+# Remember the timer across a reboot in the named NVM file "pomodoro.cfg".
+# Default n: a timer that comes back by itself is a product decision, and the
+# record format should be proven on the desk before it ships. The stored state
+# is never RUNNING - it restores as READY, PAUSED or FINISHED.
+APP_POMODORO_PERSIST           ?= n
+# Bench acceptance build: 1/1/1 minute phases and the timer starts by itself at
+# boot, so a completion, the blink and a reboot-restore can be observed from the
+# log with nobody at the board. NEVER ship this; the Makefile prints a warning
+# while it is on.
+APP_POMODORO_BENCH             ?= n
+# demo 统一 AT 表（demo/src/demo_atcmd）：SDK 每固件只有一张 AT 表，这里是
+# 唯一注册点。总闸默认 y，保持既有 demo 的 AT 命令不变；子开关只决定该 demo
+# 的命令是否编进表，关掉不影响 demo 本身功能。
+HWDEMO_ATCMD_EN                ?= y
+HWDEMO_ATCMD_TONE_EN           ?= y
+HWDEMO_ATCMD_MP3_EN            ?= y
+HWDEMO_ATCMD_BAT_EN            ?= y
+HWDEMO_ATCMD_SLEEP_EN          ?= y
+# Bench UI control over AT (AT+UI): inject touch points and ask for a frame, so
+# a script can drive whichever page is compiled. Default n - with this on, anyone
+# who can send AT can press the screen; it is a bench tool, not a product.
+HWDEMO_ATCMD_UI_EN             ?= n
+
+# PWRKEY 长按/短按 demo（demo/src/demo_button），默认关闭。
+# 长按阈值 ms：底包用有符号 16 位保存，合法 1..32767，越界编译期报错。
+# 长按动作：1=软关机（默认）0=只打日志（上板观测用）。
+# 注入开关：1=允许 AT+PWRKEY 合成按键（只给台架 / 验证构建），默认 0 关闭。
+HWDEMO_BUTTON_PWRKEY_EN               ?= n
+DEMO_BUTTON_PWRKEY_LONGPRESS_MS       ?= 2000
+DEMO_BUTTON_PWRKEY_LONGPRESS_POWEROFF ?= 1
+DEMO_BUTTON_PWRKEY_INJECT_EN          ?= n
+
+# Key monitor page: draws the button black box (ring, threshold, last three
+# judged events) on the panel. Needs HWDEMO_BUTTON_PWRKEY_EN=y - it displays that
+# demo's ring and owns no key of its own.
+HWDEMO_BUTTON_TOUCHKEY_EN               ?= n
+
+# Touch test page (demo/src/demo_button): five target rings, a finger-following
+# dot with mapped (x,y)/distance, and a left-swipe calibration grid with
+# signed offsets and verdicts. Owns the panel and BL6178 touch, so it is
+# exclusive with other screen/touch demos. Default n. Needs no PWRKEY demo:
+# this page never registers a key callback.
+HWDEMO_BUTTON_TOUCHTEST_EN              ?= n
 
 ##############################################################################
 # App feature switches (selected per product; later phases consume these directly)
 #
 # Default product selection: baji only (APP_BAJI_EN=y); the optional app switches
-# APP_WATCHFACE_EN / APP_ATTITUDE_EN / APP_SALARY_EN / APP_MAP_EN / APP_MP3_EN
+# APP_WATCHFACE_EN / APP_ATTITUDE_EN / APP_SALARY_EN / APP_LOCATION_EN / APP_MP3_EN
 # default to n. Enable what the product needs on the make command line, e.g.
 # APP_WATCHFACE_EN=y APP_ATTITUDE_EN=y APP_MP3_EN=y.
 #
@@ -54,11 +189,105 @@ HWDEMO_XIAOZHI_EN              ?= n
 ##############################################################################
 APP_WATCHFACE_EN               ?= n
 APP_BAJI_EN                    ?= y
+# Baji photo control bar: the third cell is the unbind button by default.
+# Set n to restore the retained Home button behaviour.
+BAJI_PHOTO_CTRL_UNBIND_EN     ?= y
+# Full-screen poster bitmaps behind the app pages (baji / attitude / salary /
+# location). Default n: the pages paint a gradient instead, which drops ~190 KB
+# from the image. MP3 keeps its cover art either way (setup_scr_mp3.c is not
+# guarded). Set y to build the poster version back for an A/B.
+APP_POSTER_EN                  ?= n
+# Board map home surface (app/src/common/board_map), app mode only. n keeps the
+# one-cell home as the default; y boots into the 360x360 board map when it is
+# the only/initial home. With APP_MENU_HOME_DUAL_EN=y this selects the initial mode.
+# Not a menu row: APP_ENABLED_COUNT does not change.
+APP_MENU_HOME_MAP              ?= n
+# Dual-home mode (default y): compile both the board map and the one-cell drawer,
+# and expose a Menu choice in Settings. It is effective only for app builds with
+# APP_SETTINGS_EN=y; otherwise it degrades to the single-home build above.
+# n restores the legacy single-home build. Runtime choice is RAM-only this phase.
+APP_MENU_HOME_DUAL_EN          ?= y
+# Optionally persist the dual-home Menu choice in the small NVM file
+# menu_mode.cfg. Effective only for app builds with Settings + effective dual
+# home; default n keeps the current RAM-only behavior and compiles no NVM code.
+APP_MENU_HOME_PERSIST_EN       ?= n
+# One-cell drawer icon assets: y draws the 128x128 RGB565+alpha icons generated
+# from assets/menu-128x128, n keeps the legacy colour tile + LV_SYMBOL glyph.
+# Effective only for app builds with the drawer (derived 0 for map/demo images).
+APP_MENU_ICON_BITMAP_EN        ?= y
+# Show "ai-robot" under the drawer cell instead of "Xiaozhi". The stable id,
+# APP_XIAOZHI_EN and the [xiaozhi] logs stay unchanged.
+APP_MENU_AI_ROBOT_LABEL_EN     ?= y
+# Persistent local HH:MM at the top of the one-cell drawer. y (default) shows
+# it while the drawer is open; n compiles the label and timer out. Effective
+# only for app builds whose drawer is compiled (map-only/demo derive 0).
+APP_MENU_DRAWER_CLOCK_EN       ?= y
+# Selected-hotspot breathing on the board map, four levels. 0 (or n) keeps a
+# static full-opacity outline and creates no blink timer; 1 (or y, default)
+# breathes opacity only over a 1200 ms cycle; 2 also pulses the outline width
+# 2<->3 px in the same cycle; 3 adds a soft glow halo (6<->10 px, 20<->45%) under
+# the stroke. Numeric values pass through the -D unchanged.
+BOARD_MAP_MOTION               ?= y
 APP_ATTITUDE_EN                ?= n
 APP_SALARY_EN                  ?= n
-APP_MAP_EN                     ?= n
+# Settings system page (brightness, volume, battery, About). Not an app row:
+# APP_ENABLED_COUNT does not include it. Map builds use it for the PWRKEY
+# hotspot that opens Settings.
+APP_SETTINGS_EN                ?= y
+# Extra Settings gear button on the board map. Default n: the map's PWRKEY
+# hotspot is the Settings entry, and the extra icon is only an opt-in addition.
+# Effective only for app builds with dual-home and APP_SETTINGS_EN.
+APP_BOARD_MAP_SETTINGS_ICON_EN ?= n
+# Explore QR entry (app/src/app_explore): drawer-only static QR page.
+# Default y; map/demo builds derive this surface off because the map has no hotspot.
+APP_EXPLORE_EN                 ?= y
+APP_MISS_EN                    ?= n
+# Binary component SDK: opt-in and default off. Installed at
+# components/thirdparty/liot_component_ex (V01 F9D_A + V02 F8D_A).
+LIOT_COMPONENT_EX_EN           ?= n
+# UI-only source overlay defaults on with the shipped app_miss/ui source and GIF
+# support. Set n to use the precompiled UI; requires the binary SDK and app_miss.
+LIOT_COMPONENT_UI_OVERLAY_EN   ?= y
 APP_MP3_EN                     ?= n
 
 # Watchface skin selector; standalone entry with its own default (y).
 # Build-side gating: effective only together with APP_WATCHFACE_EN=y.
 APP_WATCHFACE_EARTH_2015_EN    ?= y
+
+##############################################################################
+# "One question a day" app (app/src/app_quiz). Default n. In a demo image the
+# page owns the panel and takes the PWRKEY over (hold = confirm); in an app build
+# the menu hosts it. Its 22 B record lives in the named customer NVM file
+# "quiz.cfg", not the 512 B reserved window, so no ownership rule changes.
+##############################################################################
+APP_QUIZ_EN                    ?= n
+
+##############################################################################
+# Falling-block game app (app/src/app_tetris). Default n. In a demo image the
+# page owns the panel and takes the PWRKEY over (hold = hard drop); in an app
+# build the menu hosts it. One custom-drawn board, no extra LVGL objects per cell.
+##############################################################################
+APP_TETRIS_EN                  ?= n
+
+##############################################################################
+# Location map app (app/src/app_location). Default n. APP_LOCATION_EN is the
+# single switch that mounts the page, its services and the GNSS consumer
+# together; APP_MAP_EN is gone, with no compatibility alias.
+##############################################################################
+APP_LOCATION_EN                ?= n
+
+# Temporary bench switch: forward raw GNSS NMEA from UART2 to the application
+# log port (the USB AT port). App mode only and requires APP_LOCATION_EN=y.
+# Default n; never ship this in a product image.
+APP_GNSS_RAW_FWD_EN            ?= n
+
+# Temporary bench switch: expose USB-AT commands AT+GNSSRAW / AT+GNSSHEX to
+# send bytes from the host to the GNSS UART. Requires APP_GNSS_RAW_FWD_EN=y
+# and stays off by default so product builds keep their existing AT table.
+APP_GNSS_RAW_AT_EN             ?= n
+
+# Temporary bench switch: raw transparent bridge on the separate USB CDC port
+# "Lierda Uart Port" (L_USBCOM): host bytes go straight to GNSS UART2 and GNSS
+# RX bytes (NMEA and binary ACK) come back on the same port. No AT framing.
+# Requires APP_GNSS_RAW_FWD_EN=y; default off for product builds.
+APP_GNSS_RAW_BRIDGE_EN         ?= n

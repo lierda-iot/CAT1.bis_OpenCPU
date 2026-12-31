@@ -1,0 +1,13 @@
+{
+  "baseline": "ui.ppm",
+  "source": "host",
+  "note": null,
+  "commit": "59b94921",
+  "sim_args": [
+    "--scene",
+    "ui",
+    "--frames",
+    "6"
+  ],
+  "sha256": "d3b72b0de86f992c76c119c5f94b84d140def15d03c0840bbbc921aa3ca157af"
+}

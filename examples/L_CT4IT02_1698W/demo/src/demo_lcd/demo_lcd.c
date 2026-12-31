@@ -18,6 +18,8 @@
 #include "liot_os.h"
 #include "liot_gpio2.h"
 #include "liot_lcd.h"
+
+#include "board_display.h"
 #include "liot_sleep.h"
 #include "liot_tp.h"
 #include "liot_gpio2.h"
@@ -788,7 +790,7 @@ LIOT_ADD_TP_DEV(g_liot_tp_bl6178);
 #define LIOT_LCD_DEMO_TEST_LSPI          0   // LSPI interface
 #define LIOT_LCD_DEMO_TEST_QSPI          1   // QSPI interface (EC718M only)
 
-#define LIOT_LCD_DEMO_NUM           1       // 驱动LCD数量，1或2，双屏目前仅支持LSPI
+#define LIOT_LCD_DEMO_NUM           1       // LCDs to drive, 1 or 2; dual panel supports LSPI only
 
 osMessageQueueId_t touchMsgid = NULL;
 
@@ -796,15 +798,22 @@ static void lcd_event_callback(void) {}
 
 void tp_touch_callback(liot_tp_touch_data_t *data, void *ctx)
 {
+    liot_tp_touch_data_t mapped;
+
     liot_trace("[TP]touch\n");
     (void)ctx;
+    if (data == NULL) {
+        return;
+    }
+    mapped = *data;
+    board_display_touch_map_sample(&mapped);
     for (uint8_t i = 0; i < data->touch_cnt; i++) {
         liot_trace("[TP] touch%d: evt=%d x=%d y=%d\n",
                         data->point[i].id,
                         data->point[i].event,
                         data->point[i].x,
                         data->point[i].y);
-        osMessageQueuePut(touchMsgid, data, 0, 0);
+        osMessageQueuePut(touchMsgid, &mapped, 0, 0);
     }
 }
 
@@ -867,20 +876,20 @@ reinit:
     extern const unsigned char fwbin[];
     // liot_tp_update_firmware(tp, fwbin, 0x7B8C);
 
-//     /* 3. 读取IC信息 */
+//     /* 3. Read the IC information */
 //     uint8_t ic_info[4] = {0};
 //     if (liot_tp_get_ic_info(tp, ic_info, sizeof(ic_info)) == LIOT_TP_SUCCESS) {
 //         liot_trace("[TP] IC info: chip_id=0x%x fw_ver=0x%x proj_id=0x%x lpm=0x%x\n",
 //                         ic_info[0], ic_info[1], ic_info[2], ic_info[3]);
 //     }
 
-//     /* 4. 注册触摸/手势回调 */
+//     /* 4. Register the touch/gesture callbacks */
     liot_tp_register_int_callback(tp,
                                     tp_touch_callback,
                                     tp_gesture_callback,
                                     NULL, NULL);
 
-//     /* 5. 启动INT中断轮询 */
+//     /* 5. Start INT interrupt polling */
     liot_tp_enable_int(tp, true);
     liot_trace("[TP] INT enabled, waiting for touch...\n");
 
@@ -936,7 +945,11 @@ void liot_lcd_demo_thread(void *argv)
     Liot_GpioInit(L_GPIO_25, L_IO_OUTPUT, L_IO_HIGH, NULL);
     Liot_GpioInit(L_GPIO_27, L_IO_OUTPUT, L_IO_HIGH, NULL);
 
-    liot_lcd_handle_t lcd = liot_lcd_init(&cfg);
+    liot_lcd_handle_t lcd = board_display_lcd_init(&cfg, "[lcd]");
+    if (lcd == NULL) {
+        liot_trace("[lcd] init failed\n");
+        return;
+    }
 
     osStatus_t osret = 0;
     liot_tp_touch_data_t tpdata = {0};
@@ -965,14 +978,14 @@ void liot_lcd_demo_thread(void *argv)
         width = lcdDev->info.height;
         height = lcdDev->info.width;
     }
-    // 画线
+    // draw lines
     liot_lcd_clear_screen(lcd, RED);
     liot_lcd_refresh(lcd);
     liot_lcd_draw_line(lcd, 0, height / 2, width, height / 2, BLUE);
     liot_lcd_draw_line(lcd, width / 2, 0, width / 2, height, BLUE);
     liot_lcd_refresh(lcd);
 
-    // 显示图片
+    // show the image
     liot_lcd_write(lcd, 0, 0, 100-1, 60-1, (uint8_t *)Lierda_logo);
 
     // circle test

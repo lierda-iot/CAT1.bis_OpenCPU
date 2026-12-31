@@ -1,0 +1,79 @@
+{
+  "$comment": "How a device frame is judged against its host baseline, per screen. Measured on 2026-12-07 against the frames filed in sim/snapshots/app/device/: time differs by 2.66 percent (the clock hands, because the host pins the clock), and the other five differ by 99-100 percent because the host cannot build their content at all - it renders the generated backdrop while the board draws photos, a keyboard, a map or a track list. So only the watchface is pixel-comparable; for the rest the device frame IS the reference and the host baseline is a page-identity backdrop, which is what the visual plan's P1 already says. A screen with no entry here is compared with zero tolerance, so forgetting one fails loudly rather than passing quietly.",
+  "screens": {
+    "time": {
+      "mode": "compare",
+      "tolerance_percent": 3.0,
+      "why": "both sides draw the dial; the hands differ because the host baseline pins the clock with sim_apply_clock while the board runs the real one - measured 863 of 32400 pixels, 2.66 percent"
+    },
+    "baji": {
+      "mode": "reference",
+      "why": "the board renders the photo page (live MQTT state, thumbnails); the host builds the generated backdrop plus the disabled Unbind button - measured 100 percent different, so a pixel comparison says nothing"
+    },
+    "attuition": {
+      "mode": "reference",
+      "why": "the board draws the page's own design (black background, white cross, red bubble, XYZ label); the host draws the generated backdrop because the page's widgets are built from the sensor, which the host does not have"
+    },
+    "salary": {
+      "mode": "reference",
+      "why": "the board draws the calculator panel; the host builds no widgets for this page"
+    },
+    "positioning": {
+      "mode": "reference",
+      "why": "the board draws the map page; the host builds no widgets for this page"
+    },
+    "mp3": {
+      "mode": "reference",
+      "why": "the board draws the player with a real track list; the host builds no widgets for this page"
+    },
+    "lcd": {
+      "mode": "reference",
+      "why": "the LCD test pattern the demo paints, no host page exists; there is no host baseline, so the frame is filed as evidence and checked for being a picture rather than compared"
+    },
+    "sc7a20h": {
+      "mode": "reference",
+      "why": "the attitude demo page; the app page's design without the product shell; there is no host baseline, so the frame is filed as evidence and checked for being a picture rather than compared"
+    },
+    "location": {
+      "mode": "reference",
+      "why": "the map demo page, drawn from a live GNSS session; there is no host baseline, so the frame is filed as evidence and checked for being a picture rather than compared"
+    },
+    "photo_lfs": {
+      "mode": "reference",
+      "why": "the photo page reading from the external flash file system; there is no host baseline, so the frame is filed as evidence and checked for being a picture rather than compared"
+    },
+    "boot_splash": {
+      "mode": "compare",
+      "tolerance_percent": 0.0,
+      "why": "measured 2026-12-08 with the splash's own shot path, at full resolution: 5985 of 129600 pixels differ in RGB888 by one count in one channel, and 0 differ in RGB565 - the panel's own precision. The apparent 6.2 percent earlier was the 565 expansion differing between the two paths, not the rendering. Compared exactly, in 565"
+    },
+    "pomodoro": {
+      "mode": "reference",
+      "tolerance_percent": 0.0,
+      "why": "the v3 UI (2026-12-15) has not been recaptured on the board; the filed device frame is pre-v3 and is retained as reference evidence until the next board capture, so pixel comparison is disabled"
+    },
+    "quiz": {
+      "mode": "compare",
+      "tolerance_percent": 0.0,
+      "why": "measured 2026-12-07: the board frame is pixel-identical to the host baseline (0 of 32400 pixels) via AT+SCRSHOT in the quiz bench build - compared exactly"
+    },
+    "tetris": {
+      "mode": "reference",
+      "tolerance_percent": 0.0,
+      "why": "the app migration (2026-12-11) changed the host UI after the 2026-12-07 device capture; the filed device frame is retained as reference evidence until the next board capture, so pixel comparison is disabled"
+    },
+    "audio_meter": {
+      "mode": "reference",
+      "why": "measured 2026-12-07: 9689 of 32400 pixels (29.9 percent) differ from the host baseline because the meter follows the real microphone while the host stubs audio - the board frame is the reference for this page, and a pixel match would be meaningless"
+    },
+    "battery_ui": {
+      "mode": "reference",
+      "why": "same class as progress_bar: the page updates its reading and redraws rarely, so the armed encoder sees no flush and the async finish is never reached. Capturing it needs the demo to keep pumping LVGL while the request is outstanding"
+    },
+    "keymon": {
+      "mode": "compare",
+      "tolerance_percent": 0.0,
+      "why": "measured 2026-12-07: pixel-identical to the host baseline (0 of 32400) via AT+SCRSHOT=2 in the keymon bench build - compared exactly"
+    }
+  }
+}

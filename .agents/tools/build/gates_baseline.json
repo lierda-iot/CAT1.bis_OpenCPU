@@ -1,0 +1,316 @@
+{
+  "schema": "lsdk-no-regression-baseline/1",
+  "generated_at": "2026-12-25",
+  "reason": "V9 stage-1 initial snapshot: generated from the live tree, no commit or gate count stored",
+  "gates": [
+    "L0 registry unit",
+    "L0 static autotest",
+    "agent neutrality",
+    "agent neutrality unit",
+    "app center meta",
+    "app center meta unit",
+    "app combo unit",
+    "apps policy",
+    "archive check",
+    "archive unit",
+    "artifact bundle unit",
+    "asset pipeline",
+    "asset pipeline unit",
+    "autotest QDL recovery unit",
+    "autotest l1 sim lane unit",
+    "block catalog",
+    "block catalog unit",
+    "board contract",
+    "build command lines",
+    "capabilities",
+    "capabilities unit",
+    "capture until loop",
+    "capture until unit",
+    "claims ledger",
+    "codegraph unit",
+    "context budget",
+    "context consumer unit",
+    "context pack drift",
+    "context provenance unit",
+    "context tools unit",
+    "delivery coverage unit",
+    "doc index",
+    "doc map",
+    "doc map unit",
+    "docs conventions",
+    "env check unit",
+    "env setup unit",
+    "expert delivery unit",
+    "expert dispatch unit",
+    "expert flow unit",
+    "expert worktree unit",
+    "flash CLI and standalone unit",
+    "font subset unit",
+    "gallery cover",
+    "gate inputs",
+    "gate inputs unit",
+    "gate rail",
+    "gate select unit",
+    "golden results",
+    "logo-show unit",
+    "lsdk ask unit",
+    "new page unit",
+    "no regression baseline",
+    "pack combos",
+    "pack release tiers",
+    "pkgversion unit",
+    "plan benchmark unit",
+    "product rail unit",
+    "qdport unit",
+    "release manifest",
+    "resource audit unit",
+    "root layout",
+    "shot golden unit",
+    "showcase generator layout",
+    "sim baselines unit",
+    "sim bench unit",
+    "sim board map build",
+    "sim board map screens",
+    "sim build",
+    "sim build unit",
+    "sim capability truth",
+    "sim compare unit",
+    "sim demo probe",
+    "sim demo scene",
+    "sim device capture all",
+    "sim device capture unit",
+    "sim device frames",
+    "sim device path",
+    "sim doc facts",
+    "sim doc facts unit",
+    "sim exit codes",
+    "sim exit codes unit",
+    "sim flag docs",
+    "sim flag docs unit",
+    "sim gate teeth",
+    "sim goto same",
+    "sim goto same unit",
+    "sim help line",
+    "sim help line unit",
+    "sim host baselines",
+    "sim opt build",
+    "sim opt levels",
+    "sim opt levels unit",
+    "sim plan facts",
+    "sim plan facts unit",
+    "sim plausible",
+    "sim plausible unit",
+    "sim receipts unit",
+    "sim run unit",
+    "sim scenario",
+    "sim scenario unit",
+    "sim screens",
+    "sim screens unit",
+    "sim sdl2 unit",
+    "sim shot contract",
+    "sim shot contract unit",
+    "sim sizes",
+    "sim sizes unit",
+    "sim snapshot unit",
+    "sim soak short",
+    "sim soak unit",
+    "sim ui loop coverage",
+    "skill descriptions",
+    "skill links",
+    "skill roots sync",
+    "skill toolkit",
+    "skip ledger",
+    "skip ledger unit",
+    "strict vibe unit",
+    "supply chain",
+    "task plan unit",
+    "testlog index",
+    "ui font unit",
+    "v6 gates unit",
+    "vibe logic unit",
+    "wish orchestration unit",
+    "workspace unit"
+  ],
+  "retired": [
+    {
+      "name": "doc index",
+      "replacement": "doc map",
+      "reason": "remove curated DOC_INDEX projection and its gate; doc_map rules stay the single source of truth",
+      "date": "2026-12-24"
+    },
+    {
+      "name": "task plan unit",
+      "replacement": "wish orchestration unit",
+      "reason": "retire the excluded-app-only task-plan recipe tests with the excluded app; wish orchestration remains the product-planning regression gate",
+      "date": "2026-12-25"
+    }
+  ],
+  "skills": [
+    "lsdk-at-check",
+    "lsdk-autotest",
+    "lsdk-build",
+    "lsdk-codegraph",
+    "lsdk-dev-loop",
+    "lsdk-env-setup",
+    "lsdk-flash",
+    "lsdk-idea",
+    "lsdk-logo-show",
+    "lsdk-new-feature",
+    "lsdk-repo-map",
+    "lsdk-serial-log"
+  ],
+  "context_schema": "lsdk-ai-context/3",
+  "budget": {
+    "WARN_KB": 32,
+    "FAIL_KB": 40,
+    "RED_LINE_KB": 64,
+    "ALWAYS_WARN_KB": 20,
+    "ALWAYS_FAIL_KB": 24,
+    "BLOCK_CAPS_FAIL": {
+      "always_inject.platform": 4608,
+      "always_inject.board": 10240,
+      "on_demand_index.commands": 3584,
+      "on_demand_index.demos": 3072,
+      "on_demand_index.capabilities": 12288
+    }
+  },
+  "evidence_anchors": [
+    "文件与命令另作复跑说明",
+    "不能上推为机器测试通过",
+    "不得用于"
+  ],
+  "note": "gates is a historical append-only set; retired records allowed absences. Do not hand-edit: --update --reason is the only write path. No commit hash or gate count is stored on purpose: branch switches and parallel additions would cause false reds.",
+  "history": [
+    {
+      "date": "2026-11-28",
+      "reason": "V9 stage-1 initial snapshot: generated from the live tree, no commit or gate count stored",
+      "added": [],
+      "retired": []
+    },
+    {
+      "date": "2026-12-05",
+      "reason": "2026-12-05 snapshot refresh: 8 gates added by parallel sessions (apps policy, doc index, gallery cover, lsdk ask unit, sim baselines unit, sim capability truth, sim demo probe, sim demo scene); GATES table refactored to .agents/tools/gates/gates.py; skill lsdk-dsh-vibe added; no gate retired",
+      "added": [
+        "apps policy",
+        "doc index",
+        "gallery cover",
+        "lsdk ask unit",
+        "sim baselines unit",
+        "sim capability truth",
+        "sim demo probe",
+        "sim demo scene"
+      ],
+      "retired": []
+    },
+    {
+      "date": "2026-12-08",
+      "reason": "2026-12-08 snapshot refresh: 4 gates added by parallel sessions; sim.exe rebuilt (12-05 20-FAIL environment state resolved); branch feature/app-packaging",
+      "added": [
+        "pack combos",
+        "pack release tiers",
+        "sim device frames",
+        "sim ui loop coverage"
+      ],
+      "retired": []
+    },
+    {
+      "date": "2026-12-08",
+      "reason": "2026-12-08 V11 E1/E2: register no regression baseline and context consumer unit gates",
+      "added": [
+        "context consumer unit",
+        "no regression baseline"
+      ],
+      "retired": []
+    },
+    {
+      "date": "2026-12-16",
+      "reason": "add agent neutrality, new page unit and sim receipts unit gates",
+      "added": [
+        "agent neutrality",
+        "agent neutrality unit",
+        "new page unit",
+        "sim board map build",
+        "sim board map screens",
+        "sim receipts unit"
+      ],
+      "retired": []
+    },
+    {
+      "date": "2026-12-17",
+      "reason": "add expert flow unit gate",
+      "added": [
+        "expert flow unit"
+      ],
+      "retired": []
+    },
+    {
+      "date": "2026-12-17",
+      "reason": "add block catalog and block catalog unit gates",
+      "added": [
+        "block catalog",
+        "block catalog unit"
+      ],
+      "retired": []
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Add the explicit read-only expert dispatch adapter unit gate",
+      "added": [
+        "app center meta",
+        "app center meta unit",
+        "autotest QDL recovery unit",
+        "expert dispatch unit",
+        "flash CLI and standalone unit"
+      ],
+      "retired": []
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Register expert dispatch adapter gate and reconcile four already-registered gates introduced since the 2026-12-17 baseline",
+      "added": [],
+      "retired": []
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Add the signed-off internal expert delivery manifest gate; reconcile registered gates already present since the 2026-12-17 snapshot",
+      "added": [
+        "expert delivery unit"
+      ],
+      "retired": []
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Register signed-off internal expert delivery manifest unit gate; retain prior adapter and existing-gate reconciliation",
+      "added": [],
+      "retired": []
+    },
+    {
+      "date": "2026-12-22",
+      "reason": "Register packet-bound writable firmware/testing worktree adapter tests",
+      "added": [
+        "expert worktree unit"
+      ],
+      "retired": []
+    },
+    {
+      "date": "2026-12-24",
+      "reason": "remove curated DOC_INDEX projection and its gate; doc_map rules stay the single source of truth",
+      "added": [
+        "sim sdl2 unit"
+      ],
+      "retired": [
+        "doc index"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "reason": "retire the excluded-app-only task-plan recipe tests with the excluded app; wish orchestration remains the product-planning regression gate",
+      "added": [
+        "showcase generator layout"
+      ],
+      "retired": [
+        "task plan unit"
+      ]
+    }
+  ]
+}

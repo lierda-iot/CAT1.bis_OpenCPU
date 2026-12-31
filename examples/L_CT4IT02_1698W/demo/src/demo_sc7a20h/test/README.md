@@ -6,14 +6,13 @@
 - 运行全部：`make -C examples/L_CT4IT02_1698W/tests host-test MODULE=sc7a20h`
 - 冒烟门：`make -C examples/L_CT4IT02_1698W/tests host-test-smoke MODULE=sc7a20h`
   （用例 `test_threshold_level_mg_and_boundaries`，跑全量后 grep 该用例 PASS + OK；
-  计划文档 6.1 中写作 `test_threshold_boundaries_zero_and_max`，落地为合并后的
-  `test_threshold_level_mg_and_boundaries`）
+  历史名称 `test_threshold_boundaries_zero_and_max` 已合并到该用例）
 - 单模块：`make -C examples/L_CT4IT02_1698W/demo/src/demo_sc7a20h/test test`
 - 单用例二进制：`demo/src/demo_sc7a20h/test/out/demo_sc7a20h_core_test`
 
 说明：覆盖 SC7A20H demo 的灵敏度阈值换算（level*32 mg，含 0/128 边界）、摇晃
 计数达标判定、点击次数匹配判定，纯整数/布尔逻辑，无 lvgl/liot/硬件依赖。本版
-按核心测试优化计划将 4 个用例收敛为 2 个（阈值线性换算 2 用例合并、摇晃/点击
+将 4 个用例收敛为 2 个（阈值线性换算 2 用例合并、摇晃/点击
 平凡布尔比较合并），防回归点不变。
 
 > 注：Unity 当前 `-n` 参数可解析但不跳过执行，下列「单独运行」命令会跑完整个二进制

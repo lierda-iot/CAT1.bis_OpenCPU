@@ -1,0 +1,3 @@
+display_name: "Offline Dist Sync"
+short_description: "Sync SDK updates into dist/offline-apps by rebuilding the offline app catalog and zip and archiving V01/V02 factory-default firmware."
+default_prompt: "$lsdk-dist-sync"

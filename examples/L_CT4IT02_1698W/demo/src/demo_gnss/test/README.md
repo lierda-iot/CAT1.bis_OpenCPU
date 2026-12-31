@@ -1,7 +1,7 @@
 # demo_gnss 用例功能与使用说明
 
 - 模块目录：`demo/src/demo_gnss/test`
-- 被测 seam：`demo/src/demo_gnss/demo_gnss_core.h`（与生产实现同一份源码，header-only）
+- 被测 seam：`app/src/app_location/gnss_core.h`（与生产实现同一份源码，header-only）
 - 用例总数：5
 - 运行全部：`make -C examples/L_CT4IT02_1698W/tests host-test MODULE=gnss`
 - 冒烟门：`make -C examples/L_CT4IT02_1698W/tests host-test-smoke MODULE=gnss`
@@ -11,7 +11,7 @@
 
 说明：覆盖 CC1161W NMEA `ddmm.mmmmm` 坐标到 e7 定点数的解析（半球取负、非法
 输入拒绝、分钟超界拒绝、小数截断）以及 NMEA 句子逗号字段拆分，纯字符串/整数
-逻辑，无 liot/UART 依赖。本版按核心测试优化计划将 7 个用例收敛为 5 个
+逻辑，无 liot/UART 依赖。本版将 7 个用例收敛为 5 个
 （正/负半球合并、非法半球与分钟越界合并，防回归点不变）。
 
 > 注：Unity 当前 `-n` 参数可解析但不跳过执行，下列「单独运行」命令会跑完整个二进制

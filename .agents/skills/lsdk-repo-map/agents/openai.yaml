@@ -1,0 +1,3 @@
+display_name: "Repo Map"
+short_description: "Repository map for the Lierda OpenCPU SDK (cat1.bis_opencpu_internal): directory responsibilities, project-to-examples mapping, module-silkscreen-to-MODEMPKG table, serial-port model, and docs index."
+default_prompt: "$lsdk-repo-map"

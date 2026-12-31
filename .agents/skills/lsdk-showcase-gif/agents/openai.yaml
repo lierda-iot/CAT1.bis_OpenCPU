@@ -1,0 +1,3 @@
+display_name: "SDK Showcase GIF Generator"
+short_description: "Build a versioned SDK showcase GIF from current code."
+default_prompt: "$lsdk-showcase-gif"

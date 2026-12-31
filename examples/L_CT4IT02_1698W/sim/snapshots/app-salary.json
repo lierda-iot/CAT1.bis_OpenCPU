@@ -1,0 +1,15 @@
+{
+  "baseline": "app-salary.ppm",
+  "source": "host",
+  "note": null,
+  "commit": "59b94921",
+  "sim_args": [
+    "--scene",
+    "app",
+    "--frames",
+    "20",
+    "--screen",
+    "salary"
+  ],
+  "sha256": "f3f3c3f0924cc85c52cdde40dd2c9d1f8fd72ec0efb7a383c3ab7b447f6989f5"
+}

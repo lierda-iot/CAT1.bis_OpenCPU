@@ -1,0 +1,120 @@
+{
+  "schema": "lsdk-publish-lock/1",
+  "board": "L_CT4IT02_1698W",
+  "policyRevision": 7,
+  "generatedAt": "2026-12-31T00:07:37+08:00",
+  "published": [
+    {
+      "id": "app.attitude",
+      "version": "1.1.0",
+      "binpkgSha256": "5829fd65a2ce67d773bebcc4464d2faf9c3a19a21ae867dc366e4b1bb19bf982",
+      "lsdkappSha256": "f58873bb8d42ff05a67bf801bfb23b64e389a0a0b09b262adb380f89d7a341e3",
+      "lsdkappBytes": 1831592
+    },
+    {
+      "id": "app.baji",
+      "version": "1.1.0",
+      "binpkgSha256": "2fc6811861f7149d94f530005be7520fb4f6d5d606ec1d535a0b28e2e97a1fe1",
+      "lsdkappSha256": "256d004a9b6e7764068ace4eb32937c5866ece992b8d931884bd9e35ac654c13",
+      "lsdkappBytes": 2032302
+    },
+    {
+      "id": "app.boot_splash",
+      "version": "1.0.0",
+      "binpkgSha256": "aeddb6f52ac031e9c835643bcd1df52177f8a49353dd3eb1a430c88ea9d2535c",
+      "lsdkappSha256": "eee80342230943c3a0e1da6c3a94cce10fe48b90810fb48d4e36ba6f4cfc5e72",
+      "lsdkappBytes": 2384983
+    },
+    {
+      "id": "app.factory",
+      "version": "1.0.2",
+      "binpkgSha256": "1ef5b74b3f3ffe493bb3d5dd3b52efd0f3bdae47268be63af7f17582a3388c66",
+      "lsdkappSha256": "1e821566710424489783c11a00787868a0fc15bb0c0c1dc12b14312aa0627f78",
+      "lsdkappBytes": 3075629
+    },
+    {
+      "id": "app.map",
+      "version": "1.1.0",
+      "binpkgSha256": "cb3bb8f9a9b1ea13ebcab64c15335a76efb6028efcb7d3976057c8f5c6a327f1",
+      "lsdkappSha256": "1d0a85cbc26cea01f3965b0307886cc9ddf21273444d385d3ba5a5991a0aae87",
+      "lsdkappBytes": 2475922
+    },
+    {
+      "id": "app.miss",
+      "version": "1.0.0",
+      "binpkgSha256": "b1213a6f3542178be137c3878f52e541b52a98b5d0fd5ab36550d57af72072b0",
+      "lsdkappSha256": "9312063215072a377de24566c9082efd25cc0641850e60d72c7256715049939c",
+      "lsdkappBytes": 2140325
+    },
+    {
+      "id": "app.mp3",
+      "version": "1.1.0",
+      "binpkgSha256": "17c32d6defcb09bf6020249393fe9d42fa6a380581defe3728ec15d0b6c1fa32",
+      "lsdkappSha256": "de35b4efb44e0a2f07145eeb8b0db17e2f5fb4b3b810549b1c94c1a16bf478cc",
+      "lsdkappBytes": 2592515
+    },
+    {
+      "id": "app.pomodoro",
+      "version": "3.2.0",
+      "binpkgSha256": "455af92050c229b28fd7ea9171c78a59013016a60707fd252f034b02cf1555b4",
+      "lsdkappSha256": "d11cd4afff00248d734802789400e7b18f95452f8605a7a7a0f58c7d06bfe948",
+      "lsdkappBytes": 2029539
+    },
+    {
+      "id": "app.quiz",
+      "version": "1.0.0",
+      "binpkgSha256": "e37133e051c8b65d8ce4cb0ddf44eb31b2a93fe2274e28ef021dc5bce0c0f78e",
+      "lsdkappSha256": "70250c527a647b1f445a5aaef3b679581b0ca1da16842189f838074239df4896",
+      "lsdkappBytes": 2024861
+    },
+    {
+      "id": "app.salary",
+      "version": "1.1.0",
+      "binpkgSha256": "988ae7b67d36f87a4c8e67f53b58d4c708f37d1aa23b68c82a5510522709d5a5",
+      "lsdkappSha256": "ca6ffc8e16fdb05d2133de3f2d4dab69e1db39859997a81fdea3621e4adef77f",
+      "lsdkappBytes": 1888332
+    },
+    {
+      "id": "app.tetris",
+      "version": "1.0.0",
+      "binpkgSha256": "d90887837b83190f81fc0b45f6ea82e242d04a135932922ca3ff6b8a544f2991",
+      "lsdkappSha256": "6ad7e4ab216987eb5ea4d2016f94652f1e8b8de41b244ce31b7f62551a0c977a",
+      "lsdkappBytes": 2026593
+    },
+    {
+      "id": "app.watchface",
+      "version": "1.1.0",
+      "binpkgSha256": "c0b49c4e5494f144770c4b094a6923d7306cccf6321846490af7b980994d9ad7",
+      "lsdkappSha256": "45b1b10ef157a12f376615ad0220e73b5658662c87f86e0897bf6a51768e1636",
+      "lsdkappBytes": 1887857
+    },
+    {
+      "id": "app.xiaozhi",
+      "version": "1.0.0",
+      "binpkgSha256": "358102dc9a26b1f8943974ad42bc9f1107e18c8c0353c8f19d61c044fd9d8583",
+      "lsdkappSha256": "62684cb74bb4acc0b26fcf4bf115ba02a5903fedbaa0ab6609d5cbca69b48b0f",
+      "lsdkappBytes": 2294429
+    }
+  ],
+  "catalogSha256": "b12f5babb30fc09c967eb72ee784634ac9fbc2ed6d319e152795fd9097fa7e9e",
+  "bundle": {
+    "file": "lsdk-offline.zip",
+    "sha256": "4b656e36c05ac43dbfe4ecf2d5adbb48374d14a02b221f0e19faaea1af6e2dfd",
+    "bytes": 28879993
+  },
+  "builder": {
+    "name": "lsdk-dsh-app-center-app-meta",
+    "commit": "defa268",
+    "dirty": false
+  },
+  "sourceCatalog": {
+    "indexSha256": "9bdc359780ab03be53f2556d1e51657002e3cff1fba9db6d34b0c93059f7132a"
+  },
+  "release": {
+    "model": "L_CT4IT02_1698W",
+    "manifest": "release/L_CT4IT02_1698W/release-manifest.json",
+    "catalog": "release/L_CT4IT02_1698W/catalog/index.json",
+    "bundle": "release/L_CT4IT02_1698W/lsdk-offline.zip",
+    "manifestSha256": "4251625cd8a257edcdbcd20947c2ce2166f3daa300fa6e4bb34b73103c8bcbb8"
+  }
+}

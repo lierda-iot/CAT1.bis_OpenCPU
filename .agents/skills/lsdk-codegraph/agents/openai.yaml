@@ -1,0 +1,3 @@
+display_name: "CodeGraph Setup"
+short_description: "Workstation preparation and detection for CodeGraph in the Lierda OpenCPU SDK: detect whether the codegraph CLI is installed, whether its version meets the baseline, whether this repo has a healthy index, and optionally run the global npm install, build the index, or sync it..."
+default_prompt: "$lsdk-codegraph"

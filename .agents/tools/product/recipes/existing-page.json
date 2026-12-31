@@ -1,0 +1,29 @@
+{
+  "schema": "lsdk-task-recipe/1",
+  "id": "existing-page",
+  "version": 1,
+  "defaults": {
+    "change": "reuse"
+  },
+  "sources": [
+    "examples/L_CT4IT02_1698W/ui/ui_page.h",
+    "examples/L_CT4IT02_1698W/ui/ui_nav.h"
+  ],
+  "tools": [
+    "combo",
+    "boot",
+    "at",
+    "assets"
+  ],
+  "pages": {},
+  "resources": [
+    {
+      "id": "display",
+      "requirement": "复用现有 LCD 与输入适配；单显示入口"
+    },
+    {
+      "id": "lifecycle",
+      "requirement": "页面资源归属与退出清理须验证；行为适配不能用宿主结果代替设备结果"
+    }
+  ]
+}

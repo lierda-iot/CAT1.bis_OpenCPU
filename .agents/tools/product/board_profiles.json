@@ -1,0 +1,50 @@
+{
+  "schema": "lsdk-board-catalog/1",
+  "targets": [
+    {
+      "target_id": "L_CT4IT02_1698W_V01",
+      "project": "L_CT4IT02_1698W",
+      "platform": "EC718",
+      "variant": "V01",
+      "title": "L_CT4IT02_1698W V01",
+      "modem": "NT26F9D0",
+      "modem_pkg": "F9D_A",
+      "build_switches": {
+        "LIOT_BOARD_EC718_L_CT4IT02_HW_V02": "0"
+      },
+      "identity_spec": "tools/flashtools/flash_cli/specs/identity.json",
+      "support_level": "build_ready",
+      "sources": [
+        "examples/L_CT4IT02_1698W/AGENTS.md",
+        "examples/L_CT4IT02_1698W/config",
+        "examples/L_CT4IT02_1698W/Makefile",
+        "examples/L_CT4IT02_1698W/docs/hardware/board-guide.md",
+        "rules/Makefile.modem",
+        "tools/flashtools/flash_cli/specs/identity.json"
+      ]
+    },
+    {
+      "target_id": "L_CT4IT02_1698W_V02",
+      "project": "L_CT4IT02_1698W",
+      "platform": "EC718",
+      "variant": "V02",
+      "title": "L_CT4IT02_1698W V02",
+      "modem": "NT26F8D0",
+      "modem_pkg": "F8D_A",
+      "build_switches": {
+        "LIOT_BOARD_EC718_L_CT4IT02_HW_V02": "1"
+      },
+      "identity_spec": "tools/flashtools/flash_cli/specs/identity_v02.json",
+      "support_level": "build_ready",
+      "sources": [
+        "examples/L_CT4IT02_1698W/AGENTS.md",
+        "examples/L_CT4IT02_1698W/config",
+        "examples/L_CT4IT02_1698W/Makefile",
+        "examples/L_CT4IT02_1698W/docs/hardware/board-guide.md",
+        "examples/L_CT4IT02_1698W/docs/hardware/hw-v02-backlight-enable.md",
+        "rules/Makefile.modem",
+        "tools/flashtools/flash_cli/specs/identity_v02.json"
+      ]
+    }
+  ]
+}

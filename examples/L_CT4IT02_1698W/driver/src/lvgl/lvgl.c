@@ -2,28 +2,30 @@
 #include <string.h>
 #include "math.h"
 #include "lierda_app_main.h"
-#include "app_features.h"
 #include "liot_os.h"
 #include "liot_power.h"
-#include "baji_photo/baji_photo_page.h"
-#include "sc7a20h_page.h"
-#if APP_SALARY_EN
-#include "demo_salary_calculator.h"
-#endif
-#if APP_MAP_EN
-#include "demo_location.h"
-#endif
-#if APP_MP3_EN && defined(HWDEMO_MP3_EN)
-#include "demo_mp3.h"
-#endif
 #include "liot_gpio2.h"
 #include "liot_lcd.h"
 #include "liot_sleep.h"
 #include "liot_tp.h"
-#include "liot_gpio2.h"
 #include "lvgl.h"
+#include "lvgl_port.h"
 
-#include "gui_guider.h"
+#include "board_display.h"
+
+/* Frame capture for the PC-side comparison (docs: sim/tools/compare_device.py).
+ * Off unless a build asks for it; the switch lives in the project Makefile. */
+#ifndef LVGL_SCRSHOT_EN
+#define LVGL_SCRSHOT_EN 0
+#endif
+#if LVGL_SCRSHOT_EN
+#include "ui_scrshot.h"
+#endif
+
+/* Longest the UI loop parks when LVGL has nothing due. It bounds the delay a
+ * polled touch read can pick up; the display refresh timer is 16 ms, so anything
+ * above that buys nothing. */
+#define LVGL_IDLE_MAX_MS 8u
 
 liot_task_t lvgl_task_handle = NULL;
 liot_sem_t lvgl_ready_sem = NULL;
@@ -34,6 +36,13 @@ static volatile bool g_touch_release_pending = false;
 liot_lcd_handle_t lv_lcd = NULL;
 liot_tp_handle_t lv_tp = NULL;
 
+#define LVGL_PORT_BACKLIGHT_DEFAULT 80u
+#define LVGL_PORT_BACKLIGHT_MIN 10u
+#define LVGL_PORT_BACKLIGHT_MAX 100u
+static uint8_t s_backlight_percent = LVGL_PORT_BACKLIGHT_DEFAULT;
+static bool g_lcd_adopted_from_splash = false;
+static bool g_first_flush_logged = false;
+
 
 uint8_t *lvgl_buf0 = NULL;
 uint8_t *lvgl_buf1 = NULL;
@@ -43,9 +52,6 @@ static lv_disp_draw_buf_t draw_buf;
 static lv_indev_drv_t indev_drv;
 lv_indev_t * indev_touchpad;
 
-
-
-lv_ui guider_ui = {0};
 
 LIOT_ADD_DISPLAY(liot_gc9b72_dev); 
 LIOT_ADD_TP_DEV(g_liot_tp_bl6178);
@@ -70,47 +76,105 @@ static void lcd_event_callback(void)
 void lcd_disp_init(void)
 {
     liot_hal_lcdDev_t *lcdDev = &liot_gc9b72_dev;
+    liot_lcd_handle_t adopted = board_display_take_handoff_lcd();
 
-    liot_lcd_config_t cfg = {
-        .interface = {
-            .type = LIOT_LCD_INTERFACE_QSPI,
-            .qspi = {
-                .num = LIOT_LSPI_PORT2,
-                .cmd_line = LIOT_QSPI_DATA_LINE_1,
-                .data_line = LIOT_QSPI_DATA_LINE_4,
-                .instruction = 0x32,
-                .speed = LIOT_LSPI_51MHZ,
-                .sync = true,
-                .cs = LIOT_LSPI_CS0,
-                .cb = lcd_event_callback,
+    if (adopted != NULL) {
+        lv_lcd = adopted;
+        g_lcd_adopted_from_splash = true;
+        liot_trace("[lvgl] lcd adopted from boot splash\n");
+    } else {
+        g_lcd_adopted_from_splash = false;
+        liot_lcd_config_t cfg = {
+            .interface = {
+                .type = LIOT_LCD_INTERFACE_QSPI,
+                .qspi = {
+                    .num = LIOT_LSPI_PORT2,
+                    .cmd_line = LIOT_QSPI_DATA_LINE_1,
+                    .data_line = LIOT_QSPI_DATA_LINE_4,
+                    .instruction = 0x32,
+                    .speed = LIOT_LSPI_51MHZ,
+                    .sync = true,
+                    .cs = LIOT_LSPI_CS0,
+                    .cb = lcd_event_callback,
+                },
+                .blk.type = LIOT_LCD_BACKLIGHT_PWM,
+                .blk.pin = 100,
+                .blk.pwm_num = LIOT_PWM_0,
+                .rst.pin = 78,
+                .rst.delay = 100,
             },
-            .blk.type = LIOT_LCD_BACKLIGHT_PWM,
-            .blk.pin = 100,
-            .blk.pwm_num = LIOT_PWM_0,
-            .rst.pin = 78,
-            .rst.delay = 100,
-        },
-        .lcdDev = lcdDev,
-    };
+            .lcdDev = lcdDev,
+        };
 
-    Liot_AonPowerCtl(true);
-    Liot_SetVoltage(L_DOMAIN_ALL, L_VOLT_3_30V);
-    LiotSleepModeCfg_t mode_cfg = {LIOT_SLEEP_MODE_NORMAL};
-    Liot_SleepSetMode(&mode_cfg);
+        Liot_AonPowerCtl(true);
+        Liot_SetVoltage(L_DOMAIN_ALL, L_VOLT_3_30V);
+        LiotSleepModeCfg_t mode_cfg = {LIOT_SLEEP_MODE_NORMAL};
+        Liot_SleepSetMode(&mode_cfg);
 
-    Liot_GpioInit(L_GPIO_25, L_IO_OUTPUT, L_IO_HIGH, NULL);
-    Liot_GpioInit(L_GPIO_27, L_IO_OUTPUT, L_IO_HIGH, NULL);
+        Liot_GpioInit(L_GPIO_25, L_IO_OUTPUT, L_IO_HIGH, NULL);
+        Liot_GpioInit(L_GPIO_27, L_IO_OUTPUT, L_IO_HIGH, NULL);
 
-    lv_lcd = liot_lcd_init(&cfg);
+        lv_lcd = board_display_lcd_init(&cfg, "[lvgl]");
+    }
+    if (lv_lcd == NULL) {
+        liot_trace("[lvgl] lcd init failed\n");
+        return;
+    }
 
-    liot_lcd_set_brightness(lv_lcd, 80);
+    s_backlight_percent = LVGL_PORT_BACKLIGHT_DEFAULT;
+    if (!g_lcd_adopted_from_splash) {
+        liot_lcd_set_brightness(
+            lv_lcd, board_display_backlight_hw_level(s_backlight_percent));
+        liot_lcd_clear_screen(lv_lcd, WHITE);
+        liot_lcd_refresh(lv_lcd);
+    }
+}
 
-    liot_lcd_clear_screen(lv_lcd, WHITE);
-    liot_lcd_refresh(lv_lcd);
+int lvgl_port_backlight_set(uint8_t percent)
+{
+    if (lv_lcd == NULL) {
+        return -1;
+    }
+    if (percent < LVGL_PORT_BACKLIGHT_MIN) {
+        percent = LVGL_PORT_BACKLIGHT_MIN;
+    } else if (percent > LVGL_PORT_BACKLIGHT_MAX) {
+        percent = LVGL_PORT_BACKLIGHT_MAX;
+    }
+    if (liot_lcd_set_brightness(
+            lv_lcd, board_display_backlight_hw_level(percent)) != LIOT_LCD_OK) {
+        return -1;
+    }
+    s_backlight_percent = percent;
+    return 0;
+}
+
+int lvgl_port_backlight_get(uint8_t *percent)
+{
+    if (percent == NULL || lv_lcd == NULL) {
+        return -1;
+    }
+    *percent = s_backlight_percent;
+    return 0;
 }
 
 void lvgl_lcd_disp_flush(int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint8_t *buf)
 {
+    if (g_lcd_adopted_from_splash && !g_first_flush_logged) {
+        g_first_flush_logged = true;
+        liot_trace("[lvgl] first flush %d,%d-%d,%d\n",
+                   (int)x1, (int)y1, (int)x2, (int)y2);
+    }
+#if LVGL_SCRSHOT_EN
+    /* The capture hook sits on the flush, not on a redraw of its own: the pixels
+     * sampled here are exactly the ones the panel is about to receive, so a
+     * device frame and a host frame can be compared without asking whether the
+     * two paths drew the same thing. Off unless the build turns it on. */
+    if (ui_scrshot_armed()) {
+        ui_scrshot_watch_block((int32_t)x1);
+        ui_scrshot_feed((int32_t)x1, (int32_t)y1, (int32_t)x2, (int32_t)y2,
+                     buf, ((int32_t)x2 - (int32_t)x1 + 1) * 2);
+    }
+#endif
     liot_lcd_write(lv_lcd, x1, y1, x2, y2, (uint8_t *)buf);
     // osDelay(1);
     // liot_trace("flush %d %d %d %d", x1, y1, x2, y2);
@@ -150,6 +214,7 @@ void lvgl_disp_init()
 void tp_touch_callback(liot_tp_touch_data_t *data, void *ctx)
 {
     liot_tp_touch_data_t stale_data;
+    liot_tp_touch_data_t mapped;
 
     (void)ctx;
     if (data == NULL || touchMsgid == NULL) return;
@@ -162,9 +227,75 @@ void tp_touch_callback(liot_tp_touch_data_t *data, void *ctx)
     }
     g_touch_release_pending = false;
 
+    /* Map the hardware sample once; synthetic samples placed on this queue by
+     * lvgl_port_inject_touch* are already in UI coordinates. */
+    mapped = *data;
+    board_display_touch_map_sample(&mapped);
     while (osMessageQueueGet(touchMsgid, &stale_data, NULL, 0) == osOK) {}
-    osMessageQueuePut(touchMsgid, data, 0, 0);
+    osMessageQueuePut(touchMsgid, &mapped, 0, 0);
 }
+
+#if defined(LVGL_SCRSHOT_EN) && LVGL_SCRSHOT_EN
+/*
+ * Bench-only touch injection: put a synthetic sample on the very queue the LVGL
+ * indev reads, exactly the way the touch ISR does above.
+ *
+ * It exists because AT+UI cannot help here: that path feeds ui/ui_touch.c's own
+ * ring, which drives the ui_core page stack, while a product page's buttons are
+ * LVGL objects fed by this queue. Without this, testing a page like the mp3
+ * player on the bench needs a finger.
+ *
+ * The release goes through g_touch_release_pending for the same reason the ISR
+ * uses it: the indev feeds the final pressed coordinate first and defers the
+ * RELEASE to the next read, so a fast tap is not swallowed.
+ */
+bool lvgl_port_inject_touch(int32_t x, int32_t y, bool pressed)
+{
+    liot_tp_touch_data_t sample;
+    liot_tp_touch_data_t stale;
+
+    if (touchMsgid == NULL) {
+        return false;
+    }
+    memset(&sample, 0, sizeof(sample));
+    if (!pressed) {
+        g_touch_release_pending = true;
+        return true;
+    }
+    sample.touch_cnt = 1;
+    sample.point[0].id = 0;
+    sample.point[0].event = LIOT_TP_EVT_DOWN;
+    sample.point[0].x = (uint16_t)x;
+    sample.point[0].y = (uint16_t)y;
+    sample.point[0].weight = 1;
+    g_touch_release_pending = false;
+    while (osMessageQueueGet(touchMsgid, &stale, NULL, 0) == osOK) {}
+    return osMessageQueuePut(touchMsgid, &sample, 0, 0) == osOK;
+}
+
+/* The same synthetic finger, moved without lifting it. AT+SWIPE needs it: the
+ * board map's only exit is an up swipe, and a queue of DOWN samples would read
+ * as a series of fresh taps instead of one drag. */
+bool lvgl_port_inject_touch_move(int32_t x, int32_t y)
+{
+    liot_tp_touch_data_t sample;
+    liot_tp_touch_data_t stale;
+
+    if (touchMsgid == NULL) {
+        return false;
+    }
+    memset(&sample, 0, sizeof(sample));
+    sample.touch_cnt = 1;
+    sample.point[0].id = 0;
+    sample.point[0].event = LIOT_TP_EVT_MOVE;
+    sample.point[0].x = (uint16_t)x;
+    sample.point[0].y = (uint16_t)y;
+    sample.point[0].weight = 1;
+    g_touch_release_pending = false;
+    while (osMessageQueueGet(touchMsgid, &stale, NULL, 0) == osOK) {}
+    return osMessageQueuePut(touchMsgid, &sample, 0, 0) == osOK;
+}
+#endif
 void lvgl_touchpad_init(void)
 {
     liot_tp_config_t tp_cfg = {
@@ -257,7 +388,11 @@ void lvgl_touchpad_read(lv_indev_drv_t * indev_drv, lv_indev_data_t * data)
         data->point.y = last_y;
         return;
     }
-    ret = osMessageQueueGet(touchMsgid, &tp_data, NULL, 1);
+    /* Never block here. LVGL calls this on its own read timer, so a sample that
+     * arrives a moment later is picked up by the next call anyway; waiting 1 ms
+     * only made every poll cost a millisecond, and with the read timer at 5 ms
+     * that burned ~20% of the CPU polling an empty queue. */
+    ret = osMessageQueueGet(touchMsgid, &tp_data, NULL, 0);
     if (ret == osOK) {
         if (tp_data.touch_cnt > 0 &&
             (tp_data.point[0].event == LIOT_TP_EVT_DOWN ||
@@ -285,54 +420,79 @@ void lvgl_index_init()
     indev_drv.type = LV_INDEV_TYPE_POINTER;
     indev_drv.read_cb = lvgl_touchpad_read;
     indev_drv.long_press_time = 600;
-    indev_drv.gesture_limit = 40;
+    /* The app treats a touch that moved more than LVGL_PORT_GESTURE_LIMIT px as
+     * a swipe and swallows the click, so a gesture limit above that leaves a
+     * dead band: 33..40 px of travel produced neither a click nor a gesture,
+     * which the user sees as a swipe that did nothing. Keep the two thresholds
+     * equal; app_menu_gesture.h #errors out if they stop matching. A limit of 0
+     * is not "off": lv_indev.c fires as soon as any travel accumulates, which
+     * picks the direction from a couple of pixels. */
+    indev_drv.gesture_limit = LVGL_PORT_GESTURE_LIMIT;
     indev_drv.gesture_min_velocity = 1;
     indev_touchpad = lv_indev_drv_register(&indev_drv);
 }
 
-void lvgl_gui_setup(void)
+/* ---------------------------------------------------------------- deferred */
+/* LVGL is single-owner and has no lock. A protocol task that calls
+ * lv_async_call()/lv_timer_create() appends to the timer list this task walks and
+ * takes the node from LVGL's heap, so the two ends mutate the same structure from
+ * different threads. A slot below is a plain store: a poster touches no LVGL
+ * structure at all, and the LVGL task drains it at the top of its loop. */
+#define LVGL_DEFER_SLOTS 4u
+static void (*volatile s_defer_fn[LVGL_DEFER_SLOTS])(void *);
+static void *volatile s_defer_arg[LVGL_DEFER_SLOTS];
+static volatile uint32_t s_defer_pending;
+
+bool lvgl_port_defer(void (*fn)(void *), void *arg)
 {
-    if (APP_SINGLE_MODE && (strcmp(APP_BUILD_MODE, "app") == 0)) {
-        init_scr_del_flag(&guider_ui);
-        init_keyboard(&guider_ui);
-#if APP_WATCHFACE_EN
-        setup_scr_time(&guider_ui);
-        lv_scr_load(guider_ui.time);
-#elif APP_BAJI_EN
-        setup_scr_baji(&guider_ui);
-        baji_photo_page_enter();
-#elif APP_ATTITUDE_EN
-        setup_scr_attuition(&guider_ui);
-        sc7a20h_page_enter_async();
-#elif APP_SALARY_EN
-        setup_scr_salary(&guider_ui);
-        salary_calculator_page_enter_async();
-#elif APP_MAP_EN
-        setup_scr_positioning(&guider_ui);
-        demo_location_page_enter_async();
-#elif APP_MP3_EN && defined(HWDEMO_MP3_EN)
-        setup_scr_mp3(&guider_ui);
-        demo_mp3_page_enter_async();
-#endif
-    } else {
-        setup_ui(&guider_ui);
+    unsigned int i;
+
+    if (fn == NULL) {
+        return false;
     }
-    // lv_demo_benchmark();
-    // lv_demo_music();
+    for (i = 0u; i < LVGL_DEFER_SLOTS; ++i) {
+        uint32_t bit = 1u << i;
+
+        if ((s_defer_pending & bit) == 0u) {
+            s_defer_arg[i] = arg;
+            s_defer_fn[i] = fn;
+            s_defer_pending |= bit;
+            return true;
+        }
+    }
+    return false;
+}
+
+static void lvgl_run_deferred(void)
+{
+    unsigned int i;
+
+    for (i = 0u; i < LVGL_DEFER_SLOTS; ++i) {
+        uint32_t bit = 1u << i;
+
+        if ((s_defer_pending & bit) != 0u) {
+            void (*fn)(void *) = s_defer_fn[i];
+            void *arg = s_defer_arg[i];
+
+            /* Free the slot before the call, so the callback may post again. */
+            s_defer_pending &= ~bit;
+            if (fn != NULL) {
+                fn(arg);
+            }
+        }
+    }
 }
 
 void lvgl_task()
 {
+    uint32_t t_start;
+
+    t_start = lv_tick_get();
     lvgl_tick_timer_init();
     // lv_log_register_print_cb(lv_log_print);
     lv_init();
     lvgl_disp_init();
-#if APP_MP3_EN && defined(HWDEMO_MP3_EN)
-    liot_trace("[audio] MP3 preinit before touch begin");
-    demo_mp3_audio_preinit();
-#endif
 
-    lvgl_index_init();
     {
         UINT8 powerup_reason = LIOT_PWRUP_UNKNOWN;
         liot_power_errcode_e power_ret = liot_get_powerup_reason(&powerup_reason);
@@ -341,14 +501,50 @@ void lvgl_task()
                    (unsigned int)LIOT_PWRUP_WDG, (unsigned int)LIOT_PWRUP_PANIC);
     }
     // lv_port_fs_init();
-    lvgl_gui_setup();
+    /* The build owns the first screen (lvgl_port.h): the port must not name a
+     * page, or every new page would mean editing a driver. */
+    lvgl_port_boot_ui();
 
+    /* Paint the first frame before the codec and touch bring-up: that is what
+     * the user waits for, and neither of the two is needed to draw it. On this
+     * board the two together hold the screen blank for ~3 s. */
+    if (g_lcd_adopted_from_splash) {
+        /* Invalidate the whole active screen so the map frame covers the
+         * splash. Do not toggle disp_drv.full_refresh here: this driver uses
+         * direct_mode with two full buffers, and changing a driver-level
+         * refresh property at runtime leaves the refresh state inconsistent. */
+        lv_obj_invalidate(lv_scr_act());
+    }
+    lv_task_handler();
+    liot_trace("[boot-late] first frame ms=%u\n",
+               (unsigned int)(lv_tick_get() - t_start));
+
+    /* Between the first frame and the touch indev the build may need to do its
+     * own bring-up (the audio codec on this board). Asked for, not done here:
+     * the port must not know which codecs or pages a product has. */
+    lvgl_port_after_first_frame();
+
+    /* The indev only becomes useful once it exists; registering it after the
+     * first frame costs nothing visible. */
+    lvgl_index_init();
 
     liot_rtos_semaphore_release(lvgl_ready_sem);
     while(1)
     {
-        lv_task_handler();
-        liot_rtos_task_sleep_ms(1);
+        uint32_t next;
+
+        /* Other threads hand work over here instead of calling into LVGL: the
+         * handler below walks the timer list, and a poster appending to it from
+         * another task wedges that walk (see lvgl_port_defer). */
+        lvgl_run_deferred();
+        next = lv_task_handler();
+        /* Sleep until LVGL's own next timer is due instead of waking every 1 ms.
+         * The 1 ms tick has its own RTOS timer, so nothing on this loop needs
+         * that rate. The cap keeps a long idle from turning into a late touch
+         * read. */
+        if (next == 0u) next = 1u;
+        if (next > LVGL_IDLE_MAX_MS) next = LVGL_IDLE_MAX_MS;
+        liot_rtos_task_sleep_ms(next);
     }
 }
 

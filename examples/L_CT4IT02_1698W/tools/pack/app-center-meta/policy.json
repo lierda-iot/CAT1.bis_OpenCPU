@@ -1,0 +1,100 @@
+{
+  "schema": "lsdk-app-center-meta-policy/1",
+  "note": "上架清单由 matrix.artifacts + manualIds 组成；historical 只记录 2026-12-08 离线目录里不在 matrix 的旧 ID 的归属，不得回流成活动上架项。",
+  "manualIds": [
+    "demo.button-touchtest",
+    "demo.usbcom",
+    "app.factory"
+  ],
+  "matrixCopyMode": "warn",
+  "historical": {
+    "demo.battery-adc": {
+      "disposition": "alias",
+      "target": "demo.battery_adc"
+    },
+    "demo.battery-ui": {
+      "disposition": "alias",
+      "target": "demo.battery_ui"
+    },
+    "app.boot-splash": {
+      "disposition": "alias",
+      "target": "app.boot_splash"
+    },
+    "demo.boot-splash": {
+      "disposition": "alias",
+      "target": "app.boot_splash"
+    },
+    "demo.audio-meter": {
+      "disposition": "alias",
+      "target": "demo.audio_meter"
+    },
+    "demo.extflash-fs": {
+      "disposition": "alias",
+      "target": "demo.extflash_fs"
+    },
+    "demo.location": {
+      "disposition": "alias",
+      "target": "app.map"
+    },
+    "demo.mp3": {
+      "disposition": "alias",
+      "target": "app.mp3"
+    },
+    "demo.mp3-headless": {
+      "disposition": "alias",
+      "target": "app.mp3_headless"
+    },
+    "demo.photo-lfs": {
+      "disposition": "alias",
+      "target": "demo.photo_lfs"
+    },
+    "demo.pomodoro": {
+      "disposition": "alias",
+      "target": "app.pomodoro"
+    },
+    "demo.quiz": {
+      "disposition": "alias",
+      "target": "app.quiz"
+    },
+    "demo.salary": {
+      "disposition": "alias",
+      "target": "app.salary"
+    },
+    "demo.sound-meter": {
+      "disposition": "alias",
+      "target": "demo.audio_meter"
+    },
+    "demo.sound-tone": {
+      "disposition": "alias",
+      "target": "demo.audio_tone"
+    },
+    "demo.tetris": {
+      "disposition": "alias",
+      "target": "app.tetris"
+    },
+    "demo.xiaozhi": {
+      "disposition": "alias",
+      "target": "app.xiaozhi"
+    },
+    "demo.location-headless": {
+      "disposition": "retired",
+      "reason": "旧无界面定位条目没有独立 matrix 行；当前定位条目是 app.map。"
+    },
+    "demo.progress-bar": {
+      "disposition": "retired",
+      "reason": "旧 demo 已没有对应源码目录与 matrix 行，不上架。"
+    },
+    "demo.ui-kit": {
+      "disposition": "retired",
+      "reason": "旧 demo 已没有对应源码目录与 matrix 行，不上架。"
+    },
+    "test.menu-icons": {
+      "disposition": "retired",
+      "reason": "测试用历史目录项，没有真实应用源码目录与 matrix 行，不上架。"
+    },
+    "factory.demo_v02": {
+      "disposition": "alias",
+      "target": "app.factory"
+    }
+  }
+}

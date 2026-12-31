@@ -1,0 +1,26 @@
+{
+  "schema": "lsdk-manual-assets/1",
+  "apps": [
+    {
+      "id": "app.factory",
+      "version": "1.0.2",
+      "file": "artifacts/packages/app_factory_1.0.2.binpkg",
+      "sha256": "1ef5b74b3f3ffe493bb3d5dd3b52efd0f3bdae47268be63af7f17582a3388c66",
+      "docs": "docs/store/app.factory.md",
+      "sourceKind": "factory",
+      "variant": "V02",
+      "board": [
+        "L_CT4IT02_1698W"
+      ],
+      "modem": [
+        "NT26F8D0"
+      ],
+      "modemPkg": [
+        "F8D_A"
+      ],
+      "publisher": "Lierda",
+      "license": ""
+    }
+  ],
+  "extras": []
+}

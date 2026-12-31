@@ -1,0 +1,3 @@
+display_name: "New Feature Development"
+short_description: "End-to-end path for adding a new demo/app feature to the Lierda OpenCPU SDK: directory skeleton with a testable core seam, project Makefile wiring (per-file .o + -I + -D), config switch defaults,..."
+default_prompt: "$lsdk-new-feature"

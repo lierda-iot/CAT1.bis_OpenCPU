@@ -1,0 +1,3 @@
+display_name: "Development Loop"
+short_description: "Development loop for the Lierda OpenCPU SDK: the build->flash->log->verify->analyze->fix iteration strategy, one-command `vibe.py`, handling of build/flash/runtime/no-output failures, log analysis..."
+default_prompt: "$lsdk-dev-loop"

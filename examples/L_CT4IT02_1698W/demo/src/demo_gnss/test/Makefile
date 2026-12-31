@@ -3,6 +3,7 @@ SHELL := /bin/bash
 HOST_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 SEAM_DIR := $(abspath $(HOST_DIR)/..)
 PROJECT_DIR := $(abspath $(SEAM_DIR)/../../..)
+GNSS_CORE_DIR := $(PROJECT_DIR)/app/src/app_location
 REPO_ROOT := $(abspath $(PROJECT_DIR)/../..)
 OUT_DIR := $(HOST_DIR)/out
 TARGET := $(OUT_DIR)/demo_gnss_core_test
@@ -11,11 +12,11 @@ CC ?= gcc
 CFLAGS ?= -std=c99 -Wall -Wextra -Werror -Wno-unused-parameter
 CFLAGS += -DUNITY_USE_COMMAND_LINE_ARGS
 CFLAGS += -I$(REPO_ROOT)/components/thirdparty/unity/unity/src
-CFLAGS += -I$(SEAM_DIR)
+CFLAGS += -I$(GNSS_CORE_DIR)
 
 UNITY_SRC := $(REPO_ROOT)/components/thirdparty/unity/unity/src/unity.c
 TEST_SRC := $(HOST_DIR)/test_demo_gnss_core.c
-CORE_HDR := $(SEAM_DIR)/demo_gnss_core.h
+CORE_HDR := $(GNSS_CORE_DIR)/gnss_core.h
 
 .PHONY: test clean list-tests smoke-test
 

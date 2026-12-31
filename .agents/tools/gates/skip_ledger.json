@@ -1,0 +1,95 @@
+{
+  "$comment": "Skips this repository accepts. Every entry needs a reason why the test cannot run; .agents/tools/gates/check_skips.py fails when a skip is added without one, when an entry outlives its skip, or when the number of skip sites behind an entry changes.",
+  "entries": [
+    {
+      "file": ".agents/tools/build/tests/test_artifact_bundle.py",
+      "site": "BundleTests.test_returned_record_conforms_to_shared_evidence_contract",
+      "count": 1,
+      "why": "the shared evidence module is optional in a plain checkout"
+    },
+    {
+      "file": ".agents/tools/build/tests/test_artifact_bundle.py",
+      "site": "NativeVendorTests",
+      "count": 1,
+      "why": "the real vendor replay is opt-in; the artifact bundle gate sets LSDK_BUNDLE_NATIVE_FIXTURE=1 so these three run there"
+    },
+    {
+      "file": ".agents/tools/build/tests/test_artifact_bundle.py",
+      "site": "NativeVendorTests.setUp",
+      "count": 1,
+      "why": "the native toolchain or a named existing build artifact is absent on this machine"
+    },
+    {
+      "file": ".agents/tools/build/tests/test_artifact_bundle.py",
+      "site": "NativeVendorTests.test_real_vendor_package_rejects_a_different_real_elf",
+      "count": 1,
+      "why": "needs a second real vendor ELF to compare against"
+    },
+    {
+      "file": ".agents/tools/contextpack/tests/test_context_provenance.py",
+      "site": "ProvenanceTest.setUp",
+      "count": 1,
+      "why": "provenance is only meaningful inside a git checkout"
+    },
+    {
+      "file": ".agents/tools/contextpack/tests/test_context_provenance.py",
+      "site": "ProvenanceTest.test_older_commit_on_this_branch_is_accepted",
+      "count": 1,
+      "why": "needs a root commit to walk back to"
+    },
+    {
+      "file": "tools/flashtools/flash_cli/tests/test_check_logo_in_bin.py",
+      "site": "RealFirmwareTest.test_default_frame_is_present_in_the_built_bin",
+      "count": 1,
+      "why": "reads a built demo image; the gate does not build firmware"
+    },
+    {
+      "file": "tools/flashtools/flash_cli/tests/test_check_logo_in_bin.py",
+      "site": "RealFirmwareTest.test_default_gif_is_present_in_the_built_bin",
+      "count": 2,
+      "why": "reads a built demo image and needs it built in gif mode"
+    },
+    {
+      "file": "tools/flashtools/flash_cli/tests/test_flash_command.py",
+      "site": "FlashCommandTests.test_gui_cancel_terminates_and_waits_for_the_burn_child",
+      "count": 1,
+      "why": "the GUI-specific thread test needs the optional tkinter module; command-line tests remain runnable without it"
+    },
+    {
+      "file": "tools/flashtools/flash_cli/tests/test_flash_command.py",
+      "site": "FlashCommandTests.test_gui_reports_start_failure_without_entering_capture",
+      "count": 1,
+      "why": "the GUI-specific thread test needs the optional tkinter module; command-line tests remain runnable without it"
+    },
+    {
+      "file": "tools/flashtools/flash_cli/tests/test_flash_command.py",
+      "site": "FlashCommandTests.test_gui_streams_child_output_and_returns_the_child_verdict",
+      "count": 1,
+      "why": "the optional flash-log GUI requires tkinter; the CLI tests do not"
+    },
+    {
+      "file": "tools/flashtools/flash_cli/tests/test_logo_asset.py",
+      "site": "<module>",
+      "count": 1,
+      "why": "the PNG/BMP/PPM path needs Pillow, which is not a repository dependency"
+    },
+    {
+      "file": "tools/flashtools/flash_cli/tests/test_logo_show.py",
+      "site": "LogoShowTests.test_custom_static_does_not_replace_the_default_frame",
+      "count": 1,
+      "why": "the image path needs Pillow"
+    },
+    {
+      "file": "tools/flashtools/flash_cli/tests/test_logo_show.py",
+      "site": "LogoShowTests.test_make_numeric_switch_maps_to_y_and_the_mode_selects_the_unit",
+      "count": 3,
+      "why": "drives the Windows SDK make: needs win32, an unpacked msys64, and a sandbox that lets msys64 start"
+    },
+    {
+      "file": ".agents/tools/product/tests/test_resource_audit.py",
+      "site": "ResourceAuditTests.test_symlink_escape_is_rejected",
+      "count": 1,
+      "why": "this host cannot create symlinks, so there is no symlink to refuse"
+    }
+  ]
+}

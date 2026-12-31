@@ -11,7 +11,7 @@
 
 #define SC7A20H_I2C_MODE        LIOT_STANDARD_MODE
 
-/* =============== 任务相关 =============== */
+/* =============== Task related =============== */
 #define G_SENSOR_TASK_STACK_SIZE 1024
 
 static uint8_t sc7a20h_sensorTaskStack[G_SENSOR_TASK_STACK_SIZE];
@@ -28,20 +28,20 @@ static sc7a20h_click_config_t g_click_config = {
     .level = 108, .enable = 0, .times = 2
 };
 
-/* =============== 外部引用 HAL =============== */
+/* =============== External HAL references =============== */
 extern const sc7a20h_hal_t g_sc7a20h_hal_liot;
 extern bool g_is_fac_aging_test_end;
 extern bool g_is_sensor_debug;
-/* ================= 设备实例 ================= */
+/* ================= Device instance ================= */
 static sc7a20h_dev_t g_acc_dev;
 
-/* ================= 中断标志 ================= */
+/* ================= Interrupt flags ================= */
 static volatile int g_flag_shake_count = 0;
 static volatile bool g_flag_shake = false;
 static volatile bool g_flag_click = false;
 static volatile bool g_shake_timecb_running = false;
 
-/* ================= ISR 回调 (轻量化) ================= */
+/* ================= ISR callbacks (lightweight) ================= */
 
 static void shake_timeout(void *arg)
 {
@@ -53,10 +53,10 @@ static void shake_timeout(void *arg)
                 audio_play_prompt_sound(AUDIO_PROMPT_CONNECTED, 1);
             }
         } else {
-                if (device_get_sleep_status() == 1) { // 1 表示 DEVICE_MODE_SLEEP
+                if (device_get_sleep_status() == 1) { // 1 means DEVICE_MODE_SLEEP
                 LIOT_PRINTF(UNILOG_LIOT_OPEN, P_INFO, "Device is in sleep mode, waking up...");
-                device_sleep_enable(0);  // 唤醒设备
-                osDelay(3000); // 等待系统稳定
+                device_sleep_enable(0);  // wake the device
+                osDelay(3000); // wait for the system to stabilize
             } else {
                 key_press_msg_send(KEY_STATUS_PRESS, KEY_PRESS_HARDWARE);
             }
@@ -69,7 +69,7 @@ static void shake_timeout(void *arg)
 }
 
 static void sensor_int1_callback(void *arg) {
-    /* 只读取并清除状态，不做打印 */
+    /* Only read and clear the status, no printing */
     sc7a20h_int_status_t status;
     sc7a20h_get_int_status(&g_acc_dev, &status);
 
@@ -91,20 +91,20 @@ static void sensor_int2_callback(void *arg) {
 }
 
 /**
- * @brief 初始化 I2C 总线 (应用层负责)
+ * @brief Initialize the I2C bus (owned by the application layer)
  */
 static int32_t sc7a20h_sensor_i2c_init(void) {
     liot_gpioerr_e gpio_err;
     liot_errcode_i2c_e i2c_err;
 
-    /* 1. 配置 GPIO 复用功能 */
+    /* 1. Configure the GPIO alternate function */
     gpio_err = Liot_SetPinFunc(SC7A20H_I2C_SDA_PIN, SC7A20H_I2C1_SDA_FUNC);
     gpio_err |= Liot_SetPinFunc(SC7A20H_I2C_SCL_PIN, SC7A20H_I2C1_SCL_FUNC);
     if (gpio_err != L_GPIO_ERR_SUCCESS) {
         return -1;
     }
 
-    /* 2. 初始化 I2C 控制器 */
+    /* 2. Initialize the I2C controller */
     i2c_err = liot_I2cInit(liot_i2c_2, SC7A20H_I2C_MODE);
     if (i2c_err != LIOT_I2C_SUCCESS) {
         return -1;
@@ -116,10 +116,10 @@ static int32_t sc7a20h_sensor_i2c_init(void) {
 }
 
 /**
- * @brief 初始化 I2C 总线 (应用层负责)
+ * @brief Initialize the I2C bus (owned by the application layer)
  */
 int32_t sc7a20h_sensor_i2c_deinit(void) {
-    /* 2. 初始化 I2C 控制器 */
+    /* 2. Initialize the I2C controller */
     if (liot_I2cRelease(liot_i2c_2) != LIOT_I2C_SUCCESS) {
         return -1;
     }
@@ -131,21 +131,21 @@ int32_t sc7a20h_sensor_i2c_deinit(void) {
     return 0;
 }
 
-/* ================= 任务函数 ================= */
+/* ================= Task function ================= */
 static void sc7a20h_sensor_task(void *arg) {
     sc7a20h_err_e err;
     sc7a20h_accel_data_t accel;
 
     LIOT_PRINTF(UNILOG_LIOT_OPEN, P_INFO, "Sensor Task Started\r\n");
 
-    /* 0. 初始化 I2C 总线 */
+    /* 0. Initialize the I2C bus */
     err = sc7a20h_sensor_i2c_init();
     if (err != 0) {
         LIOT_PRINTF(UNILOG_LIOT_OPEN, P_ERROR, "I2C Init Failed: %d\r\n", err);
         return;
     }
 
-    /* 1. 初始化驱动 */
+    /* 1. Initialize the driver */
     err = sc7a20h_init(&g_acc_dev, &g_sc7a20h_hal_liot);
     if (err != SC7A20H_OK) {
         LIOT_PRINTF(UNILOG_LIOT_OPEN, P_ERROR, "Sensor Init Failed: %d\r\n", err);
@@ -156,18 +156,18 @@ static void sc7a20h_sensor_task(void *arg) {
         sc7a20h_sensor_set_shake_event(SC7A20H_SHAKE_EVENT_DEBUG);
     }
 
-    /* 2. 配置完整参数 */
+    /* 2. Configure the full parameter set */
     sc7a20h_config_t cfg = {0};
     cfg.range = SC7A20H_RANGE_4G;
     cfg.odr = SC7A20H_ODR_400HZ;
     cfg.mode = SC7A20H_MODE_HI_PERF;
     cfg.high_pass_filter = true;
 
-    /* FIFO 配置 */
+    /* FIFO configuration */
     cfg.fifo.enable = true;
     cfg.fifo.watermark = 16;
 
-    /* Shake 配置 - 阈值 500mg, 持续 200ms, INT2 输出 */
+    /* Shake configuration - threshold 500 mg, duration 200 ms, INT2 output */
     cfg.shake.enable = true;
     cfg.shake.int_pin = SC7A20H_INT_PIN_2;
     cfg.shake.threshold_mg = g_shake_configs[g_shake_event].level * 32;
@@ -181,7 +181,7 @@ static void sc7a20h_sensor_task(void *arg) {
     cfg.shake.axis_y_low = true;
     cfg.shake.axis_z_low = true;
 
-    /* Click 配置 - 多击次数 2次，阈值 300mg, INT1 输出 */
+    /* Click configuration - double click, threshold 300 mg, INT1 output */
     cfg.click.enable = true;
     cfg.click.int_pin = SC7A20H_INT_PIN_1;
     cfg.click.mode = SC7A20H_CLICK_DOUBLE;
@@ -191,7 +191,7 @@ static void sc7a20h_sensor_task(void *arg) {
     cfg.click.axis_z = true;
     cfg.click.time_limit = 0xB2;
     cfg.click.time_latency = 0x04;
-    cfg.click.time_window = 0x3;  //单击时间窗口 实际时长=(设置值*64+20)/ODR；
+    cfg.click.time_window = 0x3;  //click time window: actual duration = (value * 64 + 20) / ODR;
 
     err = sc7a20h_apply_config(&g_acc_dev, &cfg);
     if (err != SC7A20H_OK) {
@@ -199,7 +199,7 @@ static void sc7a20h_sensor_task(void *arg) {
         return;
     }
 
-    /* 3. 注册 GPIO 中断 */
+    /* 3. Register the GPIO interrupts */
     liot_wakeup_cfg_t wk_cfg = {
         .wakeup_edge = L_INT_EDGE_RISE,
         .wakeup_pull = LIOT_FORCE_PULL_NONE
@@ -209,33 +209,34 @@ static void sc7a20h_sensor_task(void *arg) {
 
     LIOT_PRINTF(UNILOG_LIOT_OPEN, P_INFO, "Sensor Config Complete\r\n");
 
-    /* 4. 主循环 */
+    /* 4. Main loop */
     while (1) {
-        // 检查配置参数，如果应用层修改了全局阈值变量，则更新驱动配置（仅做测试后期删除）
-        /* 5. 配置 Click 功能 */
+        // Check the config parameters; if the app layer changed the global threshold
+        // variables, update the driver config (test only, delete later)
+        /* 5. Configure the click feature */
         if (cfg.click.threshold_mg != g_click_config.level * 32) {
             cfg.click.threshold_mg = g_click_config.level * 32;
             sc7a20h_config_click(&g_acc_dev, &cfg.click);
         }
 
-        /* 6. 配置 Shake 功能 */
+        /* 6. Configure the shake feature */
         if (cfg.shake.threshold_mg != g_shake_configs[g_shake_event].level * 32) {
             cfg.shake.threshold_mg = g_shake_configs[g_shake_event].level * 32;
             sc7a20h_config_shake(&g_acc_dev, &cfg.shake);
         }
 
-        /* 读取加速度数据 */
+        /* Read the acceleration data */
         if (sc7a20h_read_accel(&g_acc_dev, &accel) == SC7A20H_OK) {
-            /* 可在此添加滤波或姿态解算 */
+            /* Filtering or attitude calculation can be added here */
             // LIOT_PRINTF(..., "Accel: X=%d, Y=%d, Z=%d\r\n", accel.x, accel.y, accel.z);
         }
 
-        /* 处理 Click 事件 */
+        /* Handle the click event */
         if (g_flag_click) {
             g_flag_click = false;
             LIOT_PRINTF(UNILOG_LIOT_OPEN, P_INFO, "g_click_config.enable: %d", g_click_config.enable);
             if(g_click_config.enable) {
-                /* 执行点击业务逻辑 */
+                /* Run the click business logic */
                 if (is_fac_test_mode()) {
                     audio_play_prompt_sound(AUDIO_PROMPT_CONNECTING, 1);
                 } else {
@@ -244,12 +245,14 @@ static void sc7a20h_sensor_task(void *arg) {
             }
         }
 
-        /* 处理 Shake 事件 */
+        /* Handle the shake event */
         if (g_flag_shake) {
             g_flag_shake = false;
             LIOT_PRINTF(UNILOG_LIOT_OPEN, P_INFO, "g_flag_shake_count: %d, g_shake_configs[%d].enable: %d", g_flag_shake_count, g_shake_event, g_shake_configs[g_shake_event].enable);
             if (g_shake_configs[g_shake_event].enable) {
-                /* 执行摇晃业务逻辑, 此处添加g_shake_timecb_running， 主要处理，回调函数被触发时，liot_rtos_timer_is_running会检测到没有在工作，从而会新启动一个定时器 */
+                /* Run the shake business logic. g_shake_timecb_running exists because when the
+                 * callback fires, liot_rtos_timer_is_running would report that no timer is
+                 * running and would start a new one. */
                 if (!liot_rtos_timer_is_running(g_shake_timerId) && !g_shake_timecb_running) {
                     LIOT_PRINTF(UNILOG_LIOT_OPEN, P_INFO, "Starting shake timer with timeout: %d ms", g_shake_configs[g_shake_event].timeout);
                     liot_rtos_timer_start(g_shake_timerId, g_shake_configs[g_shake_event].timeout);
@@ -286,12 +289,12 @@ void sc7a20h_sensor_release(void)
 
 void sc7a20h_sensor_init(void)
 {
-    /* 使用 liot_rtos_task_create_static 创建任务 */
+    /* Create the task with liot_rtos_task_create_static */
     if (sc7a20h_sensorTaskRef != NULL) {
         LIOT_PRINTF(UNILOG_LIOT_OPEN, P_WARNING, "Sensor task already running\r\n");
-        sc7a20h_sensor_release(); // 确保之前的任务被删除
+        sc7a20h_sensor_release(); // make sure the previous task is deleted
     }
-    /* 栈大小建议 1024 以上，优先级根据系统调整 */
+    /* A stack size of 1024 or more is recommended; tune the priority for the system */
     LiotOSStatus_t ret = liot_rtos_task_create_static(
                             &sc7a20h_sensorTaskRef,
                             G_SENSOR_TASK_STACK_SIZE,

@@ -1,0 +1,401 @@
+{
+  "_comment": [
+    "Which states of which page are worth a picture, and what proves the page is alive.",
+    "Read by sim/tools/page_artifacts.py; the outputs land in <demo>/artifacts/sim/ (gitignored).",
+    "shots[] use the simulator's own flags only (--frames/--pwrkey/--tap/--slide/--no-tour/--verbose);",
+    "the simulator keeps ONE event per channel per run (--pwrkey/--tap/--slide are single values),",
+    "so reaching a state that needs two presses means using two channels - 'paused' does exactly",
+    "that, and incidentally proves key and touch land in the same state machine.",
+    "Anything that needs elapsed time belongs in gestures[] and is driven over AT on the board",
+    "(see the plan, section 5.3).",
+    "expect[] are substrings that must appear in the run's stdout+stderr; an empty list means",
+    "'this run only produces a frame'.",
+    "rules{} are per-page metric overrides for sim/tools/judge.py; a page with no rule gets the",
+    "generic set only (text contrast, disc containment, label fit)."
+  ],
+  "pages": {
+    "record_card": {
+      "demo": "record_card",
+      "shots": [
+        {
+          "name": "ready",
+          "frames": 60,
+          "input": [],
+          "expect": [
+            "Ready",
+            "OPUS 16K"
+          ]
+        },
+        {
+          "name": "delete-armed",
+          "frames": 60,
+          "input": [
+            [
+              "tap",
+              260,
+              252
+            ]
+          ],
+          "expect": [
+            "Sure?"
+          ]
+        },
+        {
+          "name": "recording",
+          "frames": 120,
+          "input": [
+            [
+              "tap",
+              180,
+              252
+            ]
+          ],
+          "expect": [
+            "Recording"
+          ]
+        },
+        {
+          "name": "playing",
+          "frames": 120,
+          "input": [
+            [
+              "tap",
+              100,
+              252
+            ]
+          ],
+          "expect": [
+            "Playing"
+          ]
+        },
+        {
+          "name": "info-settled",
+          "frames": 240,
+          "input": [],
+          "expect": [
+            "Ready"
+          ]
+        }
+      ],
+      "rules": {
+        "track_contrast_min": 1.5
+      }
+    },
+    "pomodoro": {
+      "demo": "pomodoro",
+      "shots": [
+        {
+          "name": "ready",
+          "frames": 60,
+          "input": [],
+          "expect": [
+            "25:00",
+            "Ready"
+          ]
+        },
+        {
+          "name": "running",
+          "frames": 90,
+          "input": [
+            [
+              "pwrkey",
+              "click"
+            ]
+          ],
+          "expect": [
+            "Running"
+          ]
+        },
+        {
+          "name": "paused",
+          "frames": 120,
+          "input": [
+            [
+              "pwrkey",
+              "click"
+            ],
+            [
+              "tap",
+              180,
+              180
+            ]
+          ],
+          "expect": [
+            "Paused"
+          ]
+        },
+        {
+          "name": "menu",
+          "frames": 90,
+          "input": [
+            [
+              "tap",
+              180,
+              38
+            ]
+          ],
+          "expect": [
+            "Settings"
+          ]
+        },
+        {
+          "name": "settings-edit",
+          "frames": 120,
+          "input": [
+            [
+              "slide",
+              180,
+              100,
+              180,
+              300
+            ],
+            [
+              "tap",
+              180,
+              180
+            ]
+          ],
+          "expect": [
+            "Settings",
+            "Tap to save"
+          ]
+        }
+      ],
+      "gestures": [
+        {
+          "name": "swipe-next",
+          "steps": [
+            [
+              "down",
+              300,
+              150
+            ],
+            [
+              "sleep",
+              80
+            ],
+            [
+              "up",
+              60,
+              150
+            ]
+          ],
+          "expect": [
+            "Short break"
+          ]
+        },
+        {
+          "name": "swipe-too-short",
+          "steps": [
+            [
+              "down",
+              300,
+              150
+            ],
+            [
+              "sleep",
+              60
+            ],
+            [
+              "up",
+              270,
+              150
+            ]
+          ],
+          "expect": []
+        }
+      ],
+      "rules": {
+        "track_contrast_min": 1.5
+      }
+    },
+    "quiz": {
+      "demo": "quiz",
+      "shots": [
+        {
+          "name": "card1",
+          "frames": 60,
+          "input": [],
+          "expect": [
+            "1/10"
+          ]
+        },
+        {
+          "name": "answered",
+          "frames": 90,
+          "input": [
+            [
+              "tap",
+              180,
+              168
+            ]
+          ],
+          "expect": [
+            "蓝光波长短"
+          ]
+        }
+      ]
+    },
+    "tetris": {
+      "demo": "tetris",
+      "shots": [
+        {
+          "name": "idle",
+          "frames": 60,
+          "input": [],
+          "expect": [
+            "TAP TO START"
+          ]
+        },
+        {
+          "name": "started",
+          "frames": 90,
+          "input": [
+            [
+              "tap",
+              180,
+              180
+            ]
+          ],
+          "flags": [
+            "--verbose"
+          ],
+          "expect": [
+            "[tetris] start"
+          ]
+        }
+      ],
+      "_note": [
+        "This page now opens on a TAP TO START overlay and ignores gestures until",
+        "the first tap, so 'started then moved' cannot be reached in one run: the",
+        "simulator holds one event per channel and applies them together. The",
+        "device side does not have that limit - AT+UI=tap, then AT+UI=slide in a",
+        "second command is exactly the sequence a player makes."
+      ]
+    },
+    "audio_meter": {
+      "demo": "audio_es8375",
+      "scene": "demo",
+      "shots": [
+        {
+          "name": "level",
+          "frames": 90,
+          "input": [],
+          "expect": []
+        }
+      ]
+    },
+    "battery_ui": {
+      "demo": "battery_ui",
+      "scene": "demo",
+      "shots": [
+        {
+          "name": "gauge",
+          "frames": 90,
+          "input": [],
+          "expect": []
+        }
+      ]
+    },
+    "keymon": {
+      "demo": "button",
+      "scene": "demo",
+      "shots": [
+        {
+          "name": "empty",
+          "frames": 60,
+          "input": [],
+          "expect": [
+            "ring 0/32"
+          ]
+        }
+      ]
+    },
+    "time": {
+      "demo": "app",
+      "scene": "app",
+      "shots": [
+        {
+          "name": "dial",
+          "frames": 20,
+          "input": [],
+          "expect": []
+        }
+      ]
+    },
+    "baji": {
+      "demo": "app",
+      "scene": "app",
+      "shots": [
+        {
+          "name": "page",
+          "frames": 20,
+          "input": [],
+          "expect": [
+            "Unbind"
+          ]
+        }
+      ]
+    },
+    "attuition": {
+      "demo": "app",
+      "scene": "app",
+      "shots": [
+        {
+          "name": "page",
+          "frames": 60,
+          "input": [],
+          "expect": []
+        }
+      ]
+    },
+    "salary": {
+      "demo": "app",
+      "scene": "app",
+      "shots": [
+        {
+          "name": "page",
+          "frames": 60,
+          "input": [],
+          "expect": []
+        }
+      ]
+    },
+    "positioning": {
+      "demo": "app",
+      "scene": "app",
+      "shots": [
+        {
+          "name": "page",
+          "frames": 60,
+          "input": [],
+          "expect": []
+        }
+      ]
+    },
+    "mp3": {
+      "demo": "app",
+      "scene": "app",
+      "shots": [
+        {
+          "name": "page",
+          "frames": 60,
+          "input": [],
+          "expect": []
+        }
+      ]
+    },
+    "boot_splash": {
+      "demo": "boot_splash",
+      "scene": "demo",
+      "shots": [
+        {
+          "name": "frame",
+          "frames": 60,
+          "input": [],
+          "expect": []
+        }
+      ]
+    }
+  }
+}

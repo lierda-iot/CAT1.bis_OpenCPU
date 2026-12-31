@@ -31,7 +31,10 @@
 ## 4. 电源与引脚
 
 - LDO 使能：`L_GPIO_25`、`L_GPIO_27`
-- I2C1：SDA pin38（`SC7A20H_I2C_SDA_PIN`）、SCL pin39（`SC7A20H_I2C_SCL_PIN`）
+- I2C **0 号口**（宏名叫 `SC7A20H_I2C1_*`，那是历史命名，别当端口号）：
+  SDA pin38（`SC7A20H_I2C_SDA_PIN`）、SCL pin39（`SC7A20H_I2C_SCL_PIN`）。
+  端口以 `liot_I2cInit()` 的第一个实参为准；与 ES8375 共用这条总线，
+  见 `docs/hardware/board-guide.md` §16 C6 与 L323-324。
 - 中断：G_INT1_WKUP（点击）、G_INT2_WKUP（摇晃），上升沿唤醒
 
 ## 5. 编译开关
@@ -42,7 +45,7 @@
 ## 6. 建议编译方式
 
 ```bash
-make all PROJECT=L_CT4IT02_1698W MODEM=NT26F9D0 MODEMPKG=F9D_A BUILD_MODE=demo HWDEMO_SC7A20H_EN=y
+make all PROJECT=L_CT4IT02_1698W MODEM=NT26F8D0 MODEMPKG=F8D_A BUILD_MODE=demo HWDEMO_SC7A20H_EN=y
 ```
 
 > 本次真机验证即使用该编译方式。

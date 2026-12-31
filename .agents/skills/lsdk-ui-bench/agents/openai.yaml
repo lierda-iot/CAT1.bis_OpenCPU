@@ -1,0 +1,3 @@
+display_name: "Device UI Bench"
+short_description: "Unified ui_bench.py entry for verified real-board tap, hold, swipe and screenshots on the explicit lvgl or ui-core input path."
+default_prompt: "$lsdk-ui-bench"

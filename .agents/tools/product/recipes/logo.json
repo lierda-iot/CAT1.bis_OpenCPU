@@ -1,0 +1,28 @@
+{
+  "schema": "lsdk-task-recipe/1",
+  "id": "logo",
+  "version": 1,
+  "capability": "boot-splash",
+  "host_module": "splash",
+  "defaults": {"mode": "gif", "asset": null},
+  "switches": {"APP_BOOT_SPLASH_EN": "y"},
+  "sources": [
+    "examples/L_CT4IT02_1698W/app/src/app_boot_splash/docs/boot_splash.md",
+    "examples/L_CT4IT02_1698W/app/src/app_boot_splash/test/Makefile"
+  ],
+  "allowed_write_paths": ["out/logo-assets"],
+  "tools": ["logo", "combo", "boot", "at", "assets"],
+  "operations": [
+    {
+      "id": "observe-boot",
+      "action": "重新上电，观察第一屏",
+      "expected": "画面或 GIF 与选定素材一致；记录本轮固件与观察结果",
+      "source": "examples/L_CT4IT02_1698W/app/src/app_boot_splash/docs/boot_splash.md",
+      "literal": "GIF"
+    }
+  ],
+  "resources": [
+    {"id": "display", "requirement": "独占本板 LCD；不得同时启动其他显示 demo"},
+    {"id": "asset", "requirement": "GIF 保留原始字节；静态图经现有 logo 工具生成整帧"}
+  ]
+}

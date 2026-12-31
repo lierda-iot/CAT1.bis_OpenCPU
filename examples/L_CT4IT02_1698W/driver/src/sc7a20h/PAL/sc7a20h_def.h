@@ -2,7 +2,7 @@
 #define __SC7A20H_DEF_H__
 #pragma once
 
-/* ================= 功能配置 ================= */
+/* ================= Function configuration ================= */
 //I2C SPI
 #define SL_SC7A20H_SPI_EN_I2C_DISABLE  0x00
 #define SL_SC7A20H_RAWDATA_HPF_ENABLE  0x00
@@ -40,7 +40,7 @@
 #endif
 
 
-/* ================= 私有寄存器地址定义 ================= */
+/* ================= Private register address definitions ================= */
 #define REG_WHO_AM_I        0x0F
 #define REG_VERSION         0x70
 #define REG_MODE_HR_CTRL    0x1f
@@ -60,11 +60,11 @@
 #define REG_AOI1_CFG        0x30
 #define REG_AOI1_THS        0x32
 #define REG_AOI1_DUR        0x33
-#define REG_AOI1_STAT       0x31  //SHAKE中断源寄存器
+#define REG_AOI1_STAT       0x31  //SHAKE interrupt source register
 
 /* Click */
 #define REG_CLICK_CFG       0x38
-#define REG_CLICK_SRC       0x39  //CLICK中断源寄存器(读取后清零)
+#define REG_CLICK_SRC       0x39  //CLICK interrupt source register (cleared on read)
 #define REG_CLICK_COEFF1    0x3A
 #define REG_CLICK_COEFF2    0x3B
 #define REG_CLICK_COEFF3    0x3C
@@ -74,7 +74,7 @@
 #define REG_SOFT_RESET      0x68
 #define SOFT_RESET_VALUE    0xA5
 
-/* ================= 寄存器位掩码定义 ================= */
+/* ================= Register bit mask definitions ================= */
 /* 0x22 INT1_CTRL */
 #define BIT_INT1_CLICK      (1 << 7)
 #define BIT_INT1_AOI1       (1 << 6)

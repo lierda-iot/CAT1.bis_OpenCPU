@@ -1,0 +1,15 @@
+{
+  "baseline": "app-positioning.ppm",
+  "source": "host",
+  "note": null,
+  "commit": "59b94921",
+  "sim_args": [
+    "--scene",
+    "app",
+    "--frames",
+    "20",
+    "--screen",
+    "positioning"
+  ],
+  "sha256": "2fccf13c9642691bb108e4ac95225565fa3025dabb94b96c84967865a57b9182"
+}

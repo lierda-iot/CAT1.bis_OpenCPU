@@ -12,7 +12,7 @@ In other words, if you have created a complex widget from other widgets, or modi
 - Update [lv_conf_template.h](https://github.com/lvgl/lvgl/blob/master/lv_conf_template.h)
 - Add description in the [docs](https://github.com/lvgl/lvgl/tree/master/docs)
 - Add [examples](https://github.com/lvgl/lvgl/tree/master/examples)
-- Update the [changelog](https://github.com/lvgl/lvgl/tree/master/docs/CHANGELOG.md)
+- Update the [changelog](https://github.com/lvgl/lvgl/tree/master/docs/internal/meta/CHANGELOG.md)
 - Add yourself to the [Contributors](#contributors) section below.
 
 ## Ideas

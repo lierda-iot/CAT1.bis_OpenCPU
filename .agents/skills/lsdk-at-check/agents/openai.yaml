@@ -1,0 +1,3 @@
+display_name: "AT Check"
+short_description: "AT command verification for the Lierda OpenCPU SDK: spec-driven at_check.py (specs/ JSON), verify.py assertion battery, smoke.py read-only fast check, golden samples for ATI/AT+CGMR/AT+TONEVOL with..."
+default_prompt: "$lsdk-at-check"

@@ -1,0 +1,677 @@
+{
+  "blocks": [
+    {
+      "conflicts": "app 模式下 `APP_*_EN` 至少要有一个，否则固件里没东西",
+      "default": "demo 模式",
+      "description": "产品壳：开机诊断、菜单、时间",
+      "dirs": [],
+      "doc": "../../examples/L_CT4IT02_1698W/app/README.md",
+      "evidence": [],
+      "grade": "积木",
+      "id": "app-shell",
+      "kind": "capability",
+      "source": "capability-row",
+      "switches": [],
+      "what": "产品壳：开机诊断、菜单、时间"
+    },
+    {
+      "conflicts": null,
+      "default": null,
+      "description": "",
+      "dirs": [
+        "app_attitude"
+      ],
+      "doc": null,
+      "evidence": [],
+      "grade": null,
+      "id": "app_attitude",
+      "kind": "app",
+      "needs_manifest": true,
+      "source": "directory",
+      "switches": [
+        "APP_ATTITUDE_EN"
+      ],
+      "what": "app_attitude"
+    },
+    {
+      "conflicts": null,
+      "default": null,
+      "description": "",
+      "dirs": [
+        "app_baji"
+      ],
+      "doc": null,
+      "evidence": [],
+      "grade": null,
+      "id": "app_baji",
+      "kind": "app",
+      "needs_manifest": true,
+      "source": "directory",
+      "switches": [
+        "APP_BAJI_EN"
+      ],
+      "what": "app_baji"
+    },
+    {
+      "conflicts": null,
+      "default": null,
+      "description": "",
+      "dirs": [
+        "app_explore"
+      ],
+      "doc": null,
+      "evidence": [],
+      "grade": null,
+      "id": "app_explore",
+      "kind": "app",
+      "needs_manifest": true,
+      "source": "directory",
+      "switches": [
+        "APP_EXPLORE_EN"
+      ],
+      "what": "app_explore"
+    },
+    {
+      "conflicts": null,
+      "default": null,
+      "description": "",
+      "dirs": [
+        "app_miss"
+      ],
+      "doc": null,
+      "evidence": [],
+      "grade": null,
+      "id": "app_miss",
+      "kind": "app",
+      "needs_manifest": true,
+      "source": "directory",
+      "switches": [
+        "APP_MISS_EN"
+      ],
+      "what": "app_miss"
+    },
+    {
+      "conflicts": null,
+      "default": null,
+      "description": "",
+      "dirs": [
+        "app_record_card"
+      ],
+      "doc": null,
+      "evidence": [],
+      "grade": null,
+      "id": "app_record_card",
+      "kind": "app",
+      "needs_manifest": true,
+      "source": "directory",
+      "switches": [
+        "APP_RECORD_CARD_EN"
+      ],
+      "what": "app_record_card"
+    },
+    {
+      "conflicts": null,
+      "default": null,
+      "description": "",
+      "dirs": [
+        "app_salary"
+      ],
+      "doc": null,
+      "evidence": [],
+      "grade": null,
+      "id": "app_salary",
+      "kind": "app",
+      "needs_manifest": true,
+      "source": "directory",
+      "switches": [
+        "APP_SALARY_EN"
+      ],
+      "what": "app_salary"
+    },
+    {
+      "conflicts": null,
+      "default": null,
+      "description": "",
+      "dirs": [
+        "app_time"
+      ],
+      "doc": null,
+      "evidence": [],
+      "grade": null,
+      "id": "app_time",
+      "kind": "app",
+      "needs_manifest": true,
+      "source": "directory",
+      "switches": [],
+      "what": "app_time"
+    },
+    {
+      "conflicts": "需要 `HWDEMO_BATTERY_ADC_EN`",
+      "default": "y",
+      "description": "电池相关 AT 子表（`+BATSRC`/`+BAT`/`+CHG`）",
+      "dirs": [],
+      "doc": null,
+      "evidence": [
+        "l0_battery_adc_atcmd_switch"
+      ],
+      "grade": "积木",
+      "id": "atcmd-bat",
+      "kind": "capability",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_ATCMD_BAT_EN"
+      ],
+      "what": "电池相关 AT 子表"
+    },
+    {
+      "conflicts": "需要 `APP_MP3_EN`",
+      "default": "y",
+      "description": "MP3 相关 AT 子表（`+MP3VOL` 等）",
+      "dirs": [],
+      "doc": null,
+      "evidence": [
+        "l0_mp3_unified"
+      ],
+      "grade": "积木",
+      "id": "atcmd-mp3",
+      "kind": "capability",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_ATCMD_MP3_EN"
+      ],
+      "what": "MP3 相关 AT 子表"
+    },
+    {
+      "conflicts": "需要 `HWDEMO_SLEEP_EN`",
+      "default": "y",
+      "description": "睡眠相关 AT 子表",
+      "dirs": [],
+      "doc": null,
+      "evidence": [
+        "l0_sleep_atcmd_registered"
+      ],
+      "grade": "积木",
+      "id": "atcmd-sleep",
+      "kind": "capability",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_ATCMD_SLEEP_EN"
+      ],
+      "what": "睡眠相关 AT 子表"
+    },
+    {
+      "conflicts": "需要 `HWDEMO_AUDIO_ES8375_EN` 才有东西可调",
+      "default": "y",
+      "description": "声音相关的 AT 子表（`+TONEVOL` 等）",
+      "dirs": [],
+      "doc": null,
+      "evidence": [
+        "l0_atcmd_tonevol_registered"
+      ],
+      "grade": "积木",
+      "id": "atcmd-tone",
+      "kind": "capability",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_ATCMD_TONE_EN"
+      ],
+      "what": "声音相关的 AT 子表"
+    },
+    {
+      "conflicts": "app 模式下 `APP_*_EN` 至少要有一个；与 `demo` 模式互不影响",
+      "default": "y（仅 app 模式）",
+      "description": "吧唧相册：手机端推照片、翻页看/删/扫码绑定",
+      "dirs": [],
+      "doc": "apps/baji-photo/README.md",
+      "evidence": [],
+      "grade": "单页",
+      "id": "baji",
+      "kind": "capability",
+      "source": "capability-row",
+      "switches": [
+        "APP_BAJI_EN"
+      ],
+      "what": "吧唧相册"
+    },
+    {
+      "conflicts": "睡眠",
+      "default": "n",
+      "description": "电池电量与充电状态（分压换算、OCV 曲线、充电四态）",
+      "dirs": [
+        "demo_battery"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_battery/docs/demo_battery.md",
+      "evidence": [
+        "l0_battery_adc_switch_default",
+        "l0_battery_charge_core_contract"
+      ],
+      "grade": "积木",
+      "id": "battery-adc",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_BATTERY_ADC_EN"
+      ],
+      "what": "电池电量与充电状态"
+    },
+    {
+      "conflicts": "睡眠",
+      "default": "n / gif",
+      "description": "开机第一屏：静态整帧或 GIF",
+      "dirs": [
+        "app_boot_splash"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/app/src/app_boot_splash/docs/boot_splash.md",
+      "evidence": [
+        "l0_boot_splash_switch_default",
+        "l0_boot_splash_makefile_wiring"
+      ],
+      "grade": "单页",
+      "id": "boot-splash",
+      "kind": "app",
+      "source": "capability-row",
+      "switches": [
+        "APP_BOOT_SPLASH_EN",
+        "APP_BOOT_SPLASH_MODE"
+      ],
+      "what": "开机第一屏"
+    },
+    {
+      "conflicts": null,
+      "default": "y",
+      "description": "AT 命令总表（全固件唯一注册点）",
+      "dirs": [
+        "demo_atcmd"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_atcmd/docs/demo_atcmd.md",
+      "evidence": [
+        "l0_atcmd_name_consistent",
+        "l0_atcmd_single_registration"
+      ],
+      "grade": "积木",
+      "id": "demo_atcmd",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_ATCMD_EN"
+      ],
+      "what": "AT 命令总表"
+    },
+    {
+      "conflicts": "睡眠、`MP3_HEADLESS`",
+      "default": "n / tone",
+      "description": "音频播放/录音：1 kHz 正弦循环或麦克风录音回放，提示音音量 0-100（`AT+TONEVOL`）",
+      "dirs": [
+        "demo_audio_es8375"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_audio_es8375/docs/demo_audio_es8375.md",
+      "evidence": [
+        "l0_es8375_switch_default",
+        "l0_atcmd_tonevol_registered"
+      ],
+      "grade": "单页",
+      "id": "demo_audio_es8375",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_AUDIO_ES8375_EN",
+        "HWDEMO_AUDIO_MODE"
+      ],
+      "what": "音频播放/录音"
+    },
+    {
+      "conflicts": "睡眠；ES8375 与 tone/xiaozhi/MP3/工资计算器争用（暂无 `$(error)`，靠默认全 n）；数据口独占",
+      "default": "n",
+      "description": "音量计 + 二进制取帧通道：麦克风录音 → 非对称平滑 → 环/数字/徽标（定宽读数、成对图层弹窗）；`AT+SCRSHOT` 经独立数据口回 360×360 RGB565 原图",
+      "dirs": [
+        "demo_audio_es8375"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_audio_es8375/docs/demo_audio_meter.md",
+      "evidence": [
+        "l0_audio_meter_switch_and_mount",
+        "l0_audio_meter_fixed_width"
+      ],
+      "grade": "单页",
+      "id": "demo_audio_es8375-audio-meter",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_AUDIO_METER_EN"
+      ],
+      "what": "音量计 + 二进制取帧通道"
+    },
+    {
+      "conflicts": "必须同时开 `HWDEMO_BATTERY_ADC_EN`",
+      "default": "n",
+      "description": "电池页面（LVGL 电量界面，50 ms 刷新）",
+      "dirs": [
+        "demo_battery"
+      ],
+      "doc": null,
+      "evidence": [],
+      "grade": "单页",
+      "id": "demo_battery",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_BATTERY_UI_LVGL_EN"
+      ],
+      "what": "电池页面"
+    },
+    {
+      "conflicts": null,
+      "default": "n",
+      "description": "按键输入（短按/长按/开机保持）+ 事件黑匣子：32 条环形缓冲记下每条事件的判定与运行秒数，`AT+PWRKEYLOG` 回看、`AT+PWRKEY` 注入（默认可关）、`AT+PWRKEYSET` 运行时改阈值",
+      "dirs": [
+        "demo_button"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_button/docs/demo_button_pwrkey.md",
+      "evidence": [
+        "l0_button_pwrkey_switch_default",
+        "l0_button_pwrkey_callback_and_guard",
+        "l0_button_pwrkey_blackbox"
+      ],
+      "grade": "积木",
+      "id": "demo_button",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_BUTTON_PWRKEY_EN"
+      ],
+      "what": "按键输入"
+    },
+    {
+      "conflicts": "睡眠、`EXTFLASH_MODE=fs` 互斥",
+      "default": "n",
+      "description": "照片放外部 flash 的文件系统里显示",
+      "dirs": [
+        "demo_extflash"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_extflash/docs/demo_lvgl_photo_lfs.md",
+      "evidence": [],
+      "grade": "单页",
+      "id": "demo_extflash",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_LVGL_PHOTO_LFS_EN"
+      ],
+      "what": "照片放外部 flash 的文件系统里显示"
+    },
+    {
+      "conflicts": "睡眠；`fs` × `LVGL_PHOTO_LFS`",
+      "default": "n / raw",
+      "description": "外部 flash（P25Q64 8 MiB）：读 ID、读写、擦除",
+      "dirs": [
+        "demo_extflash"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_extflash/docs/demo_extflash.md",
+      "evidence": [
+        "l0_extflash_switch_default",
+        "l0_extflash_single_entry"
+      ],
+      "grade": "积木",
+      "id": "demo_extflash-extflash",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_EXTFLASH_EN",
+        "HWDEMO_EXTFLASH_MODE"
+      ],
+      "what": "外部 flash"
+    },
+    {
+      "conflicts": null,
+      "default": "n",
+      "description": "差分升级（FOTA）",
+      "dirs": [
+        "demo_fota"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_fota/docs/demo_fota.md",
+      "evidence": [],
+      "grade": "积木",
+      "id": "demo_fota",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_FOTA_EN"
+      ],
+      "what": "差分升级"
+    },
+    {
+      "conflicts": "睡眠",
+      "default": "n",
+      "description": "GNSS 定位（原始 NMEA / 解析后坐标）",
+      "dirs": [
+        "demo_gnss"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_gnss/docs/demo_gnss.md",
+      "evidence": [],
+      "grade": "积木",
+      "id": "demo_gnss",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_GNSS_EN"
+      ],
+      "what": "GNSS 定位"
+    },
+    {
+      "conflicts": null,
+      "default": "n",
+      "description": "键值存储（掉电保留的小数据）",
+      "dirs": [
+        "demo_kv"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_kv/docs/demo_kv.md",
+      "evidence": [],
+      "grade": "积木",
+      "id": "demo_kv",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_KV_EN"
+      ],
+      "what": "键值存储"
+    },
+    {
+      "conflicts": "睡眠",
+      "default": "n",
+      "description": "屏亮起来、背光可调（PWM 反相：值越小越亮）",
+      "dirs": [
+        "demo_lcd"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_lcd/docs/demo_lcd.md",
+      "evidence": [],
+      "grade": "积木",
+      "id": "demo_lcd",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_LCD_EN"
+      ],
+      "what": "屏亮起来、背光可调"
+    },
+    {
+      "conflicts": "睡眠",
+      "default": "n",
+      "description": "加速度：倾斜/敲击/翻页手势",
+      "dirs": [
+        "demo_sc7a20h"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_sc7a20h/docs/demo_sc7a20h.md",
+      "evidence": [],
+      "grade": "积木",
+      "id": "demo_sc7a20h",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_SC7A20H_EN"
+      ],
+      "what": "加速度：倾斜/敲击/翻页手势"
+    },
+    {
+      "conflicts": "**独占**：12 个外设开关都不能同开",
+      "default": "n",
+      "description": "低功耗：唤醒源、外设断电、深睡前状态",
+      "dirs": [
+        "demo_sleep"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/demo/src/demo_sleep/docs/demo_sleep_用户使用说明.md",
+      "evidence": [
+        "l0_sleep_switch_default",
+        "l0_sleep_quiesce_plan"
+      ],
+      "grade": "积木",
+      "id": "demo_sleep",
+      "kind": "demo",
+      "source": "capability-row",
+      "switches": [
+        "HWDEMO_SLEEP_EN"
+      ],
+      "what": "低功耗：唤醒源、外设断电、深睡前状态"
+    },
+    {
+      "conflicts": "睡眠",
+      "default": "n",
+      "description": "定位页（把坐标显示在屏上）",
+      "dirs": [
+        "app_location"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/app/src/app_location/README.md",
+      "evidence": [],
+      "grade": "单页",
+      "id": "location",
+      "kind": "app",
+      "source": "capability-row",
+      "switches": [
+        "APP_LOCATION_EN"
+      ],
+      "what": "定位页（把坐标显示在屏上）"
+    },
+    {
+      "conflicts": "台架开关，产品构建不启用",
+      "default": "n",
+      "description": "屏幕快照 + 基线比对：设备把整屏编码成文本行，宿主还原 PNG 并与基线比对；`ui_bench.py shot` 是统一的主机入口",
+      "dirs": [],
+      "doc": "../../examples/L_CT4IT02_1698W/ui/docs/screen_capture.md",
+      "evidence": [
+        "l0_atcmd_app_scrshot",
+        "l0_ui_scrshot_golden"
+      ],
+      "grade": "积木",
+      "id": "lvgl-scrshot",
+      "kind": "capability",
+      "source": "capability-row",
+      "switches": [
+        "LVGL_SCRSHOT_EN"
+      ],
+      "what": "屏幕快照 + 基线比对"
+    },
+    {
+      "conflicts": "睡眠；`APP_MP3_HEADLESS_EN` × ES8375/工资计算器/睡眠",
+      "default": "n",
+      "description": "放 MP3 文件，音量 0-100（映射到硬件 0-70，`AT+MP3VOL`）",
+      "dirs": [
+        "app_mp3"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/app/src/app_mp3/docs/demo_mp3.md",
+      "evidence": [
+        "l0_mp3_unified"
+      ],
+      "grade": "单页",
+      "id": "mp3",
+      "kind": "app",
+      "source": "capability-row",
+      "switches": [
+        "APP_MP3_EN",
+        "APP_MP3_HEADLESS_EN"
+      ],
+      "what": "放 MP3 文件"
+    },
+    {
+      "conflicts": "睡眠；独占面板；app 内接管 PWRKEY（离开归还 shell）",
+      "default": "n",
+      "description": "番茄钟：主屏极简（时间/阶段/状态/组内进度点/一行提示/三点菜单；运行 4 s 后 Focus 徽标/提示收起，短/长休徽标保留）；点按或 PWRKEY 短按开始/暂停/继续；到点停在 `Finished` 并提示下一段；长按进入 3 s 复位确认；左右滑前后换相；下滑或三点进设置页（Focus / Short break / Long break / Cycles / Brightness / Back；1..60 分钟、1..10 轮、6 档亮度；确认才写记录，不暂停计时）；上滑离开 app；30 s 空闲降亮（用配置亮度）；完成闪背光 3 次；可选把 16 B 记录写 `pomodoro.cfg`（含亮度字节，默认关，恢复后绝不 Running）",
+      "dirs": [
+        "app_pomodoro"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/app/src/app_pomodoro/docs/pomodoro.md",
+      "evidence": [
+        "l0_pomodoro_switch_and_mount"
+      ],
+      "grade": "单页",
+      "id": "pomodoro",
+      "kind": "app",
+      "source": "capability-row",
+      "switches": [
+        "APP_POMODORO_EN",
+        "APP_POMODORO_PERSIST",
+        "APP_POMODORO_BENCH"
+      ],
+      "what": "番茄钟：主屏极简（时间/阶段/状态/组内进度点/一行提示/三点菜单；运行 4 s…"
+    },
+    {
+      "conflicts": "睡眠；独占面板与 PWRKEY（长按 = 确认）",
+      "default": "n",
+      "description": "每日一问：10 道中文科学题，点选项即作答，揭晓正确答案 + 一行解释；连对/最佳/答题数存 `quiz.cfg`，重启续玩；198 字页面自有中文字体",
+      "dirs": [
+        "app_quiz"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/app/src/app_quiz/docs/quiz.md",
+      "evidence": [
+        "l0_quiz_switch_and_mount"
+      ],
+      "grade": "单页",
+      "id": "quiz",
+      "kind": "app",
+      "source": "capability-row",
+      "switches": [
+        "APP_QUIZ_EN"
+      ],
+      "what": "每日一问"
+    },
+    {
+      "conflicts": "睡眠；独占面板与 PWRKEY（长按 = 硬降）",
+      "default": "n",
+      "description": "俄罗斯方块：READY/PLAYING/DEAD；10×20 井、7-bag、`y=-1` 出生 + 悬空顶死、5 个水平踢墙、重力 800→120 ms、消行 100/300/500/800×旧等级、每 10 行升级；左右滑移动、下滑软降 4 行、点/短按旋转、长按硬降；最高分存 `tetris.cfg`；圆内对称布局（棋盘 100,64 160×240，格子 16×12；统计顶行；NEXT 58,234）+ 单对象差分自绘 + 共享偶对齐 rounder（LVGL 堆 96 KiB）",
+      "dirs": [
+        "app_tetris"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/app/src/app_tetris/docs/tetris.md",
+      "evidence": [
+        "l0_tetris_switch_and_mount"
+      ],
+      "grade": "单页",
+      "id": "tetris",
+      "kind": "app",
+      "source": "capability-row",
+      "switches": [
+        "APP_TETRIS_EN"
+      ],
+      "what": "俄罗斯方块"
+    },
+    {
+      "conflicts": "运行期独占 ES8375（`app_owner` CODEC）",
+      "default": "n",
+      "description": "小智 AI 语音对话",
+      "dirs": [
+        "app_xiaozhi"
+      ],
+      "doc": "../../examples/L_CT4IT02_1698W/app/src/app_xiaozhi/docs/xiaozhi.md",
+      "evidence": [],
+      "grade": "单页",
+      "id": "xiaozhi",
+      "kind": "app",
+      "source": "capability-row",
+      "switches": [
+        "APP_XIAOZHI_EN"
+      ],
+      "what": "小智 AI 语音对话"
+    }
+  ],
+  "count": 35,
+  "generated_by": ".agents/tools/catalog/catalog.py",
+  "schema": "lsdk-block-catalog/1",
+  "source": "docs/product/capabilities.md"
+}

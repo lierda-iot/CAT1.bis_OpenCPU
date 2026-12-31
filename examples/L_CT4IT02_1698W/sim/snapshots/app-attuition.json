@@ -1,0 +1,15 @@
+{
+  "baseline": "app-attuition.ppm",
+  "source": "host",
+  "note": null,
+  "commit": "59b94921",
+  "sim_args": [
+    "--scene",
+    "app",
+    "--frames",
+    "20",
+    "--screen",
+    "attuition"
+  ],
+  "sha256": "cd150a09ff5c08f14424162a3be5a2a0a5990686293813d3eaa95d88ace3671f"
+}

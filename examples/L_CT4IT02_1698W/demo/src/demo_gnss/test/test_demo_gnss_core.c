@@ -1,6 +1,6 @@
 #include "unity.h"
 
-#include "demo_gnss_core.h"
+#include "gnss_core.h"
 
 void setUp(void)
 {

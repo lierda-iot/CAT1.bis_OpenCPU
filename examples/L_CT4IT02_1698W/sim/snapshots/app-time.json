@@ -1,0 +1,15 @@
+{
+  "baseline": "app-time.ppm",
+  "source": "host",
+  "note": null,
+  "commit": "59b94921",
+  "sim_args": [
+    "--scene",
+    "app",
+    "--frames",
+    "20",
+    "--screen",
+    "time"
+  ],
+  "sha256": "3d513044c995a99250b4884761651a83555218bca8702804abd15f60e8189b3a"
+}

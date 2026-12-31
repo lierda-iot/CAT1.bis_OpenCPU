@@ -1,0 +1,3 @@
+display_name: "DSH Plugin Real-Device Loop"
+short_description: "Close the loop from a one-parameter code change to build, package, flash, and boot evidence using the DeepSeek Harness LSDK App Center plugin: tool boundaries (lsdk_device/lsdk_install/lsdk_status/..."
+default_prompt: "$lsdk-dsh-vibe"

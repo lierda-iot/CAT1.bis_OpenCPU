@@ -5,21 +5,22 @@
 #include "lierda_log.h"
 #include "pinmap.h"
 
-/* ================= 本地硬件配置 ================= */
+/* ================= Local hardware configuration ================= */
 #define SC7A20H_I2C_PORT		0
 #define SC7A20H_I2C_ADDR		SC7A20H_IIC_ADDRESS
 
-/* 每次寄存器读写都打印，会以 10ms 频率刷屏；日常调试置 0，仅排障时置 1 */
+/* Printing every register read/write floods the log at a 10 ms rate; keep this 0
+ * for routine debugging, set it to 1 only when troubleshooting */
 #define SC7A20H_I2C_TRACE_ENABLE	0
 
-/* ================= HAL 接口实现 ================= */
+/* ================= HAL interface implementation ================= */
 
 /**
- * @brief 写入 SC7A20H 寄存器
- * @param addr 寄存器地址
- * @param data 要写入的数据指针
- * @param len 要写入的数据长度
- * @return int32_t 0 成功, -1 失败
+ * @brief Write a SC7A20H register
+ * @param addr Register address
+ * @param data Pointer to the data to write
+ * @param len Length of the data to write
+ * @return int32_t 0 on success, -1 on failure
  */
 int32_t sc7a20h_write_reg(uint8_t addr, const uint8_t *data, uint16_t len) {
     liot_errcode_i2c_e err = liot_I2cWrite(SC7A20H_I2C_PORT, 
@@ -37,11 +38,11 @@ int32_t sc7a20h_write_reg(uint8_t addr, const uint8_t *data, uint16_t len) {
 }
 
 /**
- * @brief 读取 SC7A20H 寄存器
- * @param addr 寄存器地址
- * @param data 存储读取数据的缓冲区
- * @param len 读取数据长度
- * @return int32_t 0 成功, -1 失败
+ * @brief Read a SC7A20H register
+ * @param addr Register address
+ * @param data Buffer that receives the read data
+ * @param len Number of bytes to read
+ * @return int32_t 0 on success, -1 on failure
  */
 static int32_t sc7a20h_read_reg(uint8_t addr, uint8_t *data, uint16_t len) {
     liot_errcode_i2c_e err = liot_I2cRead(SC7A20H_I2C_PORT, 
@@ -59,22 +60,22 @@ static int32_t sc7a20h_read_reg(uint8_t addr, uint8_t *data, uint16_t len) {
 }
 
 /**
- * @brief 延时指定毫秒数
- * @param ms 延时时间（毫秒）
+ * @brief Delay for the given number of milliseconds
+ * @param ms Delay in milliseconds
  */
 static void sc7a20h_delay_ms(uint32_t ms) {
     osDelay(ms);
 }
 
 /**
- * @brief 获取当前时间戳（毫秒）
- * @return uint32_t 当前时间戳（毫秒）
+ * @brief Get the current timestamp in milliseconds
+ * @return uint32_t Current timestamp in milliseconds
  */
 static uint32_t sc7a20h_get_tick_ms(void) {
     return osKernelGetTickCount();
 }
 
-/* ================= 导出 HAL 实例 ================= */
+/* ================= Exported HAL instance ================= */
 const sc7a20h_hal_t g_sc7a20h_hal_liot = {
     .write_reg = sc7a20h_write_reg,
     .read_reg = sc7a20h_read_reg,

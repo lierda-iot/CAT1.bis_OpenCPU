@@ -1,0 +1,544 @@
+{
+  "schema": "lsdk-pack-matrix/1",
+  "board": "L_CT4IT02_1698W",
+  "firmware": "F8D_A_V0101-1.7.5.0_appV01",
+  "note": "One row per installable artefact. The id is the app-center id (lsdk-catalog/1), name+version become the file name <name>_<version>.binpkg, and switches are the exact build.bat arguments beyond the hardware variant and BUILD_MODE. Rows default to the external V02/NT26F8D0/F8D_A variant; an internal row may set hwVariant=V01, but published rows must stay on V02. `built` is written by tools/pack/collect.py, never by hand.",
+  "artifacts": [
+    {
+      "id": "app.watchface",
+      "kind": "app",
+      "name": "watchface",
+      "title": "地球表盘",
+      "version": "1.1.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_WATCHFACE_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 1,
+      "summary": "Earth 2015 表盘应用：时间与地球皮肤同屏。",
+      "release": "core",
+      "releaseNote": "product app: always part of the release"
+    },
+    {
+      "id": "app.baji",
+      "kind": "app",
+      "name": "baji",
+      "title": "电子吧唧",
+      "version": "1.1.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 1,
+      "summary": "照片应用：外挂 flash 图库、本地播放与 MQTT/HTTP 下发。",
+      "release": "core",
+      "releaseNote": "product app: always part of the release"
+    },
+    {
+      "id": "app.attitude",
+      "kind": "app",
+      "name": "attitude",
+      "title": "姿态水平仪",
+      "version": "1.1.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_ATTITUDE_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 1,
+      "summary": "SC7A20H 加速度姿态页面：水平仪与三轴读数。",
+      "release": "core",
+      "releaseNote": "product app: always part of the release"
+    },
+    {
+      "id": "app.salary",
+      "kind": "app",
+      "name": "salary",
+      "title": "工资计算器",
+      "version": "1.1.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SALARY_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 1,
+      "summary": "工资计算器：键盘输入、RTC 与当日收入展示。",
+      "release": "core",
+      "releaseNote": "product app: always part of the release"
+    },
+    {
+      "id": "app.map",
+      "kind": "app",
+      "name": "map",
+      "title": "定位与地名",
+      "version": "1.1.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_LOCATION_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 1,
+      "summary": "GNSS 定位与逆地理编码：坐标与中文地名展示。",
+      "release": "core",
+      "releaseNote": "product app: always part of the release"
+    },
+    {
+      "id": "app.mp3",
+      "kind": "app",
+      "name": "mp3",
+      "title": "音乐播放器",
+      "version": "1.1.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_MP3_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 1,
+      "summary": "音乐播放器：曲库、播放控制与音量。",
+      "release": "core",
+      "releaseNote": "audio decode plus player UI"
+    },
+    {
+      "id": "demo.lcd",
+      "kind": "demo",
+      "name": "lcd",
+      "title": "LCD 显示",
+      "version": "1.0.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_LCD_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 2,
+      "summary": "原生屏驱与触摸演示：图元、背光与坐标日志。",
+      "release": "lab",
+      "releaseNote": "raw panel primitives for bring-up; every page uses LVGL now"
+    },
+    {
+      "id": "demo.sc7a20h",
+      "kind": "demo",
+      "name": "sc7a20h",
+      "title": "SC7A20H 加速度",
+      "version": "1.1.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_SC7A20H_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 2,
+      "summary": "SC7A20H 加速度、摇晃与双击演示页面。",
+      "release": "core",
+      "releaseNote": "I2C sensor driving a page"
+    },
+    {
+      "id": "demo.gnss",
+      "kind": "demo",
+      "name": "gnss",
+      "title": "GNSS 定位",
+      "version": "1.0.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_GNSS_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 2,
+      "summary": "GNSS 搜星与定位信息打印。",
+      "release": "lab",
+      "releaseNote": "headless GNSS probe; location is the paginated version"
+    },
+    {
+      "id": "demo.photo_lfs",
+      "kind": "demo",
+      "name": "photo_lfs",
+      "title": "照片图库",
+      "version": "1.0.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_LVGL_PHOTO_LFS_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 2,
+      "summary": "外挂 flash LittleFS 图库演示。",
+      "release": "lab",
+      "releaseNote": "photo capability is represented by app.baji; the demo remains buildable for the fs path"
+    },
+    {
+      "id": "demo.battery_adc",
+      "kind": "demo",
+      "name": "battery_adc",
+      "title": "电池电压",
+      "version": "1.0.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_BATTERY_ADC_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 2,
+      "summary": "电池电压采样、滤波与电量百分比。",
+      "release": "lab",
+      "releaseNote": "the headless ADC probe; battery_ui is the page that shows it"
+    },
+    {
+      "id": "demo.battery_ui",
+      "kind": "demo",
+      "name": "battery_ui",
+      "title": "电池界面",
+      "version": "1.1.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_BATTERY_ADC_EN=y",
+        "HWDEMO_BATTERY_UI_LVGL_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 3,
+      "summary": "电池界面：电池轮廓、渐变填充、状态与电压。",
+      "release": "core",
+      "releaseNote": "the battery page: draws the gauge from the ADC reading, and its build includes HWDEMO_BATTERY_ADC_EN, so publishing it publishes the pair"
+    },
+    {
+      "id": "app.boot_splash",
+      "kind": "app",
+      "name": "boot_splash",
+      "title": "开机动画",
+      "version": "1.0.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=y",
+        "APP_BOOT_SPLASH_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 2,
+      "summary": "开机 GIF/静态图快显。",
+      "release": "core",
+      "releaseNote": "asset pipeline: GIF and static frames"
+    },
+    {
+      "id": "demo.audio_tone",
+      "kind": "demo",
+      "name": "audio_tone",
+      "title": "1kHz 音频",
+      "version": "1.0.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_AUDIO_ES8375_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 2,
+      "summary": "ES8375 音频通路：1 kHz 正弦循环。",
+      "release": "lab",
+      "releaseNote": "headless 1 kHz / loopback self test driven by AT: a bring-up instrument, not a page. Output is demonstrated by mp3 and input by audio_meter, so nothing is lost by not publishing it"
+    },
+    {
+      "id": "app.xiaozhi",
+      "kind": "app",
+      "name": "xiaozhi",
+      "title": "小智语音",
+      "version": "1.0.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=y",
+        "APP_XIAOZHI_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 3,
+      "summary": "小智语音助手：OTA 激活、WebSocket 对话、Opus 语音。",
+      "release": "lab",
+      "releaseNote": "voice path owns the ES8375 codec; bench only, no board acceptance in this branch"
+    },
+    {
+      "id": "demo.kv",
+      "kind": "demo",
+      "name": "kv",
+      "title": "KV 存储",
+      "version": "1.1.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_KV_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 3,
+      "summary": "KV 键值存储演示。",
+      "release": "core",
+      "releaseNote": "NVRAM read/write"
+    },
+    {
+      "id": "demo.fota",
+      "kind": "demo",
+      "name": "fota",
+      "title": "FOTA 升级",
+      "version": "1.1.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_FOTA_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 3,
+      "summary": "FOTA 差分升级演示。",
+      "release": "core",
+      "releaseNote": "over-the-air update"
+    },
+    {
+      "id": "demo.sleep",
+      "kind": "demo",
+      "name": "sleep",
+      "title": "低功耗休眠",
+      "version": "1.1.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_SLEEP_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 2,
+      "summary": "休眠/唤醒与引脚静默控制。",
+      "release": "core",
+      "releaseNote": "low-power entry and wake"
+    },
+    {
+      "id": "demo.audio_meter",
+      "kind": "demo",
+      "name": "audio_meter",
+      "title": "音量条",
+      "version": "1.1.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_AUDIO_METER_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 3,
+      "summary": "麦克风电平条演示。",
+      "release": "core",
+      "releaseNote": "audio input level; absorbs audio_tone once its beep is here"
+    },
+    {
+      "id": "app.pomodoro",
+      "kind": "app",
+      "name": "pomodoro",
+      "title": "番茄钟",
+      "version": "3.2.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=y",
+        "APP_POMODORO_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 3,
+      "summary": "25 分钟专注 / 5 分钟短休计时。",
+      "release": "core",
+      "releaseNote": "timer and long-press; host and device match exactly"
+    },
+    {
+      "id": "demo.button",
+      "kind": "demo",
+      "name": "button",
+      "title": "PWRKEY 按键",
+      "version": "1.0.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_BUTTON_PWRKEY_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 3,
+      "summary": "PWRKEY 短按/长按、事件黑匣子与 AT 回看/注入。",
+      "release": "lab",
+      "releaseNote": "the headless key-event source plus its AT table; keymon is the page that shows it, and this stays buildable for bring-up"
+    },
+    {
+      "id": "demo.keymon",
+      "kind": "demo",
+      "name": "keymon",
+      "title": "按键监视（touchkey）",
+      "version": "1.0.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_BUTTON_PWRKEY_EN=y",
+        "HWDEMO_BUTTON_TOUCHKEY_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 3,
+      "summary": "把 PWRKEY 事件环画到屏上的 touchkey 页面。",
+      "release": "lab",
+      "releaseNote": "key page folded into demo_button; the published set does not need both the event source and its page"
+    },
+    {
+      "id": "app.quiz",
+      "kind": "app",
+      "name": "quiz",
+      "title": "答题",
+      "version": "1.0.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=y",
+        "APP_QUIZ_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 3,
+      "summary": "问答卡片演示。",
+      "release": "core",
+      "releaseNote": "state machine plus tap; host and device match exactly"
+    },
+    {
+      "id": "app.tetris",
+      "kind": "app",
+      "name": "tetris",
+      "title": "俄罗斯方块",
+      "version": "1.0.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=y",
+        "APP_TETRIS_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 3,
+      "summary": "方块下落游戏演示。",
+      "release": "core",
+      "releaseNote": "own draw loop, animation and input; host and device match exactly"
+    },
+    {
+      "id": "demo.extflash",
+      "kind": "demo",
+      "name": "extflash",
+      "title": "外挂 flash",
+      "version": "1.1.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_EXTFLASH_EN=y",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 3,
+      "summary": "外挂 flash 读写演示。",
+      "release": "core",
+      "releaseNote": "external-flash lifecycle; extflash_fs is its fs mode"
+    },
+    {
+      "id": "demo.extflash_fs",
+      "kind": "demo",
+      "name": "extflash_fs",
+      "title": "外挂 flash 文件系统",
+      "version": "1.0.0",
+      "buildMode": "demo",
+      "switches": [
+        "HWDEMO_EXTFLASH_EN=y",
+        "HWDEMO_EXTFLASH_MODE=fs",
+        "APP_RECORD_CARD_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n"
+      ],
+      "priority": 3,
+      "summary": "P25Q64 上的 LittleFS 挂载、文件与目录操作。",
+      "release": "folded",
+      "releaseNote": "a mode of extflash, not a separate demo",
+      "absorbedBy": "demo.extflash"
+    },
+    {
+      "id": "app.mp3_headless",
+      "kind": "app",
+      "name": "mp3_headless",
+      "title": "音频引擎（无屏）",
+      "version": "1.0.0",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=y",
+        "APP_MP3_HEADLESS_EN=y",
+        "APP_RECORD_CARD_EN=n"
+      ],
+      "priority": 3,
+      "summary": "只挂播放引擎与音频预初始化，不建页面、不占菜单格。",
+      "release": "lab",
+      "releaseNote": "bench build for audio measurements; the page build is app.mp3"
+    },
+    {
+      "id": "app.miss",
+      "kind": "app",
+      "name": "miss",
+      "title": "Miss 消息",
+      "version": "1.0.1",
+      "buildMode": "app",
+      "switches": [
+        "APP_SETTINGS_EN=n",
+        "APP_EXPLORE_EN=n",
+        "APP_BAJI_EN=n",
+        "APP_RECORD_CARD_EN=n",
+        "LIOT_COMPONENT_EX_EN=y",
+        "APP_MISS_EN=y"
+      ],
+      "priority": 3,
+      "summary": "给重要的人发送思念、表情与配对消息。",
+      "release": "core",
+      "releaseNote": "product app: Miss messaging always part of the release"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+display_name: "Serial Log"
+short_description: "Capture and analyze serial logs from the Lierda OpenCPU SDK: port identification with list_ports, capture_log (including --reset boot logs, --at interaction, graceful read window), logcfg via..."
+default_prompt: "$lsdk-serial-log"

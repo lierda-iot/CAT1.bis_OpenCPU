@@ -1,0 +1,52 @@
+{
+  "$comment": "What each product screen must contain, measured with --dump-tree on 2026-11-28. Shallow on purpose: page identity, not layout. The time page is four images (dial and hands, no text); baji is the only product page with a widget that carries a label, and that label is the assertion worth keeping - a page that fails to build keeps its background image and loses its button. The baji Unbind button is disabled while no device is bound (app_menu.c:284), so tapping it must change nothing: that no-op is the negative case, and it also documents why an interaction check cannot go further in the simulator. The menu's drawer-tile tap does NOT open an app in the host scene: probing (180,150 / 180,180 / 180,300, with and without a prior swipe) leaves TREE-SCREEN at time, so that transition cannot be asserted here. Navigation is covered from the other side instead - goto_same.py requires the frame reached through ui_load_scr_animation (the call the menu's click handlers make) to be byte-identical to the directly built one.",
+  "screens": {
+    "time": {
+      "screen": "time",
+      "widgets_min": 4,
+      "labels": []
+    },
+    "baji": {
+      "screen": "baji",
+      "widgets_min": 0
+    },
+    "attuition": {
+      "screen": "attuition",
+      "widgets_min": 0,
+      "labels": []
+    },
+    "salary": {
+      "screen": "salary",
+      "widgets_min": 0,
+      "labels": []
+    },
+    "positioning": {
+      "screen": "positioning",
+      "widgets_min": 0,
+      "labels": []
+    },
+    "mp3": {
+      "screen": "mp3",
+      "widgets_min": 0,
+      "labels": []
+    },
+    "menu": {
+      "screen": "other",
+      "widgets_min": 4,
+      "labels": [
+        "Watch"
+      ],
+      "slide": {
+        "from": [
+          300,
+          180
+        ],
+        "to": [
+          60,
+          180
+        ],
+        "expect_label": "Photos"
+      }
+    }
+  }
+}

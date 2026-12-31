@@ -58,6 +58,11 @@ CUSTOM_COBJSTEMP += $(CUSTOM_SRC)/demo_ws2812b.o
 CFLAGS_DEFS += -DHWDEMO_WS2812B_EN
 endif
 
+ifeq ($(HWDEMO_TCP_EN), y)
+CUSTOM_COBJSTEMP += $(CUSTOM_SRC)/demo_tcp.o
+CFLAGS_DEFS += -DHWDEMO_TCP_EN
+endif
+
 else ifeq ($(DEMO_NAME), demo_zhongyi_ai)
 
 CUSTOM_SRC := $(CUSTOM_DIR)/demo/src/demo_zhongyi_ai/src
@@ -66,12 +71,16 @@ CFLAGS_INC += -I $(TOP)/$(CUSTOM_INC)
 CUSTOM_COBJSTEMP := $(patsubst $(TOP)/%.c,%.o,$(wildcard $(TOP)/$(CUSTOM_SRC)/*.c))
 PP_FILES += $(wildcard $(TOP)/$(CUSTOM_SRC)/*.c)
 
+else ifeq ($(DEMO_NAME), demo_3a)
+
+include $(TOP)/$(CUSTOM_DIR)/demo/src/demo_3a/Makefile
+
 else ifeq ($(DEMO_NAME), demo_watch)
 
 include $(TOP)/$(CUSTOM_DIR)/demo/src/demo_watch/Makefile
 
 else
-$(error Unsupported DEMO_NAME "$(DEMO_NAME)"; use "hardware", "demo_zhongyi_ai", or "demo_watch")
+$(error Unsupported DEMO_NAME "$(DEMO_NAME)"; use "hardware", "demo_zhongyi_ai", "demo_3a", or "demo_watch")
 endif
 
 else

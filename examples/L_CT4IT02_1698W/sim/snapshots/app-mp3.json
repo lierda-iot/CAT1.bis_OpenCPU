@@ -1,0 +1,15 @@
+{
+  "baseline": "app-mp3.ppm",
+  "source": "host",
+  "note": null,
+  "commit": "59b94921",
+  "sim_args": [
+    "--scene",
+    "app",
+    "--frames",
+    "20",
+    "--screen",
+    "mp3"
+  ],
+  "sha256": "4f3e721e92f511acf433d5f9d33326a10bd2373c932e6b3cdc2a86d6af10f415"
+}

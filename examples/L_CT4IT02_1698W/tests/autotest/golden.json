@@ -1,0 +1,71 @@
+{
+  "schema": "L_CT4IT02_1698W autotest golden samples (优化计划 B3)",
+  "note": "All values are measured on the golden sample; see the `source` field of each entry for the closed-loop report section. Battery entries are measured on the module with HWDEMO_BATTERY_ADC_EN=y and the default source HWDEMO_BATTERY_ADC_SRC=vbat (chip-internal VBAT channel, battery attached at 4320 mV), 2026-11-13.",
+  "at": {
+    "ati": "Revision: V1.7.5.0",
+    "cgmr": "+CGMR: F9D_A_V0101-1.7.5.0_appV01",
+    "source": "docs/L_CT4IT02_1698W_烧录与测试闭环.md §6.1 (V1.6.02); re-measured 2026-10-29 as V1.7.0; re-measured 2026-11-23 as V1.7.5.0 after components/basePkg/F9D_A was updated to upstream master (commit 76b3f716, OpenCPU SDK V0107 Patch05) - ATI now reports the version on its own 'Revision:' line instead of the one-line 'Lierda, F9D_A F9D_A_V0101' form"
+  },
+  "boot": {
+    "audio_init": "[tone-1khz] AudioInit ret=0 len=32000",
+    "volume": "[tone-1khz] volume=50 sw ret=0 codec ret=0",
+    "set_log": "[tone-1khz] AT volume set=30",
+    "battery_start": "[bat_adc] demo start board=L_CT4IT02_1698W source=vbat",
+    "battery_config": [
+      "[bat_adc] channel=VBAT divider=6/32 window=2800-4300mV",
+      "[bat_adc] curve=15 period=3000ms"
+    ],
+    "battery_switch": "[bat_adc] vbat channel ready (internal 6/32, no switch)",
+    "battery_level": "[bat_adc] level=FULL vadc=4209mV",
+    "splash_static_start": "[boot-splash] demo start mode=static",
+    "splash_gif_start": "[boot-splash] demo start mode=gif",
+    "splash_static_frame": "[boot-splash] mode=static frame=360x360 bytes=259200",
+    "splash_static_painted": "[boot-splash] painted=1 bytes=259200 err=0",
+    "splash_static_tag_prefix": "[boot-splash] mode=static tag=",
+    "splash_gif_tag_prefix": "[boot-splash] tag=",
+    "source": "docs/L_CT4IT02_1698W_烧录与测试闭环.md §6.2 / §6.3; battery lines measured 2026-10-21 (no battery attached -> 0 mV); splash lines and their 2 s reprint measured 2026-11-23 for the merged demo_boot_splash module (HWDEMO_BOOT_SPLASH_EN=y, MODE=gif|static)"
+  },
+  "tonevol_steps": [
+    ["read default volume", "AT+TONEVOL?", "+TONEVOL: 50"],
+    ["read supported range", "AT+TONEVOL=?", "+TONEVOL: (0-100)"],
+    ["set volume 30", "AT+TONEVOL=30", "OK"],
+    ["read back 30", "AT+TONEVOL?", "+TONEVOL: 30"],
+    ["reject out-of-range 101", "AT+TONEVOL=101", "ERROR"],
+    ["value kept after reject", "AT+TONEVOL?", "+TONEVOL: 30"]
+  ],
+  "artifact": {
+    "bin_strings_tone": ["tone-1khz", "standalone demo start", "TONEVOL"],
+    "bin_strings_battery": ["[bat_adc]", "demo start board=L_CT4IT02_1698W source=%s",
+                            "battery likely empty or disconnected"],
+    "map_symbols_tone": ["demo_audio_es8375.o", "demo_audio_es8375_at.o"],
+    "map_symbols_battery": ["demo_battery.o"],
+    "bin_strings_splash_common": ["[boot-splash]", "[boot-splash] demo start"],
+    "bin_strings_splash_static": [
+      "[boot-splash] mode=static frame=%dx%d bytes=%u",
+      "[boot-splash] painted=%d bytes=%u err=%u",
+      "[boot-splash] mode=static tag="
+    ],
+    "bin_strings_splash_gif": [
+      "[boot-splash] gif=%dx%d canvas=%uB",
+      "[boot-splash] loop=%u frames=%u elapsed=%ums write_err=%u",
+      "[boot-splash] tag="
+    ],
+    "map_symbols_splash": ["demo_boot_splash.o", "demo_boot_splash_panel.o",
+                           "demo_boot_splash_asset.o"],
+    "map_symbols_splash_gif": ["demo_boot_splash_gif.o"],
+    "bin_strings_button": ["[pwrkey]", "[pwrkey] demo start long=%dms",
+                           "[pwrkey] short press n=%u"],
+    "map_symbols_button": ["demo_button_pwrkey.o"],
+    "pkg_baseline_bytes": 2471080,
+    "pkg_size_tolerance": 0.05,
+    "elf_dec_baseline": 60996,
+    "elf_dec_warn_growth": 0.10,
+    "boot_splash_assets": {
+      "default_gif": "examples/L_CT4IT02_1698W/app/src/app_boot_splash/assets/lierda_boot_360x360_30f.gif",
+      "default_static": "examples/L_CT4IT02_1698W/app/src/app_boot_splash/assets/lierda_logo_360x360.rgb565",
+      "static_bytes": 259200,
+      "static_sha256": "dc5295dc72e39510a3497f6c81dd407f7fd7c444754002727218d66211be18af"
+    },
+    "source": "docs/L_CT4IT02_1698W_烧录与测试闭环.md §3.5 / §8; battery artifacts measured 2026-10-21 for the aio-source build (.bin 27276 B, .binpkg 2437652 B) and 2026-11-13 for the default vbat-source build (.bin 25344 B, .binpkg 2435720 B); boot-splash default GIF and 259200 B static frame measured 2026-11-23 (sha256 of the pre-composed frame is locked above)"
+  }
+}

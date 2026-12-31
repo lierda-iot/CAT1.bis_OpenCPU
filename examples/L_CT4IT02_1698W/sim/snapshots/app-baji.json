@@ -1,0 +1,15 @@
+{
+  "baseline": "app-baji.ppm",
+  "source": "host",
+  "note": null,
+  "commit": "59b94921",
+  "sim_args": [
+    "--scene",
+    "app",
+    "--frames",
+    "20",
+    "--screen",
+    "baji"
+  ],
+  "sha256": "d11337fa6dac1cd00eb4c5da7922b54b2a5f8eb2ed5c39b9bee93dcd498a0ac7"
+}

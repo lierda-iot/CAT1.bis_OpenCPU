@@ -1,0 +1,18 @@
+{
+  "name": "module identity (NT26F9D0 / F9D_A golden)",
+  "description": "Generic identity gate for any L_CT4IT02_1698W firmware: manufacturer/product and firmware version, independent of which demo is built in. Golden samples per the operation manual / closed-loop report.",
+  "port_name": "Lierda At Port",
+  "baud": 115200,
+  "ignore_prefixes": [],
+  "ready": {
+    "command": "AT",
+    "expect": ["OK"],
+    "timeout_s": 1.0,
+    "attempts": 40
+  },
+  "checks": [
+    { "name": "ATI -> manufacturer/product", "command": "ATI", "expect": ["Lierda", "NT26F9D0"] },
+    { "name": "AT+CGMR -> firmware version", "command": "AT+CGMR", "expect": ["F9D_A_V0101"] },
+    { "name": "AT+CSQ -> signal quality reported", "command": "AT+CSQ", "expect": ["+CSQ:"] }
+  ]
+}

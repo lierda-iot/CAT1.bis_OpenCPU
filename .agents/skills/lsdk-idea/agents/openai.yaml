@@ -1,0 +1,3 @@
+display_name: "Idea to Product"
+short_description: "Judge the level, ask six product questions, get on-screen evidence."
+default_prompt: "$lsdk-idea"

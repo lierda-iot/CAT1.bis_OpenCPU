@@ -1,0 +1,34 @@
+######################################################################################################################
+# Project switch defaults for examples/<PROJECT>.
+# This reconfigures the default switch in "SDK/rules/Makefile.defs".
+# Keep the '?=' style (command line can override) consistent with existing projects.
+######################################################################################################################
+APP_VERSION = 01
+
+BUILD_MODE ?= demo
+CODE_REGION_ADJUST = 0x1F4000
+
+BUILD_DRIVER_LCD_EN = y
+BUILD_DRIVER_TP_EN = y
+BUILD_COMP_THIRDPART_EN = y
+BUILD_THPART_LIB1_ENABLE = n
+EXDEMO_LVGL_USE_SOURCE_LIB = y
+BUILD_LVGL_IMAGE_OPT_ENABLE ?= y
+
+##############################################################################
+# Hardware ready flags (only effective when BUILD_MODE=demo)
+#
+# Mark a module as 'y' only when its hardware is wired and verified.
+# Setting 'n' excludes the module from compilation entirely.
+# This prevents an unstable module from affecting the rest of the system.
+##############################################################################
+HWDEMO_LCD_EN           ?= n
+HWDEMO_KV_EN            ?= n
+
+##############################################################################
+# App feature switches (selected per product).
+#
+# At least one APP_*_EN=y is required in app mode (Makefile $(error) otherwise);
+# APP_BAJI_EN=y is the default product selection.
+##############################################################################
+APP_BAJI_EN             ?= y

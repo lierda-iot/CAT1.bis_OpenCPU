@@ -1,0 +1,15 @@
+{
+  "baseline": "menu-photos.ppm",
+  "source": "host",
+  "note": null,
+  "commit": "59b94921",
+  "sim_args": [
+    "--scene",
+    "app",
+    "--frames",
+    "40",
+    "--slide",
+    "300,180,60,180"
+  ],
+  "sha256": "10989348166abf80e016b497145f273480e615c3da33a3b0afb29b48906ed864"
+}

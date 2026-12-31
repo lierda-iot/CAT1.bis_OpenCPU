@@ -1,0 +1,3 @@
+display_name: "Boot Logo and GIF Quick Show"
+short_description: "Use the default Lierda GIF, build and flash, then check the LCD."
+default_prompt: "$lsdk-logo-show"

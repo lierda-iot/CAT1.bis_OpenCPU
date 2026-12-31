@@ -1,0 +1,182 @@
+{
+  "$comment": "APP_MENU_HOME_MAP host navigation checks. Every case starts through setup_ui(), not --screen. The four taps use the calibrated hotspot centres. baji/location/xiaozhi assert entry markers because their hardware/backend services are intentionally not hosted; attitude must build its real dynamic page. board_map_attitude_back taps into that page and swipes up: map builds return to the map, drawer builds do not. These are launch/back-link checks, not device or backend-functional proof.",
+  "screens": {
+    "board_map_home": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["2.1 Inch LCD with TP", "Tap to open Photos", "PWRKEY: long off | short next"]
+    },
+    "board_map_baji": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 180,
+        "y": 40,
+        "expect": "no-change",
+        "expect_entry": "baji",
+        "expect_screen": "board_map",
+        "expect_labels": ["Tap to open Photos"]
+      }
+    },
+    "board_map_location": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 300,
+        "y": 133,
+        "expect": "change",
+        "expect_entry": "location",
+        "expect_screen": "board_map",
+        "expect_labels": ["GNSS", "Tap to open Location"]
+      }
+    },
+    "board_map_attitude": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 300,
+        "y": 200,
+        "expect": "change",
+        "expect_screen": "other",
+        "expect_labels": ["X:0 Y:0 Z:0"]
+      }
+    },
+    "board_map_attitude_back": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "back": {
+        "tap": {
+          "x": 300,
+          "y": 200
+        },
+        "slide": {
+          "from": [180, 300],
+          "to": [180, 60]
+        }
+      },
+      "back_labels": ["3-Axis Gsensor", "Tap to open Attitude"]
+    },
+    "board_map_attitude_down": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "back": {
+        "tap": {
+          "x": 300,
+          "y": 200
+        },
+        "slide": {
+          "from": [180, 60],
+          "to": [180, 300]
+        }
+      },
+      "back_screen": "other",
+      "back_labels": ["X:0 Y:0 Z:0"]
+    },
+    "board_map_xiaozhi": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 310,
+        "y": 95,
+        "expect": "change",
+        "expect_entry": "xiaozhi",
+        "expect_screen": "board_map",
+        "expect_labels": ["NT26F+NANO SIM", "Tap to open Xiaozhi"]
+      }
+    },
+    "board_map_pwrkey": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["PWR KEY"],
+      "pwrkey": "click"
+    },
+    "board_map_es8375_speaker": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 85,
+        "y": 45,
+        "expect": "change",
+        "expect_screen": "board_map",
+        "expect_labels": ["ES8375+Speaker", "Not in this build"]
+      }
+    },
+    "board_map_es8375_codec": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 85,
+        "y": 95,
+        "expect": "change",
+        "expect_screen": "board_map",
+        "expect_labels": ["ES8375+Speaker", "Not in this build"]
+      }
+    },
+    "board_map_es8375_mic": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 292,
+        "y": 308,
+        "expect": "change",
+        "expect_screen": "board_map",
+        "expect_labels": ["ES8375+Speaker", "Not in this build"]
+      }
+    },
+    "board_map_ant_left": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 34,
+        "y": 95,
+        "expect": "change",
+        "expect_screen": "board_map",
+        "expect_labels": ["Antenna", "Cellular + GNSS"]
+      }
+    },
+    "board_map_ant_gnss": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 336,
+        "y": 136,
+        "expect": "change",
+        "expect_screen": "board_map",
+        "expect_labels": ["Antenna", "Cellular + GNSS"]
+      }
+    },
+    "board_map_gnss_bottom": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 300,
+        "y": 158,
+        "expect": "change",
+        "expect_screen": "board_map",
+        "expect_labels": ["GNSS", "Tap to open Location"]
+      }
+    },
+    "board_map_lcd_below": {
+      "screen": "board_map",
+      "widgets_min": 24,
+      "labels": ["Tap to open Photos"],
+      "tap": {
+        "x": 180,
+        "y": 74,
+        "expect": "no-change"
+      }
+    }
+  }
+}

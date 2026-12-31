@@ -1,0 +1,18 @@
+{
+  "name": "L_CT4IT02_1698W tone demo - read-only smoke",
+  "description": "Fast read-only boot check after an app-only flash. Never mutates state. Asserts the boot default 50 (DEMO_AUDIO_TONE_USER_VOLUME_DEFAULT, measured 2026-10-21).",
+  "port_name": "Lierda At Port",
+  "baud": 115200,
+  "ignore_prefixes": ["[tone-1khz]"],
+  "ready": {
+    "command": "AT",
+    "expect": ["OK"],
+    "timeout_s": 1.0,
+    "attempts": 40
+  },
+  "checks": [
+    { "name": "AT+CGMR -> firmware version", "command": "AT+CGMR", "expect": ["F9D_A_V0101"] },
+    { "name": "AT+TONEVOL? -> default 50", "command": "AT+TONEVOL?", "expect": ["+TONEVOL: 50"] },
+    { "name": "AT -> OK", "command": "AT", "expect": ["OK"] }
+  ]
+}
